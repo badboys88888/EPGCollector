@@ -3929,15 +3929,15 @@
     "logo": "",
     "source": ""
   },
-  "愛爾達體育MAX2台": {
-    "epgid": "愛爾達體育MAX2台",
-    "name": "愛爾達體育MAX2台",
-    "logo": "",
-    "source": ""
-  },
   "愛爾達體育MAX3台": {
     "epgid": "愛爾達體育MAX3台",
     "name": "愛爾達體育MAX3台",
+    "logo": "",
+    "source": ""
+  },
+  "愛爾達體育MAX2台": {
+    "epgid": "愛爾達體育MAX2台",
+    "name": "愛爾達體育MAX2台",
     "logo": "",
     "source": ""
   },
@@ -3947,27 +3947,27 @@
     "logo": "",
     "source": ""
   },
-  "CinemaWorld頻道": {
-    "epgid": "CinemaWorld頻道",
-    "name": "CinemaWorld頻道",
-    "logo": "",
-    "source": ""
-  },
   "CNEX紀實頻道": {
     "epgid": "CNEX紀實頻道",
     "name": "CNEX紀實頻道",
     "logo": "",
     "source": ""
   },
-  "CNN頭條新聞台(HLN)": {
-    "epgid": "CNN頭條新聞台(HLN)",
-    "name": "CNN頭條新聞台(HLN)",
+  "CinemaWorld頻道": {
+    "epgid": "CinemaWorld頻道",
+    "name": "CinemaWorld頻道",
     "logo": "",
     "source": ""
   },
   "CNN國際新聞台": {
     "epgid": "CNN國際新聞台",
     "name": "CNN國際新聞台",
+    "logo": "",
+    "source": ""
+  },
+  "CNN頭條新聞台(HLN)": {
+    "epgid": "CNN頭條新聞台(HLN)",
+    "name": "CNN頭條新聞台(HLN)",
     "logo": "",
     "source": ""
   },
@@ -4007,15 +4007,15 @@
     "logo": "",
     "source": ""
   },
-  "Hami體育2台": {
-    "epgid": "Hami體育2台",
-    "name": "Hami體育2台",
-    "logo": "",
-    "source": ""
-  },
   "Hami體育3台": {
     "epgid": "Hami體育3台",
     "name": "Hami體育3台",
+    "logo": "",
+    "source": ""
+  },
+  "Hami體育2台": {
+    "epgid": "Hami體育2台",
+    "name": "Hami體育2台",
     "logo": "",
     "source": ""
   },
