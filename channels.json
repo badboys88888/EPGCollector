@@ -2135,18 +2135,6 @@
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5721800'&EntityType='Item'&EntityId='97078'&Width=1920&Height=1080",
     "source": "SG"
   },
-  "492860": {
-    "epgid": "492860",
-    "name": "SPL CH01",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5847893'&EntityType='Item'&EntityId='98200'&Width=1920&Height=1080",
-    "source": "SG"
-  },
-  "535941": {
-    "epgid": "535941",
-    "name": "SPL CH02",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5847892'&EntityType='Item'&EntityId='98201'&Width=1920&Height=1080",
-    "source": "SG"
-  },
   "507899": {
     "epgid": "507899",
     "name": "MasterChef",
@@ -3929,15 +3917,15 @@
     "logo": "",
     "source": ""
   },
-  "愛爾達體育MAX3台": {
-    "epgid": "愛爾達體育MAX3台",
-    "name": "愛爾達體育MAX3台",
-    "logo": "",
-    "source": ""
-  },
   "愛爾達體育MAX2台": {
     "epgid": "愛爾達體育MAX2台",
     "name": "愛爾達體育MAX2台",
+    "logo": "",
+    "source": ""
+  },
+  "愛爾達體育MAX3台": {
+    "epgid": "愛爾達體育MAX3台",
+    "name": "愛爾達體育MAX3台",
     "logo": "",
     "source": ""
   },
@@ -3947,15 +3935,15 @@
     "logo": "",
     "source": ""
   },
-  "CNEX紀實頻道": {
-    "epgid": "CNEX紀實頻道",
-    "name": "CNEX紀實頻道",
-    "logo": "",
-    "source": ""
-  },
   "CinemaWorld頻道": {
     "epgid": "CinemaWorld頻道",
     "name": "CinemaWorld頻道",
+    "logo": "",
+    "source": ""
+  },
+  "CNEX紀實頻道": {
+    "epgid": "CNEX紀實頻道",
+    "name": "CNEX紀實頻道",
     "logo": "",
     "source": ""
   },
@@ -4007,15 +3995,15 @@
     "logo": "",
     "source": ""
   },
-  "Hami體育3台": {
-    "epgid": "Hami體育3台",
-    "name": "Hami體育3台",
-    "logo": "",
-    "source": ""
-  },
   "Hami體育2台": {
     "epgid": "Hami體育2台",
     "name": "Hami體育2台",
+    "logo": "",
+    "source": ""
+  },
+  "Hami體育3台": {
+    "epgid": "Hami體育3台",
+    "name": "Hami體育3台",
     "logo": "",
     "source": ""
   },
