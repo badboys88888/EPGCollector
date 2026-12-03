@@ -1253,12 +1253,6 @@
     "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch771_170_122",
     "source": "HK"
   },
-  "369846": {
-    "epgid": "369846",
-    "name": "SONY MAX,Sony MAX",
-    "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch772_170_122",
-    "source": "HK,SG"
-  },
   "410432": {
     "epgid": "410432",
     "name": "Sony SAB",
@@ -2129,6 +2123,18 @@
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5721800'&EntityType='Item'&EntityId='97078'&Width=1920&Height=1080",
     "source": "SG"
   },
+  "98202": {
+    "epgid": "98202",
+    "name": "LIVE 5",
+    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='6215768'&EntityType='Item'&EntityId='98202'&Width=1920&Height=1080",
+    "source": "SG"
+  },
+  "204746": {
+    "epgid": "204746",
+    "name": "LIVE 6",
+    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5853379'&EntityType='Item'&EntityId='204746'&Width=1920&Height=1080",
+    "source": "SG"
+  },
   "507899": {
     "epgid": "507899",
     "name": "MasterChef",
@@ -2463,6 +2469,12 @@
     "epgid": "412170",
     "name": "Sony Entertainment Television",
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='9624108'&EntityType='Item'&EntityId='572340'&Width=1920&Height=1080",
+    "source": "SG"
+  },
+  "369846": {
+    "epgid": "369846",
+    "name": "SONY MAX",
+    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='9624127'&EntityType='Item'&EntityId='572343'&Width=1920&Height=1080",
     "source": "SG"
   },
   "412181": {
@@ -3658,12 +3670,6 @@
     "name": "中國台",
     "logo": "",
     "source": "US"
-  },
-  "AlkassFive.qa": {
-    "epgid": "AlkassFive.qa",
-    "name": "AlkassFive.qa",
-    "logo": "",
-    "source": "OPENEPG"
   },
   "AlkassFour.qa": {
     "epgid": "AlkassFour.qa",
