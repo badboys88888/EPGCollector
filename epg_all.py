@@ -710,10 +710,14 @@ def hami_fetch_epg(contentPk, date):
         return r.json()
     except Exception:
         log(f"[hami] {contentPk} {date} 非JSON（可能被拦截或无数据）")
-        return []
+        return None  # 非JSON 与空列表区分开：None=响应异常，[]=该台无节目
 
 
-def hami_parse_epg(data, channel_name):
+def hami_parse_epg(data, channel_id):
+    # 节目必须用频道 id（OTT_LIVE_xxx）挂载，不能用台名：
+    # 频道表里的 id 是 OTT_LIVE_xxx，合并时 programme 的 channel
+    # 靠 id_map 归一；用台名会让没进 alias_map 的台（台視主頻等）
+    # 节目落到以台名为 id 的幽灵频道上，OTT_LIVE_xxx 那行永远 0 条。
     if not isinstance(data, list):
         return []
     result = []
@@ -721,7 +725,7 @@ def hami_parse_epg(data, channel_name):
         if not isinstance(p, dict):
             continue
         result.append({
-            "channel": channel_name,
+            "channel": channel_id,
             "title": p.get("programName", ""),
             "start": int(p.get("startTime", 0)),
             "end": int(p.get("endTime", 0)),
@@ -759,6 +763,8 @@ def grab_hami(days):
     log(f"[hami] 共 {total} 个请求，8 线程并行")
     all_programs = []
     done = 0
+    per_channel = {}   # cid -> 节目条数
+    bad_response = set()  # 非JSON 的 cid（响应异常，非无节目）
     with ThreadPoolExecutor(max_workers=8) as ex:
         futs = {ex.submit(hami_fetch_epg, cid, ds): (cid, nm) for cid, nm, ds in jobs}
         for fut in as_completed(futs):
@@ -767,11 +773,25 @@ def grab_hami(days):
                 data = fut.result()
             except Exception as e:
                 log(f"[hami] {cid} 请求失败：{e}")
+                data = None
+            if data is None:
+                bad_response.add(cid)
                 data = []
-            all_programs.extend(hami_parse_epg(data, nm))
+            got = hami_parse_epg(data, cid)  # 用 cid 挂载，不用台名 nm
+            per_channel[cid] = per_channel.get(cid, 0) + len(got)
+            all_programs.extend(got)
             done += 1
             if done % 50 == 0 or done == total:
                 log(f"[hami] 进度 {done}/{total}")
+    name_of = {ch.get("id"): ch.get("name") for ch in channels}
+    zero = [(cid, name_of.get(cid, cid)) for cid in per_channel
+            if per_channel[cid] == 0 and cid not in bad_response]
+    if zero:
+        log(f"[hami] 无节目 {len(zero)} 个台（Hami 接口返回空）："
+            + "、".join(f"{nm}({cid})" for cid, nm in zero))
+    if bad_response:
+        log(f"[hami] 响应异常 {len(bad_response)} 个台："
+            + "、".join(f"{name_of.get(cid, cid)}({cid})" for cid in sorted(bad_response)))
     if not all_programs:
         raise RuntimeError("EPG为空（API限制 / 参数错误 / IP被挡）")
     tv = ET.Element("tv")
