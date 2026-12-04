@@ -4,11 +4,12 @@
 epg_all.py — 全部 EPG 抓取 + 合并，一个文件搞定。
 
 来源：用户 GitHub 上的 EPGCollector / epg 两个库。
-  - 10 个平台抓取脚本（都是爬各电视台网站 API/页面，直出 XMLTV）：
+  - 12 个平台抓取脚本（都是爬各电视台网站 API/页面，直出 XMLTV）：
     mytvsuper（香港 myTV SUPER）、nowtv（香港 Now TV）、hami（台湾 Hami Video）、
     hoytv（香港 HOY TV）、mewatch（新加坡 meWATCH）、bein（beIN）、
     beinsports（beIN SPORTS）、mncvision（印尼 MNC Vision）、
-    starhub（新加坡 StarHub）、ntdtv（新唐人）、epg_script（open-epg.com 转换）
+    starhub（新加坡 StarHub）、ntdtv（新唐人）、rthk（香港 RTHK 港台电视31-35）、
+    epg_script（open-epg.com 转换）
   - epg 库 merge_epg.py 的合并逻辑（2026-11-22 修好版）：
     alias_map.json 名称映射归一——先查 display-name 再查原始 id、
     去 HD/高清/4K 后缀、两遍合并、补齐只有节目的频道。
@@ -68,6 +69,7 @@ ENABLE = {
     # 找到新接口再改回 True。
     "starhub": False,
     "ntdtv": True,
+    "rthk": True,
     "epg_script": True,
 }
 
@@ -83,6 +85,7 @@ PLATFORM_REGION = {
     "mncvision": "ID",
     "starhub": "SG",
     "ntdtv": "US",
+    "rthk": "HK",
     "epg_script": "OPENEPG",
 }
 
@@ -2313,6 +2316,114 @@ def grab_epg_script(days):
 
 
 # =====================================================================
+# 平台 12：RTHK 港台电视 31-35（香港）
+# 来源：香港电台官网节目表 https://www.rthk.hk/timetable/tv31
+# （tv32/tv33/tv34/tv35 同理），页面直接返回 HTML，无需登录、
+# 无地域限制（2026-12-04 实测：本机可直接拉取 5 个台）。
+# 逻辑：节目表页内嵌 3 周节目，shdBlock 的 data-startTime 是
+# Unix 时间戳（UTC 秒），shTitle 里的 <a title="..."> 是节目名；
+# 结束时间 = 下一个节目的开始时间。频道 id 直接用 alias_map.json
+# 里的 canonical id（368550-368554），display-name 用 港台电视31-35，
+# 合并时归一到同一频道，不产生重复条目。
+# 注意：33/34/35 台网站播放器提示“抱歉，所選節目只能在香港播放。”，
+# 但节目表本身是公开数据，拉取节目表不受该限制影响。
+# =====================================================================
+RTHK_CHANNELS = {
+    31: ("368550", "港台电视31"),
+    32: ("368551", "港台电视32"),
+    33: ("368552", "港台电视33"),
+    34: ("368553", "港台电视34"),
+    35: ("368554", "港台电视35"),
+}
+RTHK_TIMETABLE_URL = "https://www.rthk.hk/timetable/tv{ch}?lang=zh-hant"
+RTHK_TZ = timezone(timedelta(hours=8))
+RTHK_REQUEST_TIMEOUT = 30
+
+
+def rthk_fmt(ts):
+    """Unix 时间戳（UTC 秒）-> 香港时间 XMLTV 格式。"""
+    dt = datetime.fromtimestamp(ts, tz=timezone.utc).astimezone(RTHK_TZ)
+    return dt.strftime("%Y%m%d%H%M%S +0800")
+
+
+def rthk_parse_page(html_text):
+    """解析节目表页，返回 [(start_ts, title), ...]（按时间升序）。"""
+    progs = []
+    starts = [(m.start(), int(m.group(1))) for m in
+              re.finditer(r'data-startTime="(\d+)"', html_text)]
+    for i, (pos, ts) in enumerate(starts):
+        end_pos = starts[i + 1][0] if i + 1 < len(starts) else len(html_text)
+        chunk = html_text[pos:end_pos]
+        m = re.search(r'shTitle[^>]*>\s*<a title="([^"]+)"', chunk)
+        if not m:
+            continue
+        title = html_mod.unescape(m.group(1)).strip()
+        if title:
+            progs.append((ts, title))
+    progs.sort(key=lambda x: x[0])
+    return progs
+
+
+def rthk_fetch_channel(ch_num):
+    """抓一个频道的节目表页，返回 [(start_ts, title), ...]。"""
+    url = RTHK_TIMETABLE_URL.format(ch=ch_num)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "zh-HK,zh;q=0.9,zh-CN;q=0.8",
+        "Referer": "https://www.rthk.hk/tv",
+    }
+    resp = requests.get(url, headers=headers, timeout=RTHK_REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    return rthk_parse_page(resp.text)
+
+
+def grab_rthk(days):
+    """返回 (ET根节点, 频道数, 节目数)。"""
+    today_hk = datetime.now(timezone.utc).astimezone(RTHK_TZ).date()
+    start_bound = int(datetime(today_hk.year, today_hk.month, today_hk.day,
+                               tzinfo=RTHK_TZ).timestamp())
+    end_bound = start_bound + days * 86400
+    tv = ET.Element("tv", {"generator-info-name": "rthk"})
+    n_ch, n_prog = 0, 0
+    for ch_num in sorted(RTHK_CHANNELS):
+        cid, name = RTHK_CHANNELS[ch_num]
+        try:
+            progs = rthk_fetch_channel(ch_num)
+        except Exception as e:
+            log(f"[rthk] {name} 抓取失败: {e}（跳过该频道）")
+            continue
+        if not progs:
+            log(f"[rthk] {name}：页面无节目数据")
+            continue
+        # 结束时间 = 下一个节目的开始时间；最后一个用 +30 分钟兜底
+        items = []
+        for i, (ts, title) in enumerate(progs):
+            end_ts = progs[i + 1][0] if i + 1 < len(progs) else ts + 1800
+            if start_bound <= ts < end_bound:
+                items.append((ts, end_ts, title))
+        if not items:
+            log(f"[rthk] {name}：{days} 天内无节目")
+            continue
+        ch = ET.SubElement(tv, "channel", id=cid)
+        ET.SubElement(ch, "display-name").text = name
+        for ts, end_ts, title in items:
+            pr = ET.SubElement(tv, "programme", {
+                "channel": cid,
+                "start": rthk_fmt(ts),
+                "stop": rthk_fmt(end_ts),
+            })
+            ET.SubElement(pr, "title").text = title
+        n_ch += 1
+        n_prog += len(items)
+        log(f"[rthk] {name}：{len(items)} 条节目")
+        time.sleep(0.5)
+    if n_ch == 0:
+        raise RuntimeError("5 个频道全部抓取失败")
+    return tv, n_ch, n_prog
+
+
+# =====================================================================
 # 主流程
 # =====================================================================
 PLATFORMS = [
@@ -2326,6 +2437,7 @@ PLATFORMS = [
     ("mncvision", "MNC Vision（印尼）", grab_mncvision),
     ("starhub", "StarHub（新加坡）", grab_starhub),
     ("ntdtv", "新唐人 NTD TV", grab_ntdtv),
+    ("rthk", "RTHK（香港）", grab_rthk),
     ("epg_script", "open-epg.com 转换", grab_epg_script),
 ]
 
