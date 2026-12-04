@@ -3671,6 +3671,12 @@
     "logo": "",
     "source": "US"
   },
+  "AlkassFive.qa": {
+    "epgid": "AlkassFive.qa",
+    "name": "AlkassFive.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
   "AlkassFour.qa": {
     "epgid": "AlkassFour.qa",
     "name": "AlkassFour.qa",
@@ -3935,15 +3941,15 @@
     "logo": "",
     "source": ""
   },
-  "CinemaWorld頻道": {
-    "epgid": "CinemaWorld頻道",
-    "name": "CinemaWorld頻道",
-    "logo": "",
-    "source": ""
-  },
   "CNEX紀實頻道": {
     "epgid": "CNEX紀實頻道",
     "name": "CNEX紀實頻道",
+    "logo": "",
+    "source": ""
+  },
+  "CinemaWorld頻道": {
+    "epgid": "CinemaWorld頻道",
+    "name": "CinemaWorld頻道",
     "logo": "",
     "source": ""
   },
