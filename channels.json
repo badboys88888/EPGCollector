@@ -1253,6 +1253,12 @@
     "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch771_170_122",
     "source": "HK"
   },
+  "369846": {
+    "epgid": "369846",
+    "name": "SONY MAX,Sony MAX",
+    "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch772_170_122",
+    "source": "HK,SG"
+  },
   "410432": {
     "epgid": "410432",
     "name": "Sony SAB",
@@ -2123,18 +2129,6 @@
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5721800'&EntityType='Item'&EntityId='97078'&Width=1920&Height=1080",
     "source": "SG"
   },
-  "98202": {
-    "epgid": "98202",
-    "name": "LIVE 5",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='6215768'&EntityType='Item'&EntityId='98202'&Width=1920&Height=1080",
-    "source": "SG"
-  },
-  "204746": {
-    "epgid": "204746",
-    "name": "LIVE 6",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5853379'&EntityType='Item'&EntityId='204746'&Width=1920&Height=1080",
-    "source": "SG"
-  },
   "507899": {
     "epgid": "507899",
     "name": "MasterChef",
@@ -2469,12 +2463,6 @@
     "epgid": "412170",
     "name": "Sony Entertainment Television",
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='9624108'&EntityType='Item'&EntityId='572340'&Width=1920&Height=1080",
-    "source": "SG"
-  },
-  "369846": {
-    "epgid": "369846",
-    "name": "SONY MAX",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='9624127'&EntityType='Item'&EntityId='572343'&Width=1920&Height=1080",
     "source": "SG"
   },
   "412181": {
@@ -3671,15 +3659,99 @@
     "logo": "",
     "source": "US"
   },
+  "RTHK31": {
+    "epgid": "RTHK31",
+    "name": "港台電視31",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK32": {
+    "epgid": "RTHK32",
+    "name": "港台電視32",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK33": {
+    "epgid": "RTHK33",
+    "name": "港台電視33",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK34": {
+    "epgid": "RTHK34",
+    "name": "港台電視34",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK35": {
+    "epgid": "RTHK35",
+    "name": "港台電視35",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK-Radio1": {
+    "epgid": "RTHK-Radio1",
+    "name": "香港電台第一台",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK-Radio2": {
+    "epgid": "RTHK-Radio2",
+    "name": "香港電台第二台",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK-Radio3": {
+    "epgid": "RTHK-Radio3",
+    "name": "香港電台第三台",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK-Radio4": {
+    "epgid": "RTHK-Radio4",
+    "name": "香港電台第四台",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK-Radio5": {
+    "epgid": "RTHK-Radio5",
+    "name": "香港電台第五台",
+    "logo": "",
+    "source": "HK"
+  },
+  "RTHK-Putonghua": {
+    "epgid": "RTHK-Putonghua",
+    "name": "香港電台普通話台",
+    "logo": "",
+    "source": "HK"
+  },
+  "PTS": {
+    "epgid": "PTS",
+    "name": "公視",
+    "logo": "",
+    "source": "TW"
+  },
+  "PTS-2": {
+    "epgid": "PTS-2",
+    "name": "公視2台",
+    "logo": "",
+    "source": "TW"
+  },
+  "PTS-3": {
+    "epgid": "PTS-3",
+    "name": "公視3台",
+    "logo": "",
+    "source": "TW"
+  },
+  "PTS-Taigi": {
+    "epgid": "PTS-Taigi",
+    "name": "公視台語台",
+    "logo": "",
+    "source": "TW"
+  },
   "AlkassFive.qa": {
     "epgid": "AlkassFive.qa",
     "name": "AlkassFive.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassFour.qa": {
-    "epgid": "AlkassFour.qa",
-    "name": "AlkassFour.qa",
     "logo": "",
     "source": "OPENEPG"
   },
@@ -3910,179 +3982,5 @@
     "name": "ADSportsPremium2.sa",
     "logo": "",
     "source": "OPENEPG"
-  },
-  "愛爾達體育MAX4台": {
-    "epgid": "愛爾達體育MAX4台",
-    "name": "愛爾達體育MAX4台",
-    "logo": "",
-    "source": ""
-  },
-  "愛爾達體育MAX1台": {
-    "epgid": "愛爾達體育MAX1台",
-    "name": "愛爾達體育MAX1台",
-    "logo": "",
-    "source": ""
-  },
-  "愛爾達體育MAX2台": {
-    "epgid": "愛爾達體育MAX2台",
-    "name": "愛爾達體育MAX2台",
-    "logo": "",
-    "source": ""
-  },
-  "愛爾達體育MAX3台": {
-    "epgid": "愛爾達體育MAX3台",
-    "name": "愛爾達體育MAX3台",
-    "logo": "",
-    "source": ""
-  },
-  "Asian Food Network亞洲美食頻道": {
-    "epgid": "Asian Food Network亞洲美食頻道",
-    "name": "Asian Food Network亞洲美食頻道",
-    "logo": "",
-    "source": ""
-  },
-  "CNEX紀實頻道": {
-    "epgid": "CNEX紀實頻道",
-    "name": "CNEX紀實頻道",
-    "logo": "",
-    "source": ""
-  },
-  "CinemaWorld頻道": {
-    "epgid": "CinemaWorld頻道",
-    "name": "CinemaWorld頻道",
-    "logo": "",
-    "source": ""
-  },
-  "CNN國際新聞台": {
-    "epgid": "CNN國際新聞台",
-    "name": "CNN國際新聞台",
-    "logo": "",
-    "source": ""
-  },
-  "CNN頭條新聞台(HLN)": {
-    "epgid": "CNN頭條新聞台(HLN)",
-    "name": "CNN頭條新聞台(HLN)",
-    "logo": "",
-    "source": ""
-  },
-  "CN卡通頻道": {
-    "epgid": "CN卡通頻道",
-    "name": "CN卡通頻道",
-    "logo": "",
-    "source": ""
-  },
-  "Discovery DMAX": {
-    "epgid": "Discovery DMAX",
-    "name": "Discovery DMAX",
-    "logo": "",
-    "source": ""
-  },
-  "Discovery EVE": {
-    "epgid": "Discovery EVE",
-    "name": "Discovery EVE",
-    "logo": "",
-    "source": ""
-  },
-  "Discovery科學台(Science)": {
-    "epgid": "Discovery科學台(Science)",
-    "name": "Discovery科學台(Science)",
-    "logo": "",
-    "source": ""
-  },
-  "Ginx TV電競頻道": {
-    "epgid": "Ginx TV電競頻道",
-    "name": "Ginx TV電競頻道",
-    "logo": "",
-    "source": ""
-  },
-  "Hami WBC1台": {
-    "epgid": "Hami WBC1台",
-    "name": "Hami WBC1台",
-    "logo": "",
-    "source": ""
-  },
-  "Hami體育2台": {
-    "epgid": "Hami體育2台",
-    "name": "Hami體育2台",
-    "logo": "",
-    "source": ""
-  },
-  "Hami體育3台": {
-    "epgid": "Hami體育3台",
-    "name": "Hami體育3台",
-    "logo": "",
-    "source": ""
-  },
-  "HBLTV1台": {
-    "epgid": "HBLTV1台",
-    "name": "HBLTV1台",
-    "logo": "",
-    "source": ""
-  },
-  "HBLTV2台": {
-    "epgid": "HBLTV2台",
-    "name": "HBLTV2台",
-    "logo": "",
-    "source": ""
-  },
-  "三立iNEWS": {
-    "epgid": "三立iNEWS",
-    "name": "三立iNEWS",
-    "logo": "",
-    "source": ""
-  },
-  "中視主頻": {
-    "epgid": "中視主頻",
-    "name": "中視主頻",
-    "logo": "",
-    "source": ""
-  },
-  "台視主頻": {
-    "epgid": "台視主頻",
-    "name": "台視主頻",
-    "logo": "",
-    "source": ""
-  },
-  "東森財經台": {
-    "epgid": "東森財經台",
-    "name": "東森財經台",
-    "logo": "",
-    "source": ""
-  },
-  "空中英語教室": {
-    "epgid": "空中英語教室",
-    "name": "空中英語教室",
-    "logo": "",
-    "source": ""
-  },
-  "華視主頻": {
-    "epgid": "華視主頻",
-    "name": "華視主頻",
-    "logo": "",
-    "source": ""
-  },
-  "華視新聞資訊台": {
-    "epgid": "華視新聞資訊台",
-    "name": "華視新聞資訊台",
-    "logo": "",
-    "source": ""
-  },
-  "靖天中文台": {
-    "epgid": "靖天中文台",
-    "name": "靖天中文台",
-    "logo": "",
-    "source": ""
-  },
-  "麥卡貝綜藝": {
-    "epgid": "麥卡貝綜藝",
-    "name": "麥卡貝綜藝",
-    "logo": "",
-    "source": ""
-  },
-  "龍華洋片台": {
-    "epgid": "龍華洋片台",
-    "name": "龍華洋片台",
-    "logo": "",
-    "source": ""
   }
 }
