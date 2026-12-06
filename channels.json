@@ -937,7 +937,7 @@
   },
   "1": {
     "epgid": "1",
-    "name": "CCTV-1,CCTV1,泰國甲組足球聯賽 - 春武里 對 拉西沙萊聯 (沒有評述) (晚上6:55)",
+    "name": "CCTV-1,CCTV1,泰國甲組足球聯賽 - 清萊聯 對 大城聯 (沒有評述) (晚上6:55)",
     "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch541_170_122",
     "source": "HK"
   },
@@ -3755,18 +3755,6 @@
     "logo": "",
     "source": "OPENEPG"
   },
-  "AlkassOne.qa": {
-    "epgid": "AlkassOne.qa",
-    "name": "AlkassOne.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassSeven.qa": {
-    "epgid": "AlkassSeven.qa",
-    "name": "AlkassSeven.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
   "AlkassSix.qa": {
     "epgid": "AlkassSix.qa",
     "name": "AlkassSix.qa",
@@ -3776,12 +3764,6 @@
   "AlkassThree.qa": {
     "epgid": "AlkassThree.qa",
     "name": "AlkassThree.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassTwo.qa": {
-    "epgid": "AlkassTwo.qa",
-    "name": "AlkassTwo.qa",
     "logo": "",
     "source": "OPENEPG"
   },
