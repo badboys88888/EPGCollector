@@ -937,7 +937,7 @@
   },
   "1": {
     "epgid": "1",
-    "name": "CCTV-1,CCTV1,泰國甲組足球聯賽 - 清萊聯 對 大城聯 (沒有評述) (晚上6:55)",
+    "name": "CCTV-1,2026-2027賽季全國男⼦籃球聯賽 - 香港金牛 對 上海玄鳥 (中文評述) (晚上7:55),CCTV1",
     "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch541_170_122",
     "source": "HK"
   },
@@ -2075,6 +2075,12 @@
     "logo": "https://storage.hoy.tv/v1/image/channel/3.jpg",
     "source": "HK"
   },
+  "4": {
+    "epgid": "4",
+    "name": "CCTV4,香港聯賽盃 - 大埔 對 傑志 (中文評述) (晚上7:55)",
+    "logo": "https://storage.hoy.tv/v1/image/channel/7.jpg",
+    "source": "HK"
+  },
   "492816": {
     "epgid": "492816",
     "name": "Channel 5",
@@ -2127,6 +2133,30 @@
     "epgid": "535294",
     "name": "LIVE 2",
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5721800'&EntityType='Item'&EntityId='97078'&Width=1920&Height=1080",
+    "source": "SG"
+  },
+  "98202": {
+    "epgid": "98202",
+    "name": "LIVE 5",
+    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='6215768'&EntityType='Item'&EntityId='98202'&Width=1920&Height=1080",
+    "source": "SG"
+  },
+  "204746": {
+    "epgid": "204746",
+    "name": "LIVE 6",
+    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5853379'&EntityType='Item'&EntityId='204746'&Width=1920&Height=1080",
+    "source": "SG"
+  },
+  "497989": {
+    "epgid": "497989",
+    "name": "LIVE 7",
+    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='8274418'&EntityType='Item'&EntityId='497989'&Width=1920&Height=1080",
+    "source": "SG"
+  },
+  "554063": {
+    "epgid": "554063",
+    "name": "LIVE 8",
+    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='9195612'&EntityType='Item'&EntityId='554063'&Width=1920&Height=1080",
     "source": "SG"
   },
   "507899": {
@@ -3752,6 +3782,24 @@
   "AlkassFive.qa": {
     "epgid": "AlkassFive.qa",
     "name": "AlkassFive.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "AlkassFour.qa": {
+    "epgid": "AlkassFour.qa",
+    "name": "AlkassFour.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "AlkassOne.qa": {
+    "epgid": "AlkassOne.qa",
+    "name": "AlkassOne.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "AlkassSeven.qa": {
+    "epgid": "AlkassSeven.qa",
+    "name": "AlkassSeven.qa",
     "logo": "",
     "source": "OPENEPG"
   },
