@@ -587,6 +587,18 @@
     "logo": "https://assets.mytvsuper.com/channel/1780885956231247_EVT7.webp",
     "source": "HK"
   },
+  "EVT8": {
+    "epgid": "EVT8",
+    "name": "WTT Finals Hong Kong 2026,WTT香港總決賽2026",
+    "logo": "https://assets.mytvsuper.com/channel/1796449393746800_EVT8.jpeg",
+    "source": "HK"
+  },
+  "EVT9": {
+    "epgid": "EVT9",
+    "name": "2026國際奧委會年度頒獎,ANOC Awards 2026",
+    "logo": "https://assets.mytvsuper.com/channel/1796627278282702_EVT9.jpeg",
+    "source": "HK"
+  },
   "TEST": {
     "epgid": "TEST",
     "name": "測試頻道,Test Channel",
@@ -937,7 +949,7 @@
   },
   "1": {
     "epgid": "1",
-    "name": "CCTV-1,2026-2027賽季全國男⼦籃球聯賽 - 香港金牛 對 上海玄鳥 (中文評述) (晚上7:55),CCTV1",
+    "name": "CCTV-1,CCTV1",
     "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch541_170_122",
     "source": "HK"
   },
@@ -2075,12 +2087,6 @@
     "logo": "https://storage.hoy.tv/v1/image/channel/3.jpg",
     "source": "HK"
   },
-  "4": {
-    "epgid": "4",
-    "name": "CCTV4,香港聯賽盃 - 大埔 對 傑志 (中文評述) (晚上7:55)",
-    "logo": "https://storage.hoy.tv/v1/image/channel/7.jpg",
-    "source": "HK"
-  },
   "492816": {
     "epgid": "492816",
     "name": "Channel 5",
@@ -2145,18 +2151,6 @@
     "epgid": "204746",
     "name": "LIVE 6",
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5853379'&EntityType='Item'&EntityId='204746'&Width=1920&Height=1080",
-    "source": "SG"
-  },
-  "497989": {
-    "epgid": "497989",
-    "name": "LIVE 7",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='8274418'&EntityType='Item'&EntityId='497989'&Width=1920&Height=1080",
-    "source": "SG"
-  },
-  "554063": {
-    "epgid": "554063",
-    "name": "LIVE 8",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='9195612'&EntityType='Item'&EntityId='554063'&Width=1920&Height=1080",
     "source": "SG"
   },
   "507899": {
@@ -3812,6 +3806,12 @@
   "AlkassThree.qa": {
     "epgid": "AlkassThree.qa",
     "name": "AlkassThree.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "AlkassTwo.qa": {
+    "epgid": "AlkassTwo.qa",
+    "name": "AlkassTwo.qa",
     "logo": "",
     "source": "OPENEPG"
   },
