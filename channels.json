@@ -593,12 +593,6 @@
     "logo": "https://assets.mytvsuper.com/channel/1796449393746800_EVT8.jpeg",
     "source": "HK"
   },
-  "EVT9": {
-    "epgid": "EVT9",
-    "name": "2026國際奧委會年度頒獎,ANOC Awards 2026",
-    "logo": "https://assets.mytvsuper.com/channel/1796627278282702_EVT9.jpeg",
-    "source": "HK"
-  },
   "TEST": {
     "epgid": "TEST",
     "name": "測試頻道,Test Channel",
