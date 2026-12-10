@@ -943,7 +943,7 @@
   },
   "1": {
     "epgid": "1",
-    "name": "CCTV-1,CCTV1",
+    "name": "CCTV-1,CCTV1,沙特職業足球聯賽 - 費薩里 對 卡赫利 (沒有評述) (晚上10:40)",
     "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch541_170_122",
     "source": "HK"
   },
@@ -3766,12 +3766,6 @@
     "name": "公視台語台",
     "logo": "",
     "source": "TW"
-  },
-  "AlkassFive.qa": {
-    "epgid": "AlkassFive.qa",
-    "name": "AlkassFive.qa",
-    "logo": "",
-    "source": "OPENEPG"
   },
   "AlkassFour.qa": {
     "epgid": "AlkassFour.qa",
