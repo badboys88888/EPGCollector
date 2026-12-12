@@ -2141,12 +2141,6 @@
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='6215768'&EntityType='Item'&EntityId='98202'&Width=1920&Height=1080",
     "source": "SG"
   },
-  "204746": {
-    "epgid": "204746",
-    "name": "LIVE 6",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5853379'&EntityType='Item'&EntityId='204746'&Width=1920&Height=1080",
-    "source": "SG"
-  },
   "507899": {
     "epgid": "507899",
     "name": "MasterChef",
@@ -3766,48 +3760,6 @@
     "name": "公視台語台",
     "logo": "",
     "source": "TW"
-  },
-  "AlkassFive.qa": {
-    "epgid": "AlkassFive.qa",
-    "name": "AlkassFive.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassFour.qa": {
-    "epgid": "AlkassFour.qa",
-    "name": "AlkassFour.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassOne.qa": {
-    "epgid": "AlkassOne.qa",
-    "name": "AlkassOne.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassSeven.qa": {
-    "epgid": "AlkassSeven.qa",
-    "name": "AlkassSeven.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassSix.qa": {
-    "epgid": "AlkassSix.qa",
-    "name": "AlkassSix.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassThree.qa": {
-    "epgid": "AlkassThree.qa",
-    "name": "AlkassThree.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassTwo.qa": {
-    "epgid": "AlkassTwo.qa",
-    "name": "AlkassTwo.qa",
-    "logo": "",
-    "source": "OPENEPG"
   },
   "beIN.qa": {
     "epgid": "beIN.qa",
