@@ -2123,12 +2123,6 @@
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5721800'&EntityType='Item'&EntityId='97078'&Width=1920&Height=1080",
     "source": "SG"
   },
-  "98202": {
-    "epgid": "98202",
-    "name": "LIVE 5",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='6215768'&EntityType='Item'&EntityId='98202'&Width=1920&Height=1080",
-    "source": "SG"
-  },
   "507899": {
     "epgid": "507899",
     "name": "MasterChef",
@@ -2741,6 +2735,12 @@
     "logo": "https://assets.bein.com/mena/sites/3/2015/06/MOVIES3_DRAMA_DIGITAL_Mono.png",
     "source": "HK"
   },
+  "bein_movies_4_family": {
+    "epgid": "bein_movies_4_family",
+    "name": "beIN MOVIES 4 FAMILY",
+    "logo": "https://assets.bein.com/mena/sites/3/2015/06/MOVIES4_FAMILY_DIGITAL_Mono.png",
+    "source": "HK"
+  },
   "box_office_1": {
     "epgid": "box_office_1",
     "name": "Box Office 1",
@@ -2865,12 +2865,6 @@
     "epgid": "disney_jr",
     "name": "Disney jr.",
     "logo": "https://assets.bein.com/mena/sites/3/2025/02/DJ.png",
-    "source": "HK"
-  },
-  "bein_movies_4_family": {
-    "epgid": "bein_movies_4_family",
-    "name": "beIN MOVIES 4 FAMILY",
-    "logo": "https://assets.bein.com/mena/sites/3/2015/06/MOVIES4_FAMILY_DIGITAL_Mono.png",
     "source": "HK"
   },
   "bein4k_67DD49": {
@@ -3749,48 +3743,6 @@
     "logo": "",
     "source": "TW"
   },
-  "AlkassFive.qa": {
-    "epgid": "AlkassFive.qa",
-    "name": "AlkassFive.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassFour.qa": {
-    "epgid": "AlkassFour.qa",
-    "name": "AlkassFour.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassOne.qa": {
-    "epgid": "AlkassOne.qa",
-    "name": "AlkassOne.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassSeven.qa": {
-    "epgid": "AlkassSeven.qa",
-    "name": "AlkassSeven.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassSix.qa": {
-    "epgid": "AlkassSix.qa",
-    "name": "AlkassSix.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassThree.qa": {
-    "epgid": "AlkassThree.qa",
-    "name": "AlkassThree.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
-  "AlkassTwo.qa": {
-    "epgid": "AlkassTwo.qa",
-    "name": "AlkassTwo.qa",
-    "logo": "",
-    "source": "OPENEPG"
-  },
   "beIN.qa": {
     "epgid": "beIN.qa",
     "name": "beIN.qa",
@@ -3878,6 +3830,42 @@
   "beINSPORTSFR2.qa": {
     "epgid": "beINSPORTSFR2.qa",
     "name": "beINSPORTSFR2.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "beINSPORTSMAX1.qa": {
+    "epgid": "beINSPORTSMAX1.qa",
+    "name": "beINSPORTSMAX1.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "beINSPORTSMAX2.qa": {
+    "epgid": "beINSPORTSMAX2.qa",
+    "name": "beINSPORTSMAX2.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "beINSPORTSMAX3.qa": {
+    "epgid": "beINSPORTSMAX3.qa",
+    "name": "beINSPORTSMAX3.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "beINSPORTSMAX4.qa": {
+    "epgid": "beINSPORTSMAX4.qa",
+    "name": "beINSPORTSMAX4.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "beINSPORTSMAX5.qa": {
+    "epgid": "beINSPORTSMAX5.qa",
+    "name": "beINSPORTSMAX5.qa",
+    "logo": "",
+    "source": "OPENEPG"
+  },
+  "beINSPORTSMAX6.qa": {
+    "epgid": "beINSPORTSMAX6.qa",
+    "name": "beINSPORTSMAX6.qa",
     "logo": "",
     "source": "OPENEPG"
   },
