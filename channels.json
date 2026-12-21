@@ -2117,18 +2117,6 @@
     "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5721803'&EntityType='Item'&EntityId='97073'&Width=1920&Height=1080",
     "source": "SG"
   },
-  "535294": {
-    "epgid": "535294",
-    "name": "LIVE 2",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='5721800'&EntityType='Item'&EntityId='97078'&Width=1920&Height=1080",
-    "source": "SG"
-  },
-  "98202": {
-    "epgid": "98202",
-    "name": "LIVE 5",
-    "logo": "https://prod98.togglestatic.com/shain/v1/dataservice/ResizeImage/$value?Format='png'&Quality=85&ImageId='6215768'&EntityType='Item'&EntityId='98202'&Width=1920&Height=1080",
-    "source": "SG"
-  },
   "507899": {
     "epgid": "507899",
     "name": "MasterChef",
