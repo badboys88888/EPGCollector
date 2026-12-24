@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-24T21:03:21Z",
+ "updated_utc": "2026-12-24T21:13:38Z",
  "channels_total": 401,
- "channels_covered": 235,
- "programmes": 8663,
+ "channels_covered": 239,
+ "programmes": 8798,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -309,10 +309,16 @@
    "channels": 2,
    "programmes": 97,
    "new_programmes": 95
+  },
+  "extra:beinsports.com.tr.xml": {
+   "ok": true,
+   "channels": 4,
+   "programmes": 135,
+   "new_programmes": 135
   }
  },
  "new_translated": 50,
- "cache_size": 6350,
+ "cache_size": 6444,
  "missing_channels": [
   "30AGolfKingdom.us@SD",
   "5Gold.il@SD",
@@ -475,10 +481,6 @@
   "WorldPokerTour.us@Poland",
   "WorldofFreesports.de@SD",
   "Xsports.br@SD",
-  "ZiggoSport.nl@SD",
-  "beINSports1Turk.tr@SD",
-  "beINSports2Turk.tr@SD",
-  "beINSports3Turk.tr@SD",
-  "beINSports4Turk.tr@SD"
+  "ZiggoSport.nl@SD"
  ]
 }
