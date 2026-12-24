@@ -268,6 +268,39 @@ TEAM_GLOSSARY = {
     "Cleveland Browns": "克利夫兰布朗", "Cincinnati Bengals": "辛辛那提猛虎",
     "Indianapolis Colts": "印第安纳波利斯小马", "Tennessee Titans": "田纳西泰坦",
     "Jacksonville Jaguars": "杰克逊维尔美洲虎", "Houston Texans": "休斯敦德州人",
+    # 南美/解放者杯
+    "Palmeiras": "帕尔梅拉斯", "Cerro Porteño": "波特诺山丘",
+    "Flamengo": "弗拉门戈", "Fluminense": "弗鲁米嫩塞",
+    "Botafogo": "博塔弗戈", "São Paulo": "圣保罗",
+    "Corinthians": "科林蒂安", "Grêmio": "格雷米奥",
+    "River Plate": "河床", "Boca Juniors": "博卡青年",
+    "Racing Club": "阿韦亚内达竞技", "Independiente": "独立队",
+    "Estudiantes": "拉普拉塔大学生", "Rosario Central": "罗萨里奥中央",
+    "Vélez Sarsfield": "萨斯菲尔德", "Peñarol": "佩纳罗尔",
+    "Olimpia": "奥林匹亚", "Libertad": "自由队",
+    "Atlético Nacional": "国民竞技", "Millonarios": "百万富翁",
+    "América de Cali": "卡利美洲", "LDU Quito": "基多大学",
+    "Belgrano": "贝尔格拉诺", "Atlético Mineiro": "米内罗竞技",
+    "Cruzeiro": "克鲁塞罗", "Internacional": "南里奥格兰德国际",
+    # MLS/墨西哥
+    "Inter Miami": "迈阿密国际", "LA Galaxy": "洛杉矶银河",
+    "Los Angeles FC": "洛杉矶FC", "New York City FC": "纽约城",
+    "Seattle Sounders": "西雅图海湾人", "Atlanta United": "亚特兰大联",
+    "Toronto FC": "多伦多FC", "Vancouver Whitecaps": "温哥华白帽",
+    "Portland Timbers": "波特兰伐木工", "Austin FC": "奥斯汀FC",
+    "Columbus Crew": "哥伦布机员", "FC Cincinnati": "辛辛那提FC",
+    "Orlando City": "奥兰多城", "Nashville SC": "纳什维尔SC",
+    "Charlotte FC": "夏洛特FC", "Chicago Fire": "芝加哥火焰",
+    "Houston Dynamo": "休斯敦迪纳摩", "Real Salt Lake": "皇家盐湖城",
+    "Colorado Rapids": "科罗拉多急流", "FC Dallas": "达拉斯FC",
+    "Minnesota United": "明尼苏达联",
+    "New England Revolution": "新英格兰革命",
+    "Philadelphia Union": "费城联合", "New York Red Bulls": "纽约红牛",
+    "Club América": "墨西哥美洲", "Cruz Azul": "蓝十字",
+    "Pumas UNAM": "墨西哥美洲狮", "Tigres UANL": "老虎队",
+    "Monterrey": "蒙特雷", "Toluca": "托卢卡", "Pachuca": "帕丘卡",
+    "Santos Laguna": "桑托斯拉古纳", "Atlas": "阿特拉斯",
+    "Necaxa": "内卡萨", "Tijuana": "蒂华纳", "Puebla": "普埃布拉",
     # 国家队（常见）
     "Spain": "西班牙", "Argentina": "阿根廷", "France": "法国",
     "Germany": "德国", "Italy": "意大利", "Portugal": "葡萄牙",
@@ -276,19 +309,292 @@ TEAM_GLOSSARY = {
     "Mexico": "墨西哥", "Japan": "日本", "South Korea": "韩国",
     "Australia": "澳大利亚", "Morocco": "摩洛哥", "Senegal": "塞内加尔",
     "Nigeria": "尼日利亚", "Cameroon": "喀麦隆", "Ghana": "加纳",
+    "England": "英格兰", "Scotland": "苏格兰", "Wales": "威尔士",
+    "USA": "美国", "United States": "美国", "Canada": "加拿大",
+    "China": "中国", "Qatar": "卡塔尔", "Iran": "伊朗", "Iraq": "伊拉克",
+    "Uzbekistan": "乌兹别克斯坦", "Saudi Arabia": "沙特阿拉伯",
+    "United Arab Emirates": "阿联酋", "Tunisia": "突尼斯",
+    "Egypt": "埃及", "Algeria": "阿尔及利亚", "Denmark": "丹麦",
+    "Sweden": "瑞典", "Norway": "挪威", "Austria": "奥地利",
+    "Switzerland": "瑞士", "Poland": "波兰", "Ukraine": "乌克兰",
+    "Turkey": "土耳其", "Türkiye": "土耳其", "Greece": "希腊",
+    "Czechia": "捷克", "Czech Republic": "捷克", "Serbia": "塞尔维亚",
+    "Chile": "智利", "Peru": "秘鲁", "Ecuador": "厄瓜多尔",
+    "Paraguay": "巴拉圭", "Bolivia": "玻利维亚", "Venezuela": "委内瑞拉",
+    "New Zealand": "新西兰", "India": "印度", "Thailand": "泰国",
+    "Vietnam": "越南", "Indonesia": "印度尼西亚", "Malaysia": "马来西亚",
+    "Philippines": "菲律宾", "Singapore": "新加坡",
+    "South Africa": "南非", "Costa Rica": "哥斯达黎加",
+    "Panama": "巴拿马", "Honduras": "洪都拉斯", "Jamaica": "牙买加",
+    "Iceland": "冰岛", "Ireland": "爱尔兰", "Finland": "芬兰",
+    "Hungary": "匈牙利", "Romania": "罗马尼亚", "Slovakia": "斯洛伐克",
+    "Slovenia": "斯洛文尼亚", "Albania": "阿尔巴尼亚",
+    "Israel": "以色列", "Palestine": "巴勒斯坦", "Lebanon": "黎巴嫩",
+    "Syria": "叙利亚", "Oman": "阿曼", "Bahrain": "巴林",
+    "Kuwait": "科威特", "Kyrgyzstan": "吉尔吉斯斯坦",
+    "Tajikistan": "塔吉克斯坦", "Turkmenistan": "土库曼斯坦",
+    "Afghanistan": "阿富汗", "Bangladesh": "孟加拉国",
+    "Sri Lanka": "斯里兰卡", "Nepal": "尼泊尔", "Myanmar": "缅甸",
+    "Cambodia": "柬埔寨", "Laos": "老挝", "Hong Kong": "中国香港",
+    "Chinese Taipei": "中国台北", "North Korea": "朝鲜",
+    "Mongolia": "蒙古", "Mali": "马里", "Zambia": "赞比亚",
+    "Angola": "安哥拉", "Gabon": "加蓬", "Benin": "贝宁",
+    "Mozambique": "莫桑比克", "Zimbabwe": "津巴布韦",
+    "Uganda": "乌干达", "Tanzania": "坦桑尼亚",
+    "Ivory Coast": "科特迪瓦", "Côte d'Ivoire": "科特迪瓦",
+    "Guinea": "几内亚", "Burkina Faso": "布基纳法索",
+}
+# 球队简称：电视转播记分牌左上角那种缩写，输出为「中文名(简称)」，
+# 方便对着画面对号。只收能确定的，拿不准的不加；联赛/赛事名不加。
+TEAM_ABBR = {
+    # 英格兰
+    "Manchester City": "MCI", "Manchester United": "MUN",
+    "Liverpool": "LIV", "Arsenal": "ARS", "Chelsea": "CHE",
+    "Tottenham Hotspur": "TOT", "Tottenham": "TOT",
+    "Newcastle United": "NEW", "Aston Villa": "AVL",
+    "Brighton & Hove Albion": "BHA", "Brighton": "BHA",
+    "West Ham United": "WHU", "West Ham": "WHU", "Everton": "EVE",
+    "Fulham": "FUL", "Crystal Palace": "CRY", "Brentford": "BRE",
+    "AFC Bournemouth": "BOU", "Bournemouth": "BOU",
+    "Wolverhampton Wanderers": "WOL", "Wolves": "WOL",
+    "Nottingham Forest": "NFO", "Leicester City": "LEI",
+    "Leeds United": "LEE", "Sunderland": "SUN", "Burnley": "BUR",
+    "Hull City": "HUL", "Coventry City": "COV", "Ipswich Town": "IPS",
+    "Southampton": "SOU", "Sheffield United": "SHU",
+    "Middlesbrough": "MID", "Blackburn Rovers": "BLA",
+    "Stoke City": "STO", "Watford": "WAT", "Norwich City": "NOR",
+    "West Bromwich Albion": "WBA", "Birmingham City": "BIR",
+    "Derby County": "DER", "Preston North End": "PNE",
+    "Swansea City": "SWA", "Cardiff City": "CAR",
+    # 西班牙
+    "Real Madrid": "RMA", "Barcelona": "BAR",
+    "Atlético de Madrid": "ATM", "Atletico Madrid": "ATM",
+    "Atlético Madrid": "ATM", "Sevilla": "SEV",
+    "Real Sociedad": "RSO", "Villarreal": "VIL", "Real Betis": "BET",
+    "Athletic Bilbao": "ATH", "Athletic Club": "ATH",
+    "Valencia": "VAL", "Girona": "GIR", "Osasuna": "OSA",
+    "Getafe": "GET", "Celta de Vigo": "CEL", "Celta Vigo": "CEL",
+    "Mallorca": "MLL", "Rayo Vallecano": "RAY", "Las Palmas": "LPA",
+    "Alavés": "ALA", "Espanyol": "ESP", "Elche": "ELC",
+    "Levante": "LEV", "Real Oviedo": "OVI",
+    "Deportivo de A Coruña": "DEP", "Deportivo La Coruña": "DEP",
+    "Racing de Santander": "RAC", "Málaga": "MAL",
+    "Real Zaragoza": "ZAR", "Cadiz": "CAD", "Cádiz": "CAD",
+    # 法国
+    "Paris Saint-Germain": "PSG", "Paris SG": "PSG", "PSG": "PSG",
+    "Paris FC": "PFC", "Marseille": "OM", "Monaco": "MON",
+    "Lille": "LIL", "Lyon": "OL", "Nice": "NIC", "Lens": "RCL",
+    "Rennes": "REN", "Toulouse": "TFC", "Nantes": "NAN",
+    "Strasbourg": "STR", "Brest": "BRE", "Lorient": "LOR",
+    "Auxerre": "AUX", "Havre AC": "HAC", "Le Havre": "HAC",
+    "Angers": "ANG", "Metz": "MET", "Troyes": "ESTAC",
+    "Montpellier": "MHSC", "Saint-Étienne": "ASSE",
+    "Saint Etienne": "ASSE", "Bordeaux": "BOR",
+    # 意大利
+    "Inter Milan": "INT", "AC Milan": "MIL", "Juventus": "JUV",
+    "Napoli": "NAP", "Roma": "ROM", "Lazio": "LAZ",
+    "Atalanta": "ATA", "Fiorentina": "FIO", "Bologna": "BOL",
+    "Torino": "TOR", "Udinese": "UDI", "Genoa": "GEN",
+    "Cagliari": "CAG", "Verona": "VER", "Lecce": "LEC",
+    "Parma": "PAR", "Como": "COM", "Empoli": "EMP", "Monza": "MON",
+    "Venezia": "VEN", "Sassuolo": "SAS", "Pisa": "PIS",
+    "Cremonese": "CRE",
+    # 德国
+    "Bayern Munich": "BAY", "Bayern München": "BAY",
+    "Borussia Dortmund": "BVB", "Dortmund": "BVB",
+    "Bayer Leverkusen": "B04", "Leverkusen": "B04",
+    "RB Leipzig": "RBL", "VfB Stuttgart": "VFB", "Stuttgart": "VFB",
+    "Eintracht Frankfurt": "SGE", "Frankfurt": "SGE",
+    "Wolfsburg": "WOB", "Freiburg": "SCF", "Hoffenheim": "TSG",
+    "Mainz": "M05", "Augsburg": "FCA",
+    "Borussia Mönchengladbach": "BMG", "Werder Bremen": "SVW",
+    "Union Berlin": "FCU", "Heidenheim": "FCH", "St. Pauli": "STP",
+    "Cologne": "KOE", "Hamburger SV": "HSV", "Schalke": "S04",
+    # 亚洲
+    "Tampines Rovers": "TAM", "Lion City Sailors": "LCS",
+    "Johor Darul Ta'zim": "JDT", "Buriram United": "BUR",
+    "Kashima Antlers": "KAS", "Gamba Osaka": "GAM",
+    "Vissel Kobe": "VIS", "Kawasaki Frontale": "KAW",
+    "Yokohama F. Marinos": "MAR", "Urawa Red Diamonds": "URA",
+    "Kashiwa Reysol": "REY", "Jeonbuk Hyundai Motors": "JEO",
+    "Jeonbuk": "JEO", "Ulsan HD": "ULS", "Ulsan Hyundai": "ULS",
+    "Pohang Steelers": "POH", "FC Seoul": "SEO",
+    "Al Hilal SC": "HIL", "Al Hilal": "HIL", "Al Nassr Club": "NSR",
+    "Al Nassr": "NSR", "Al Ittihad Club": "ITT", "Al Ittihad": "ITT",
+    "Al Ahli Saudi": "AHL", "Al Ahli": "AHL", "Al Sadd": "SAD",
+    "Al Duhail": "DUH", "Al Rayyan SC": "RAY", "Al Rayyan": "RAY",
+    "Al Gharafa": "GHA", "Al Ain FC": "AIN", "Al Ain": "AIN",
+    "Esteghlal FC": "EST", "Esteghlal": "EST", "Persepolis": "PER",
+    "Melbourne Victory": "MVC", "Sydney FC": "SYD",
+    "Adelaide United": "ADL", "Wellington Phoenix": "WEL",
+    "Kitchee": "KIT", "East Bengal FC": "EB",
+    # 中东/非洲
+    "Al Ahly FC": "AHL", "Zamalek": "ZAM", "Pyramids FC": "PYR",
+    "Raja CA": "RAJ", "Wydad AC": "WYD", "MC Alger": "MCA",
+    "USM Alger": "USM", "Belouizdad": "CRB",
+    "Espérance de Tunis": "EST", "CS Sfaxien": "CSS",
+    "RS Berkane": "RSB", "AS FAR": "FAR",
+    "Mamelodi Sundowns": "SUN", "Young Africans": "YAN",
+    "Simba SC": "SIM",
+    # 土耳其/欧洲其他
+    "Beşiktaş": "BJK", "Fenerbahçe": "FEN", "Galatasaray": "GAL",
+    "Trabzonspor": "TRA", "Panathinaikos": "PAO",
+    "Olympiacos": "OLY", "Benfica": "BEN", "Lisboa e Benfica": "BEN",
+    "Sporting CP": "SCP", "Porto": "FCP", "Ajax": "AJA",
+    "PSV": "PSV", "Feyenoord": "FEY", "Celtic": "CEL",
+    "Rangers": "RAN", "Nordsjælland": "FCN", "Midtjylland": "FCM",
+    "Hajduk Split": "HAJ",
+    # NBA
+    "LA Lakers": "LAL", "Los Angeles Lakers": "LAL",
+    "Boston Celtics": "BOS", "Golden State Warriors": "GSW",
+    "Chicago Bulls": "CHI", "Miami Heat": "MIA",
+    "New York Knicks": "NYK", "Brooklyn Nets": "BKN",
+    "LA Clippers": "LAC", "Phoenix Suns": "PHX",
+    "Dallas Mavericks": "DAL", "Denver Nuggets": "DEN",
+    "Milwaukee Bucks": "MIL", "Philadelphia 76ers": "PHI",
+    "Toronto Raptors": "TOR", "Houston Rockets": "HOU",
+    "San Antonio Spurs": "SAS", "Oklahoma City Thunder": "OKC",
+    "Minnesota Timberwolves": "MIN", "Memphis Grizzlies": "MEM",
+    "New Orleans Pelicans": "NOP", "Sacramento Kings": "SAC",
+    "Utah Jazz": "UTA", "Portland Trail Blazers": "POR",
+    "Washington Wizards": "WAS", "Charlotte Hornets": "CHA",
+    "Atlanta Hawks": "ATL", "Cleveland Cavaliers": "CLE",
+    "Detroit Pistons": "DET", "Indiana Pacers": "IND",
+    "Orlando Magic": "ORL",
+    # NFL（记分牌常用写法，含两字母）
+    "Kansas City Chiefs": "KC", "Philadelphia Eagles": "PHI",
+    "Dallas Cowboys": "DAL", "New England Patriots": "NE",
+    "Green Bay Packers": "GB", "Pittsburgh Steelers": "PIT",
+    "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",
+    "Miami Dolphins": "MIA", "New York Jets": "NYJ",
+    "Denver Broncos": "DEN", "Las Vegas Raiders": "LV",
+    "Los Angeles Chargers": "LAC", "San Francisco 49ers": "SF",
+    "Seattle Seahawks": "SEA", "Los Angeles Rams": "LAR",
+    "Arizona Cardinals": "ARI", "Minnesota Vikings": "MIN",
+    "Chicago Bears": "CHI", "Detroit Lions": "DET",
+    "New Orleans Saints": "NO", "Tampa Bay Buccaneers": "TB",
+    "Atlanta Falcons": "ATL", "Carolina Panthers": "CAR",
+    "Washington Commanders": "WAS", "New York Giants": "NYG",
+    "Cleveland Browns": "CLE", "Cincinnati Bengals": "CIN",
+    "Indianapolis Colts": "IND", "Tennessee Titans": "TEN",
+    "Jacksonville Jaguars": "JAX", "Houston Texans": "HOU",
+    # 南美/MLS/墨西哥
+    "Palmeiras": "PAL", "Cerro Porteño": "CCP", "Flamengo": "FLA",
+    "Fluminense": "FLU", "Botafogo": "BOT", "São Paulo": "SAO",
+    "Corinthians": "COR", "Grêmio": "GRE", "River Plate": "RIV",
+    "Boca Juniors": "BOC", "Racing Club": "RAC",
+    "Independiente": "IND", "Estudiantes": "EST",
+    "Rosario Central": "ROS", "Vélez Sarsfield": "VEL",
+    "Peñarol": "PEN", "Olimpia": "OLI", "Libertad": "LIB",
+    "Atlético Nacional": "ATL", "Millonarios": "MIL",
+    "América de Cali": "AME", "LDU Quito": "LDU",
+    "Belgrano": "BEL", "Atlético Mineiro": "CAM",
+    "Cruzeiro": "CRU", "Internacional": "INT",
+    "Inter Miami": "MIA", "LA Galaxy": "LA", "Los Angeles FC": "LAFC",
+    "New York City FC": "NYC", "Seattle Sounders": "SEA",
+    "Atlanta United": "ATL", "Toronto FC": "TOR",
+    "Vancouver Whitecaps": "VAN", "Portland Timbers": "POR",
+    "Austin FC": "ATX", "Columbus Crew": "CLB",
+    "FC Cincinnati": "CIN", "Orlando City": "ORL",
+    "Nashville SC": "NSH", "Charlotte FC": "CLT",
+    "Chicago Fire": "CHI", "Houston Dynamo": "HOU",
+    "Real Salt Lake": "RSL", "Colorado Rapids": "COL",
+    "FC Dallas": "DAL", "Minnesota United": "MIN",
+    "New England Revolution": "NE", "Philadelphia Union": "PHI",
+    "New York Red Bulls": "RBNY", "Club América": "AME",
+    "Cruz Azul": "CAZ", "Pumas UNAM": "PUM", "Tigres UANL": "TIG",
+    "Monterrey": "MTY", "Toluca": "TOL", "Pachuca": "PAC",
+    "Santos Laguna": "SAN", "Atlas": "ATS", "Necaxa": "NEC",
+    "Tijuana": "TIJ", "Puebla": "PUE",
+    # 国家队（FIFA 三字母码）
+    "Spain": "ESP", "Argentina": "ARG", "France": "FRA",
+    "Germany": "GER", "Italy": "ITA", "Portugal": "POR",
+    "Netherlands": "NED", "Belgium": "BEL", "Croatia": "CRO",
+    "Brazil": "BRA", "Uruguay": "URU", "Colombia": "COL",
+    "Mexico": "MEX", "Japan": "JPN", "South Korea": "KOR",
+    "Australia": "AUS", "Morocco": "MAR", "Senegal": "SEN",
+    "Nigeria": "NGA", "Cameroon": "CMR", "Ghana": "GHA",
+    "England": "ENG", "Scotland": "SCO", "Wales": "WAL",
+    "USA": "USA", "United States": "USA", "Canada": "CAN",
+    "China": "CHN", "Qatar": "QAT", "Iran": "IRN", "Iraq": "IRQ",
+    "Uzbekistan": "UZB", "Saudi Arabia": "KSA",
+    "United Arab Emirates": "UAE", "Tunisia": "TUN", "Egypt": "EGY",
+    "Algeria": "ALG", "Denmark": "DEN", "Sweden": "SWE",
+    "Norway": "NOR", "Austria": "AUT", "Switzerland": "SUI",
+    "Poland": "POL", "Ukraine": "UKR", "Turkey": "TUR",
+    "Türkiye": "TUR", "Greece": "GRE", "Czechia": "CZE",
+    "Czech Republic": "CZE", "Serbia": "SRB", "Chile": "CHI",
+    "Peru": "PER", "Ecuador": "ECU", "Paraguay": "PAR",
+    "Bolivia": "BOL", "Venezuela": "VEN", "New Zealand": "NZL",
+    "India": "IND", "Thailand": "THA", "Vietnam": "VIE",
+    "Indonesia": "IDN", "Malaysia": "MAS", "Philippines": "PHI",
+    "Singapore": "SIN", "South Africa": "RSA", "Costa Rica": "CRC",
+    "Panama": "PAN", "Honduras": "HON", "Jamaica": "JAM",
+    "Iceland": "ISL", "Ireland": "IRL", "Finland": "FIN",
+    "Hungary": "HUN", "Romania": "ROU", "Slovakia": "SVK",
+    "Slovenia": "SVN", "Albania": "ALB", "Israel": "ISR",
+    "Palestine": "PLE", "Lebanon": "LBN", "Syria": "SYR",
+    "Oman": "OMA", "Bahrain": "BHR", "Kuwait": "KUW",
+    "Kyrgyzstan": "KGZ", "Tajikistan": "TJK", "Turkmenistan": "TKM",
+    "Afghanistan": "AFG", "Bangladesh": "BAN", "Sri Lanka": "SRI",
+    "Nepal": "NEP", "Myanmar": "MYA", "Cambodia": "CAM",
+    "Laos": "LAO", "Hong Kong": "HKG", "Chinese Taipei": "TPE",
+    "North Korea": "PRK", "Mongolia": "MNG", "Mali": "MLI",
+    "Zambia": "ZAM", "Angola": "ANG", "Gabon": "GAB",
+    "Benin": "BEN", "Mozambique": "MOZ", "Zimbabwe": "ZIM",
+    "Uganda": "UGA", "Tanzania": "TAN", "Ivory Coast": "CIV",
+    "Côte d'Ivoire": "CIV", "Guinea": "GUI", "Burkina Faso": "BFA",
+}
+# 机翻已是中文时的别名（中文名→简称），含翻译变体，防子串误伤
+ZH_ABBR_EXTRA = {
+    "约旦": "JOR", "香港": "HKG", "阿尔萨德": "SAD", "阿尔雷扬": "RAY",
+    "阿尔希拉尔": "HIL", "利雅得新月": "HIL", "阿尔纳斯尔": "NSR",
+    "阿尔加拉法": "GHA", "阿尔艾因": "AIN", "阿尔杜海勒": "DUH",
+    "杜海尔": "DUH", "阿尔瓦克拉": "WAK", "皇马": "RMA",
+    "巴萨": "BAR", "拜仁": "BAY", "国米": "INT", "尤文": "JUV",
+    "多特": "BVB",
 }
 _GLOSSARY_RE = re.compile(
-    r"(?<![A-Za-zÀ-ÿ])(" + "|".join(
+    r"(?<![A-Za-zÀ-ÿ(])(" + "|".join(
         re.escape(k) for k in sorted(TEAM_GLOSSARY, key=len, reverse=True)
-    ) + r")(?![A-Za-zÀ-ÿ])")
+    ) + r")(?![A-Za-zÀ-ÿ)])")
+# 中文名→简称：由 TEAM_ABBR 推导，冲突的中文名不收（宁缺毋滥）
+_ZH_ABBR = dict(ZH_ABBR_EXTRA)
+for _en, _abbr in TEAM_ABBR.items():
+    _zh = TEAM_GLOSSARY.get(_en)
+    if _zh and _ZH_ABBR.get(_zh, _abbr) == _abbr:
+        _ZH_ABBR[_zh] = _abbr
+    elif _zh:
+        _ZH_ABBR.pop(_zh, None)
+_ZH_NAMES = "|".join(re.escape(k) for k in sorted(_ZH_ABBR, key=len, reverse=True))
+# 只在「对阵」相邻处加简称，避免罗马尼亚/蒙扎赛道/纽约证券交易所这类误伤
+_ZH_BEFORE_RE = re.compile(r"(" + _ZH_NAMES + r")(?=\s*对阵)")
+_ZH_AFTER_RE = re.compile(r"(对阵\s*)(" + _ZH_NAMES + r")(?![\u4e00-\u9fff(（]|\s*\([A-Z0-9]{2,4}\))")
+# 「阿森纳 - 曼联」式：两边都是已知队名才加，单边（如蒙扎赛道）不加
+_ZH_DASH_RE = re.compile(
+    r"(" + _ZH_NAMES + r")(\s+-\s+)(" + _ZH_NAMES + r")"
+    r"(?![\u4e00-\u9fff(（]|\s*\([A-Z0-9]{2,4}\))")
 
 
 def apply_glossary(text):
-    """队名/赛事术语替换 + vs 中文化；缓存命中与新翻译都走这里。"""
+    """队名/赛事术语替换 + 简称 + vs 中文化；缓存命中与新翻译都走这里。
+
+    英文队名替换成「中文(简称)」；机翻已是中文的，只在「对阵」相邻
+    位置补简称。已有括号的不重复加，联赛/赛事名不加。
+    """
     if not text:
         return text
+    text = re.sub(r"\s+(?:vs\.?|VS)\s+", " 对阵 ", text)
+
+    # 英文名先译中文，简称统一由下面「对阵」相邻规则补，
+    # 避免科威特骆驼赛这类非比赛语境也挂国家码
     text = _GLOSSARY_RE.sub(lambda m: TEAM_GLOSSARY[m.group(1)], text)
-    text = re.sub(r"\s+vs\.?\s+", " 对阵 ", text)
+    text = _ZH_BEFORE_RE.sub(lambda m: f"{m.group(1)}({_ZH_ABBR[m.group(1)]})", text)
+    text = _ZH_AFTER_RE.sub(
+        lambda m: f"{m.group(1)}{m.group(2)}({_ZH_ABBR[m.group(2)]})", text)
+    text = _ZH_DASH_RE.sub(
+        lambda m: f"{m.group(1)}({_ZH_ABBR[m.group(1)]}){m.group(2)}"
+                  f"{m.group(3)}({_ZH_ABBR[m.group(3)]})", text)
     return text
 
 
