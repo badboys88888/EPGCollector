@@ -75,7 +75,12 @@ def main():
             run(["git", "commit", "-m",
                  "Update sports EPG zh " + time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())],
                 cwd=ROOT)
-            run(["git", "push"], cwd=ROOT, timeout=300)
+            for attempt in range(3):
+                if run(["git", "push"], cwd=ROOT, timeout=300) == 0:
+                    break
+                # 期间有人推了新提交：rebase 后重试
+                print(f"push rejected, pull --rebase retry {attempt + 1}")
+                run(["git", "pull", "--rebase"], cwd=ROOT, timeout=300)
         else:
             print("sports outputs unchanged, no commit")
     print(f"sports epg total {time.time()-t0:.0f}s")
