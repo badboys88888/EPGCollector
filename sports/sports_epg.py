@@ -69,34 +69,41 @@ def translate_batch(texts, cache):
     i = 0
     while i < len(todo):
         chunk, size = [], 0
-        while i < len(todo) and size + len(todo[i]) < 1500 and len(chunk) < 30:
+        while i < len(todo) and size + len(todo[i]) < 3500 and len(chunk) < 50:
             chunk.append(todo[i])
             size += len(todo[i]) + len(SEP)
             i += 1
         q = SEP.join(chunk)
         url = ("https://translate.googleapis.com/translate_a/single"
                "?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" + urllib.parse.quote(q))
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                resp = json.loads(r.read().decode("utf-8"))
-            zh = "".join(seg[0] for seg in resp[0] if seg and seg[0])
-            parts = zh.split("@@@")
-            if len(parts) == len(chunk):
-                for src, dst in zip(chunk, parts):
-                    cache[src] = dst.strip()
-                    done += 1
-            else:
-                # 分隔符被吃掉时逐条翻这一批
-                for src in chunk:
-                    cache[src] = translate_one(src)
-                    done += 1
-                    time.sleep(0.3)
-        except Exception as e:
-            print(f"translate batch failed ({e}), keep originals")
-            for src in chunk:
-                cache[src] = src
-        time.sleep(0.4)
+        for attempt in range(5):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    resp = json.loads(r.read().decode("utf-8"))
+                zh = "".join(seg[0] for seg in resp[0] if seg and seg[0])
+                parts = zh.split("@@@")
+                if len(parts) == len(chunk):
+                    for src, dst in zip(chunk, parts):
+                        cache[src] = dst.strip()
+                        done += 1
+                else:
+                    # 分隔符被吃掉时逐条翻这一批
+                    for src in chunk:
+                        zh1 = translate_one(src)
+                        if zh1 != src:
+                            cache[src] = zh1
+                            done += 1
+                        time.sleep(0.5)
+                break
+            except Exception as e:
+                # 429 限流退避重试；失败不写缓存，下次运行再翻
+                wait = 10 * (attempt + 1)
+                print(f"translate batch failed ({e}), retry in {wait}s")
+                time.sleep(wait)
+        else:
+            print("translate batch gave up, keep originals (not cached)")
+        time.sleep(1.0)
     return done
 
 
