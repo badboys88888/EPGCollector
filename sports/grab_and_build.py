@@ -46,7 +46,7 @@ def main():
             rc = run(["npm", "run", "grab", "---",
                       f"--channels={cf}", f"--output={out}",
                       f"--days={DAYS}", "--maxConnections=5"],
-                     cwd=TOOL, timeout=300)
+                     cwd=TOOL, timeout=150)
         except subprocess.TimeoutExpired:
             print(site, "TIMEOUT")
             rc = -1
