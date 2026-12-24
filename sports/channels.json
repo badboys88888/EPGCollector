@@ -1510,5 +1510,97 @@
  {
   "id": "ZonaDAZN.it@SD",
   "name": "Zona DAZN (1080p)"
+ },
+ {
+  "id": "BBCFour.uk@UK",
+  "name": "BBC Four (720p)"
+ },
+ {
+  "id": "BBCNews.uk@Europe",
+  "name": "BBC News Europe"
+ },
+ {
+  "id": "BBCNews.uk@NorthAmerica",
+  "name": "BBC News North America (1080p)"
+ },
+ {
+  "id": "BBCNews.uk@SouthAsia",
+  "name": "BBC News South Asia (720p)"
+ },
+ {
+  "id": "BBCNews.uk@UKHD",
+  "name": "BBC News UK HD (720p)"
+ },
+ {
+  "id": "BBCOne.uk@London",
+  "name": "BBC One (720p)"
+ },
+ {
+  "id": "BBCTwo.uk@HD",
+  "name": "BBC Two HD (720p)"
+ },
+ {
+  "id": "A2CNN.al@SD",
+  "name": "A2 CNN (1080p)"
+ },
+ {
+  "id": "Antena3CNN.ro@HD",
+  "name": "Antena 3 CNN HD (1080i)"
+ },
+ {
+  "id": "Antena3CNN.ro@SD",
+  "name": "Antena 3 CNN (1080p)"
+ },
+ {
+  "id": "CNN.us@HD",
+  "name": "CNN HD (720p)"
+ },
+ {
+  "id": "CNNHeadlines.us@SD",
+  "name": "CNN Headlines (1080p)"
+ },
+ {
+  "id": "CNNIndonesia.id@SD",
+  "name": "CNN Indonesia"
+ },
+ {
+  "id": "CNNInternational.us@Europe",
+  "name": "CNN International (1080p)"
+ },
+ {
+  "id": "CNNInternational.us@LatinAmerica",
+  "name": "CNN International Latin America (1080p)"
+ },
+ {
+  "id": "CNNInternational.us@MENA",
+  "name": "CNN International MENA (1080p)"
+ },
+ {
+  "id": "CNNInternational.us@NorthAmerica",
+  "name": "CNN International North America (1080p)"
+ },
+ {
+  "id": "CNNNews18.in@SD",
+  "name": "CNN News 18 (1080p)"
+ },
+ {
+  "id": "CNNOriginals.us@SD",
+  "name": "CNN Originals (1080p)"
+ },
+ {
+  "id": "CNNPortugal.pt@SD",
+  "name": "CNN Portugal (720p)"
+ },
+ {
+  "id": "CNNPrimaNews.cz@SD",
+  "name": "CNN Prima News (1080p)"
+ },
+ {
+  "id": "CNNTurk.tr@SD",
+  "name": "CNN Turk (1080p)"
+ },
+ {
+  "id": "CNNenEspanol.us@SD",
+  "name": "CNN en Espanol (1080p)"
  }
 ]
