@@ -8,6 +8,7 @@ sports_epg.py 合并翻译 -> GitHub Actions 里自己提交成品。
 只有 GITHUB_ACTIONS=true 时才提交推送）。
 """
 import glob
+import json
 import os
 import re
 import subprocess
@@ -91,6 +92,70 @@ def grab_bein(channels_file, out, days):
     return len(kept)
 
 
+def grab_bein_turk(channels_file, out, days):
+    """beinsports.com.tr 官网自抓（Turk 1-4）：digiturk 接口地区封锁 403，
+    改抓官网 /yayin-akisi/<rewriteId>/<星期> 页 __NEXT_DATA__ 里的
+    listTvGuides（土耳其时间 UTC+3，只有开始时间，结束取下一条开始）。"""
+    tr = timezone(timedelta(hours=3))
+    ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "Chrome/120 Safari/537.36")
+    day_tags = ["pazartesi", "sali", "carsamba", "persembe",
+                "cuma", "cumartesi", "pazar"]  # 周一..周日
+    wanted = {}
+    for c in ET.parse(channels_file).getroot():
+        wanted[c.get("site_id")] = c.get("xmltv_id")
+    today = datetime.now(tr).date()
+    progs = []
+    for rid, xid in wanted.items():
+        seen = set()
+        for i in range(max(int(days), 2) + 1):
+            date = today + timedelta(days=i)
+            url = ("https://www.beinsports.com.tr/yayin-akisi/"
+                   f"{rid}/{day_tags[date.weekday()]}")
+            req = urllib.request.Request(url, headers={"User-Agent": ua})
+            html = urllib.request.urlopen(req, timeout=60).read().decode(
+                "utf-8", "ignore")
+            m = re.search(r'id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+            if not m:
+                continue
+            data = json.loads(m.group(1))["props"]["pageProps"]["data"]
+            if data.get("event_date") != date.isoformat():
+                continue  # 星期页回的是别周的排期，不收
+            items = []
+            for g in data.get("listTvGuides", []):
+                name = (g.get("name") or "").strip()
+                t = g.get("event_time") or ""
+                if not name or not re.match(r"\d{2}:\d{2}", t):
+                    continue
+                start = datetime.strptime(
+                    f"{date.isoformat()} {t[:8]}",
+                    "%Y-%m-%d %H:%M:%S").replace(tzinfo=tr)
+                items.append((start, name))
+            items.sort()
+            for j, (start, name) in enumerate(items):
+                stop = (items[j + 1][0] if j + 1 < len(items)
+                        else start + timedelta(hours=2))
+                key = (xid, start, stop, name)
+                if key not in seen:
+                    seen.add(key)
+                    progs.append(key)
+    progs.sort(key=lambda x: (x[0], x[1]))
+    tv = ET.Element("tv")
+    for xid in sorted(set(wanted.values())):
+        ch = ET.SubElement(tv, "channel", {"id": xid})
+        ET.SubElement(ch, "display-name").text = xid
+    for xid, start, stop, title in progs:
+        pe = ET.SubElement(tv, "programme", {
+            "start": start.astimezone(timezone.utc).strftime(
+                "%Y%m%d%H%M%S +0000"),
+            "stop": stop.astimezone(timezone.utc).strftime(
+                "%Y%m%d%H%M%S +0000"),
+            "channel": xid})
+        ET.SubElement(pe, "title").text = title
+    ET.ElementTree(tv).write(out, encoding="utf-8", xml_declaration=True)
+    return len(progs)
+
+
 def run(cmd, cwd=None, timeout=600):
     print("+", " ".join(cmd), flush=True)
     r = subprocess.run(cmd, cwd=cwd, timeout=timeout)
@@ -118,6 +183,10 @@ def main():
             if site == "bein.com":
                 n_bein = grab_bein(cf, out, DAYS)
                 print(f"bein.com custom grab programmes={n_bein}")
+                rc = 0
+            elif site == "beinsports.com.tr":
+                n_tr = grab_bein_turk(cf, out, DAYS)
+                print(f"beinsports.com.tr custom grab programmes={n_tr}")
                 rc = 0
             else:
                 rc = run(["npm", "run", "grab", "---",
