@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-24T18:40:53Z",
+ "updated_utc": "2026-12-24T19:24:43Z",
  "channels_total": 401,
  "channels_covered": 233,
- "programmes": 9557,
+ "programmes": 8593,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -312,7 +312,7 @@
   }
  },
  "new_translated": 50,
- "cache_size": 6017,
+ "cache_size": 6295,
  "missing_channels": [
   "30AGolfKingdom.us@SD",
   "5Gold.il@SD",
