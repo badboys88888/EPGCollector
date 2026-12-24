@@ -154,6 +154,7 @@ def main():
         for p in progs:
             key = (p["channel"], p["start"], p["stop"], p["title"])
             if key not in all_progs:
+                p["source"] = name
                 all_progs[key] = p
                 new += 1
         covered |= chans
@@ -161,7 +162,30 @@ def main():
                             "programmes": len(progs), "new_programmes": new}
         print(name, per_source[name])
 
-    progs = sorted(all_progs.values(), key=lambda p: (p["channel"], p["start"] or ""))
+    # 同台重叠去重：按来源优先级（bein.com 官方优先）再按开始时间，
+    # 与已保留节目时间重叠的丢弃，避免 APTV 显示错位/重复节目。
+    def _prio(p):
+        src = p.get("source", "")
+        if src == "extra:bein.com.xml":
+            return 0
+        if src.startswith("extra:"):
+            return 1
+        return 2
+
+    ordered = sorted(all_progs.values(),
+                     key=lambda p: (p["channel"], _prio(p), p["start"] or ""))
+    progs, last_stop = [], {}
+    dropped_overlap = 0
+    for p in ordered:
+        ch, start, stop = p["channel"], p["start"] or "", p["stop"] or ""
+        if ch in last_stop and start < last_stop[ch]:
+            dropped_overlap += 1
+            continue
+        progs.append(p)
+        if stop > last_stop.get(ch, ""):
+            last_stop[ch] = stop
+    progs.sort(key=lambda p: (p["channel"], p["start"] or ""))
+    print(f"dropped overlapping programmes={dropped_overlap}")
     covered = {p["channel"] for p in progs}
 
     cache = {}
