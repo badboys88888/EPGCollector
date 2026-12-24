@@ -25,23 +25,6 @@ SOURCES = [
 CACHE_PATH = os.path.join(BASE, "translate_cache.json")
 SEP = "\n@@@\n"
 
-# 体育术语表：机翻易错词后处理（Court 是球场不是法院）
-OVERRIDES = {
-    "Court Central": "中央球场",
-    "Centre Court": "中央球场",
-    "Center Court": "中央球场",
-    "Grand Slam": "大满贯",
-    "Roland Garros": "法网（罗兰·加洛斯）",
-    "Wimbledon": "温网",
-}
-def fix_terms(src, dst):
-    if src in OVERRIDES:
-        return OVERRIDES[src]
-    if "court" in src.lower():
-        dst = dst.replace("中央法院", "中央球场").replace("法院", "球场")
-    dst = dst.replace("大满贯赛事", "大满贯")
-    return dst
-
 
 def download(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -76,6 +59,12 @@ def parse_guide(data, wanted):
 
 def is_chinese(text):
     return bool(re.search(r"[\u4e00-\u9fff]", text))
+
+
+def fix_terms(src, dst):
+    if 'court' in src.lower():
+        dst = dst.replace('中央法院', '中央球场').replace('法院', '球场')
+    return dst
 
 
 def translate_batch(texts, cache):
@@ -179,8 +168,6 @@ def main():
     if os.path.exists(CACHE_PATH):
         cache = json.load(open(CACHE_PATH, encoding="utf-8"))
     texts = [p["title"] for p in progs] + [p["desc"] for p in progs if p["desc"]]
-    for k in list(cache):
-        cache[k] = fix_terms(k, cache[k])
     new_translated = translate_batch(texts, cache)
     json.dump(cache, open(CACHE_PATH, "w", encoding="utf-8"),
               ensure_ascii=False, sort_keys=True)
