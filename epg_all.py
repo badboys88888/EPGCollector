@@ -2683,5 +2683,26 @@ def main():
     return 0
 
 
+def run_sports_epg():
+    """体育中文 EPG 步（2026-12-25 加）：iptv-org/epg 按站抓取 +
+    合并翻译，成品 sports/sports-epg-zh.xml.gz 自己提交。
+    失败只打日志，绝不拖垮主 EPG 管线。"""
+    import subprocess
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "sports", "grab_and_build.py")
+    if not os.path.exists(script):
+        log("[sports] sports/grab_and_build.py 不存在，跳过")
+        return
+    log("\n---- [sports] 体育中文 EPG ----")
+    try:
+        r = subprocess.run([sys.executable, script], timeout=3600)
+        log(f"[sports] 完成 exit={r.returncode}")
+    except Exception as e:
+        log(f"[sports] FAIL：{type(e).__name__}: {e}（跳过，不中断）")
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    _rc = main()
+    if not any(a.startswith("--only") for a in sys.argv[1:]):
+        run_sports_epg()
+    sys.exit(_rc)
