@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-24T18:07:35Z",
+ "updated_utc": "2026-12-24T18:40:53Z",
  "channels_total": 401,
  "channels_covered": 233,
- "programmes": 9454,
+ "programmes": 9557,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -24,15 +24,15 @@
   },
   "extra:bein.com.xml": {
    "ok": true,
-   "channels": 16,
-   "programmes": 627,
-   "new_programmes": 619
+   "channels": 28,
+   "programmes": 1229,
+   "new_programmes": 1221
   },
   "extra:beinsports.com.xml": {
    "ok": true,
-   "channels": 5,
-   "programmes": 222,
-   "new_programmes": 217
+   "channels": 1,
+   "programmes": 33,
+   "new_programmes": 32
   },
   "extra:cableplus.com.uy.fb.xml": {
    "ok": true,
@@ -72,9 +72,9 @@
   },
   "extra:epg.iptvx.one.xml": {
    "ok": true,
-   "channels": 23,
-   "programmes": 828,
-   "new_programmes": 828
+   "channels": 15,
+   "programmes": 514,
+   "new_programmes": 514
   },
   "extra:foxtel.com.au.fb.xml": {
    "ok": true,
@@ -311,8 +311,8 @@
    "new_programmes": 95
   }
  },
- "new_translated": 743,
- "cache_size": 5967,
+ "new_translated": 50,
+ "cache_size": 6017,
  "missing_channels": [
   "30AGolfKingdom.us@SD",
   "5Gold.il@SD",
