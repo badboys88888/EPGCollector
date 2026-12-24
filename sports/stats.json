@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-24T19:24:43Z",
+ "updated_utc": "2026-12-24T20:19:49Z",
  "channels_total": 401,
- "channels_covered": 233,
- "programmes": 8593,
+ "channels_covered": 235,
+ "programmes": 8663,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -156,9 +156,9 @@
   },
   "extra:mi.tv.xml": {
    "ok": true,
-   "channels": 3,
-   "programmes": 145,
-   "new_programmes": 145
+   "channels": 4,
+   "programmes": 176,
+   "new_programmes": 176
   },
   "extra:movistarplus.es.xml": {
    "ok": true,
@@ -264,9 +264,9 @@
   },
   "extra:tvpassport.com.xml": {
    "ok": true,
-   "channels": 4,
-   "programmes": 201,
-   "new_programmes": 199
+   "channels": 5,
+   "programmes": 240,
+   "new_programmes": 238
   },
   "extra:tvplus.com.tr.fb.xml": {
    "ok": true,
@@ -312,7 +312,7 @@
   }
  },
  "new_translated": 50,
- "cache_size": 6295,
+ "cache_size": 6350,
  "missing_channels": [
   "30AGolfKingdom.us@SD",
   "5Gold.il@SD",
@@ -354,9 +354,7 @@
   "DSportsUruguayPremium.uy@SD",
   "DTPlay.bo@SD",
   "ESPN.us@HD",
-  "ESPN2.us@HD",
   "ESPN6LatinAmerica.us@SD",
-  "ESPNPremium.ar@HD",
   "ESPNU.us@HD",
   "ElCanaldelFutbol.ec@SD",
   "EntelGolPlus.bo@SD",
