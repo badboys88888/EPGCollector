@@ -1,38 +1,38 @@
 {
- "updated_utc": "2026-12-24T17:20:10Z",
- "channels_total": 378,
- "channels_covered": 202,
- "programmes": 7466,
+ "updated_utc": "2026-12-24T18:07:35Z",
+ "channels_total": 401,
+ "channels_covered": 233,
+ "programmes": 9454,
  "per_source": {
   "kanya-us": {
    "ok": true,
-   "channels": 44,
-   "programmes": 1500,
-   "new_programmes": 1338
+   "channels": 47,
+   "programmes": 1675,
+   "new_programmes": 1512
   },
   "broadcastatlas": {
    "ok": true,
-   "channels": 58,
-   "programmes": 1583,
-   "new_programmes": 1249
+   "channels": 67,
+   "programmes": 1917,
+   "new_programmes": 1526
   },
   "extra:airtelxstream.in.xml": {
    "ok": true,
-   "channels": 2,
-   "programmes": 175,
-   "new_programmes": 173
+   "channels": 4,
+   "programmes": 338,
+   "new_programmes": 331
   },
   "extra:bein.com.xml": {
    "ok": true,
-   "channels": 9,
-   "programmes": 339,
-   "new_programmes": 331
+   "channels": 16,
+   "programmes": 627,
+   "new_programmes": 619
   },
   "extra:beinsports.com.xml": {
    "ok": true,
-   "channels": 4,
-   "programmes": 160,
-   "new_programmes": 156
+   "channels": 5,
+   "programmes": 222,
+   "new_programmes": 217
   },
   "extra:cableplus.com.uy.fb.xml": {
    "ok": true,
@@ -42,9 +42,9 @@
   },
   "extra:canalplus.com.xml": {
    "ok": true,
-   "channels": 1,
-   "programmes": 22,
-   "new_programmes": 22
+   "channels": 2,
+   "programmes": 122,
+   "new_programmes": 51
   },
   "extra:distro.tv.fb.xml": {
    "ok": true,
@@ -82,6 +82,12 @@
    "programmes": 92,
    "new_programmes": 46
   },
+  "extra:freeview.co.uk.xml": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 100,
+   "new_programmes": 100
+  },
   "extra:gatotv.com.fb.xml": {
    "ok": true,
    "channels": 1,
@@ -90,9 +96,9 @@
   },
   "extra:gatotv.com.xml": {
    "ok": true,
-   "channels": 9,
-   "programmes": 334,
-   "new_programmes": 330
+   "channels": 12,
+   "programmes": 550,
+   "new_programmes": 517
   },
   "extra:gigatv.3bbtv.co.th.xml": {
    "ok": true,
@@ -102,9 +108,9 @@
   },
   "extra:guidatv.sky.it.xml": {
    "ok": true,
-   "channels": 7,
-   "programmes": 349,
-   "new_programmes": 349
+   "channels": 9,
+   "programmes": 479,
+   "new_programmes": 456
   },
   "extra:horizon.tv.fb.xml": {
    "ok": true,
@@ -112,11 +118,23 @@
    "programmes": 336,
    "new_programmes": 274
   },
+  "extra:horizon.tv.xml": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 107,
+   "new_programmes": 97
+  },
   "extra:i.mjh.nz.xml": {
    "ok": true,
-   "channels": 22,
-   "programmes": 321,
-   "new_programmes": 321
+   "channels": 23,
+   "programmes": 396,
+   "new_programmes": 333
+  },
+  "extra:ipko.tv.xml": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 29,
+   "new_programmes": 27
   },
   "extra:m.tv.sms.cz.xml": {
    "ok": true,
@@ -129,6 +147,12 @@
    "channels": 1,
    "programmes": 0,
    "new_programmes": 0
+  },
+  "extra:meo.pt.xml": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 36,
+   "new_programmes": 36
   },
   "extra:mi.tv.xml": {
    "ok": true,
@@ -150,9 +174,9 @@
   },
   "extra:mytelly.co.uk.xml": {
    "ok": true,
-   "channels": 2,
-   "programmes": 0,
-   "new_programmes": 0
+   "channels": 5,
+   "programmes": 118,
+   "new_programmes": 71
   },
   "extra:orangetv.orange.es.xml": {
    "ok": true,
@@ -162,8 +186,8 @@
   },
   "extra:plex.tv.fb.xml": {
    "ok": true,
-   "channels": 4,
-   "programmes": 134,
+   "channels": 6,
+   "programmes": 209,
    "new_programmes": 132
   },
   "extra:programacion.tcc.com.uy.xml": {
@@ -174,9 +198,9 @@
   },
   "extra:programetv.ro.xml": {
    "ok": true,
-   "channels": 5,
-   "programmes": 257,
-   "new_programmes": 257
+   "channels": 7,
+   "programmes": 339,
+   "new_programmes": 339
   },
   "extra:tapdmv.com.xml": {
    "ok": true,
@@ -201,6 +225,12 @@
    "channels": 2,
    "programmes": 88,
    "new_programmes": 86
+  },
+  "extra:tivie.id.xml": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 62,
+   "new_programmes": 62
   },
   "extra:tv.blue.ch.xml": {
    "ok": true,
@@ -234,15 +264,21 @@
   },
   "extra:tvpassport.com.xml": {
    "ok": true,
-   "channels": 2,
-   "programmes": 88,
-   "new_programmes": 86
+   "channels": 4,
+   "programmes": 201,
+   "new_programmes": 199
   },
   "extra:tvplus.com.tr.fb.xml": {
    "ok": true,
    "channels": 2,
    "programmes": 146,
    "new_programmes": 144
+  },
+  "extra:tvplus.com.tr.xml": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 108,
+   "new_programmes": 107
   },
   "extra:tvprofil.com.fb.xml": {
    "ok": true,
@@ -275,8 +311,8 @@
    "new_programmes": 95
   }
  },
- "new_translated": 3210,
- "cache_size": 5224,
+ "new_translated": 743,
+ "cache_size": 5967,
  "missing_channels": [
   "30AGolfKingdom.us@SD",
   "5Gold.il@SD",
@@ -445,14 +481,6 @@
   "beINSports1Turk.tr@SD",
   "beINSports2Turk.tr@SD",
   "beINSports3Turk.tr@SD",
-  "beINSports4Turk.tr@SD",
-  "beINSportsEnglish1.qa@SD",
-  "beINSportsXtra3.qa@SD",
-  "beINSportsXtra4.qa@SD",
-  "beINSportsXtra5.qa@SD",
-  "beINSportsXtra6.qa@SD",
-  "beINSportsXtra7.qa@SD",
-  "beINSportsXtra8.qa@SD",
-  "beINSportsXtra9.qa@SD"
+  "beINSports4Turk.tr@SD"
  ]
 }
