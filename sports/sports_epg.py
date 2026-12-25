@@ -732,6 +732,9 @@ def _espn_us_terms(text):
     text = re.sub(r"[.。]\s+(?:News|Football|Basketball|Talk Show|eSports)$", "。", text)
     for en, zh in _ESPN_US_TERMS:
         text = text.replace(en, zh)
+        # 尾巴分类词去掉后句尾变成「。」版也要对上
+        if en.endswith("."):
+            text = text.replace(en[:-1] + "。", zh)
     text = re.sub(r"(?<!《)Get Up(?!》)", "《Get Up》早间秀", text)
     text = text.replace("《Get Up》早间秀 早间秀", "《Get Up》早间秀")
     text = re.sub(r"(?<!《)First Take(?!》)", "《First Take》辩论秀", text)
