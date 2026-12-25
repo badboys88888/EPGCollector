@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-25T17:34:41Z",
- "channels_total": 403,
- "channels_covered": 253,
- "programmes": 9756,
+ "updated_utc": "2026-12-25T17:43:52Z",
+ "channels_total": 404,
+ "channels_covered": 254,
+ "programmes": 9846,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -483,6 +483,6 @@
   "WorldofFreesports.de@SD",
   "Xsports.br@SD"
  ],
- "marked_live": 58,
- "marked_replay": 1265
+ "marked_live": 72,
+ "marked_replay": 1269
 }
