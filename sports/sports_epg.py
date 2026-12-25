@@ -705,6 +705,154 @@ def translate_one(text):
         return text
 
 
+# ---- 现场直播 / 重播标记 ----
+# 源数据基本没有专门的直播字段（category 只是联赛名，标题 Live 多为
+# Live Studio/填充），判定在翻译后的中文标题上做，宁可不标不误标：
+# 直播：①标题明写直播（排除演播室/新闻/填充/游戏中心等非赛事直播）
+#       ②简介以「直播：/现场直播：」开头且是对阵赛事
+#       ③同一对阵 ≥75 分钟时段在 ≥3 个频道近乎同时播（真直播多台联播；
+#         重播循环通常单台，2 台同播多为同源联播/重播，不标）
+# 重播：①标题含重播/回放/集锦/回顾/精选/Replay/Highlights 等
+#       ②对阵时段 <60 分钟（beIN 式 30 分钟浓缩重播）
+#       ③同一对阵在首播时段之后再次出现
+#       ④频道单日 ≥8 场完整对阵时段（全天重播循环台），其中未判直播的
+# 新闻/谈话/杂志类不标任何一种。
+LIVE_PREFIX = "🔴现场直播 "
+REPLAY_PREFIX = "【重播】"
+_REPLAY_WORD_RE = re.compile(
+    r"重播|回放|集锦|回顾|精选|硬木经典|经典比赛|经典赛事|经典日"
+    r"|replay|highlights|condensed", re.I)
+_LIVE_EXCLUDE_RE = re.compile(
+    r"演播室|已验证直播|直播独家|独家报道|新闻|游戏中心|早间节目|直播间"
+    r"|比赛日直播|全职现场直播|联赛直播$|除夕|flash"
+    r"|live studio|verified live|live aid", re.I)
+# 对阵两侧出现这些词说明是节目名不是队名（欢迎秀 - 日期、新闻简报 - 演播室）
+_NOT_TEAM_RE = re.compile(
+    r"演播室|新闻|简报|报道|节目|杂志|秀|故事|前瞻|访谈|采访|摘要|独家|已验证"
+    r"|\d+月\d+日|周[一二三四五六日天]|\d{1,2}/\d{1,2}/\d{2,4}|news", re.I)
+_DESC_LIVE_RE = re.compile(r"^(现场直播|直播)[：:]")
+
+
+def _parse_xmltv_time(s):
+    """'20261226120000 +0000' -> epoch 秒，解析不了返回 None。"""
+    if not s:
+        return None
+    m = re.match(r"(\d{14})\s*([+-]\d{4})?", s)
+    if not m:
+        return None
+    import calendar
+    t = time.strptime(m.group(1), "%Y%m%d%H%M%S")
+    epoch = calendar.timegm(t)
+    if m.group(2):
+        sign = 1 if m.group(2)[0] == "+" else -1
+        epoch -= sign * (int(m.group(2)[1:3]) * 3600 + int(m.group(2)[3:5]) * 60)
+    return epoch
+
+
+def _matchup_key(title):
+    """对阵双方（无序）作键；不是对阵标题返回 None。"""
+    t = re.sub(r"\([A-Z0-9]{2,4}\)", "", title or "")
+    if "对阵" in t:
+        a, b = t.split("对阵", 1)
+        a = re.split(r"[：:|-]", a)[-1].strip()
+        b = re.split(r"\s+-\s+|[（(]", b)[0].strip()
+        pair = (a, b)
+    else:
+        m = re.match(r"^([^-–]{2,30})\s+[-–]\s+([^-–]{2,30})$", t.strip())
+        if not m:
+            m = re.match(r"^(.{2,30}?)\s+v\s+(.{2,30})$", t.strip())
+        if not m:
+            return None
+        pair = (m.group(1).strip(), m.group(2).strip())
+    if not all(pair) or _NOT_TEAM_RE.search(pair[0]) or _NOT_TEAM_RE.search(pair[1]):
+        return None
+    return tuple(sorted(pair))
+
+
+def mark_live_replay(items):
+    """items: [{channel,start,stop,title,desc}]（中文标题），原地加前缀。
+
+    返回 (直播条数, 重播条数)。
+    """
+    for p in items:
+        p["_start"] = _parse_xmltv_time(p.get("start"))
+        p["_stop"] = _parse_xmltv_time(p.get("stop"))
+        p["_dur"] = ((p["_stop"] - p["_start"]) / 60
+                     if p["_start"] is not None and p["_stop"] is not None
+                     else None)
+        p["_mu"] = _matchup_key(p["title"])
+        p["_mark"] = None
+
+    # 同一对阵按开始时间分桶：与桶首相差 ≤75 分钟算同一时段
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for p in items:
+        if p["_mu"] and p["_start"] is not None:
+            groups[p["_mu"]].append(p)
+    for ps in groups.values():
+        ps.sort(key=lambda p: p["_start"])
+        buckets = []
+        for p in ps:
+            if buckets and p["_start"] - buckets[-1][0]["_start"] <= 75 * 60:
+                buckets[-1].append(p)
+            else:
+                buckets.append([p])
+        for i, bucket in enumerate(buckets):
+            chans = {p["channel"] for p in bucket}
+            for p in bucket:
+                if len(chans) >= 2:
+                    p["_simul"] = True  # 多台同播大概率直播，不按密度标重播
+                if (len(chans) >= 3 and p["_dur"] and p["_dur"] >= 75
+                        and not _REPLAY_WORD_RE.search(p["title"])):
+                    p["_mark"] = "live"
+                elif i > 0:
+                    p["_repeat"] = True
+
+    # 频道单日完整对阵密度（全天重播循环）
+    day_count = defaultdict(int)
+    for p in items:
+        if p["_mu"] and p["_dur"] and p["_dur"] >= 75 and p.get("start"):
+            day_count[(p["channel"], p["start"][:8])] += 1
+
+    live_n = replay_n = 0
+    for p in items:
+        title, desc = p["title"], (p.get("desc") or "").strip()
+        explicit_live = (
+            "直播" in title and not _LIVE_EXCLUDE_RE.search(title)
+            and not _REPLAY_WORD_RE.search(title)
+            and not re.search(r"news|cnn", p["channel"], re.I)
+            and (p["_mu"] or "对阵" in title or title.rstrip().endswith("直播")
+                 or "锦标赛" in title))
+        desc_live = (
+            _DESC_LIVE_RE.match(desc)
+            and ("对阵" in title or "对阵" in desc or "迎战" in desc)
+            and not re.search(r"新闻|杂志|演播室", desc[:30]))
+        if p["_mark"] == "live" or explicit_live or desc_live:
+            p["_mark"] = "live"
+        elif _REPLAY_WORD_RE.search(title):
+            p["_mark"] = "replay"
+        elif p["_mu"] and p["_dur"] is not None and p["_dur"] < 60:
+            p["_mark"] = "replay"
+        elif p.get("_repeat"):
+            p["_mark"] = "replay"
+        elif (p["_mu"] and p["_dur"] and p["_dur"] >= 75 and not p.get("_simul")
+              and day_count.get((p["channel"], (p.get("start") or "")[:8]), 0) >= 8):
+            p["_mark"] = "replay"
+        if p["_mark"] == "live":
+            live_n += 1
+            if not title.startswith("🔴"):
+                p["title"] = (LIVE_PREFIX + title
+                              if not title.startswith("现场直播")
+                              else "🔴" + title)
+        elif p["_mark"] == "replay":
+            replay_n += 1
+            if not title.startswith(REPLAY_PREFIX):
+                p["title"] = REPLAY_PREFIX + title
+        for k in ("_start", "_stop", "_dur", "_mu", "_mark", "_repeat", "_simul"):
+            p.pop(k, None)
+    return live_n, replay_n
+
+
 def main():
     channels = json.load(open(os.path.join(BASE, "channels.json"), encoding="utf-8"))
     wanted = {c["id"] for c in channels}
@@ -777,6 +925,13 @@ def main():
               ensure_ascii=False, sort_keys=True)
     print(f"translated new={new_translated} cache={len(cache)}")
 
+    # 翻译后统一判定直播/重播并加标题前缀
+    for p in progs:
+        p["title"] = apply_glossary(cache.get(p["title"], p["title"]))
+        p["desc"] = apply_glossary(cache.get(p["desc"], p["desc"])) if p["desc"] else ""
+    live_n, replay_n = mark_live_replay(progs)
+    print(f"marked live={live_n} replay={replay_n}")
+
     tv = ET.Element("tv", {"generator-info-name": "sports-epg-zh"})
     for cid in sorted(covered):
         ch = ET.SubElement(tv, "channel", {"id": cid})
@@ -788,10 +943,10 @@ def main():
             attrs["stop"] = p["stop"]
         pe = ET.SubElement(tv, "programme", attrs)
         t = ET.SubElement(pe, "title", {"lang": "zh"})
-        t.text = apply_glossary(cache.get(p["title"], p["title"]))
+        t.text = p["title"]
         if p["desc"]:
             d = ET.SubElement(pe, "desc", {"lang": "zh"})
-            d.text = apply_glossary(cache.get(p["desc"], p["desc"]))
+            d.text = p["desc"]
     xml_bytes = ET.tostring(tv, encoding="utf-8", xml_declaration=True)
     out = os.path.join(BASE, "sports-epg-zh.xml.gz")
     with gzip.open(out, "wb") as f:
@@ -804,6 +959,8 @@ def main():
         "programmes": len(progs),
         "per_source": per_source,
         "new_translated": new_translated,
+        "marked_live": live_n,
+        "marked_replay": replay_n,
         "cache_size": len(cache),
         "missing_channels": sorted(wanted - covered),
     }
