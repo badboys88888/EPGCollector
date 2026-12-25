@@ -156,6 +156,42 @@ def grab_bein_turk(channels_file, out, days):
     return len(progs)
 
 
+def grab_starhub(channels_file, out, days):
+    """StarHub 节目单自抓：dbghelp/StarHub-TV-EPG 的 starhub.xml
+    （tvg-id 是频道号，如 Hub Premier 1 = 221），按映射表换成我们的
+    xmltv_id。源文件时间已是 UTC 标注。"""
+    wanted = {}
+    for c in ET.parse(channels_file).getroot():
+        wanted[c.get("site_id")] = c.get("xmltv_id")
+    url = ("https://raw.githubusercontent.com/dbghelp/"
+           "StarHub-TV-EPG/master/starhub.xml")
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                      "AppleWebKit/537.36 Chrome/120 Safari/537.36"})
+    data = urllib.request.urlopen(req, timeout=60).read()
+    src = ET.fromstring(data)
+    tv = ET.Element("tv")
+    for xid in sorted(set(wanted.values())):
+        ch = ET.SubElement(tv, "channel", {"id": xid})
+        ET.SubElement(ch, "display-name").text = xid
+    n = 0
+    for p in src.iter("programme"):
+        xid = wanted.get(p.get("channel"))
+        if not xid:
+            continue
+        attrs = {"start": p.get("start") or "", "channel": xid}
+        if p.get("stop"):
+            attrs["stop"] = p.get("stop")
+        pe = ET.SubElement(tv, "programme", attrs)
+        ET.SubElement(pe, "title").text = (p.findtext("title") or "").strip()
+        desc = (p.findtext("desc") or "").strip()
+        if desc:
+            ET.SubElement(pe, "desc").text = desc
+        n += 1
+    ET.ElementTree(tv).write(out, encoding="utf-8", xml_declaration=True)
+    return n
+
+
 def run(cmd, cwd=None, timeout=600):
     print("+", " ".join(cmd), flush=True)
     r = subprocess.run(cmd, cwd=cwd, timeout=timeout)
@@ -188,6 +224,10 @@ def main():
                 n_tr = grab_bein_turk(cf, out, DAYS)
                 print(f"beinsports.com.tr custom grab programmes={n_tr}")
                 rc = 0
+            elif site == "starhub":
+                n_sh = grab_starhub(cf, out, DAYS)
+                print(f"starhub custom grab programmes={n_sh}")
+                rc = 0
             else:
                 rc = run(["npm", "run", "grab", "---",
                           f"--channels={cf}", f"--output={out}",
@@ -195,6 +235,9 @@ def main():
                          cwd=TOOL, timeout=150)
         except subprocess.TimeoutExpired:
             print(site, "TIMEOUT")
+            rc = -1
+        except Exception as e:
+            print(site, "FAILED", type(e).__name__, e)
             rc = -1
         n = 0
         if os.path.exists(out):
