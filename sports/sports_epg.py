@@ -642,8 +642,17 @@ def apply_glossary(text):
 
 
 def fix_terms(src, dst):
-    if 'court' in src.lower():
+    low = src.lower()
+    if 'court' in low:
         dst = dst.replace('中央法院', '中央球场').replace('法院', '球场')
+    # 西语 baloncesto / 英语 basketball 机翻常成「气球」或音译「巴隆塞斯托」
+    # （ESPN Deportes 简介「气球对决」）；真气球原文是 balloon，不在此列
+    if 'baloncesto' in low or 'basketball' in low:
+        dst = dst.replace('气球对决', '篮球对决').replace('巴隆塞斯托', '篮球')
+        dst = dst.replace('气球', '篮球')
+    # 西语 balón 是球不是气球：节目名 Balón Dividido 机翻「分裂气球」
+    if 'balón' in low or 'balon' in low:
+        dst = dst.replace('分裂气球', '争球').replace('气球', '球')
     return apply_glossary(dst)
 
 
@@ -927,8 +936,9 @@ def main():
 
     # 翻译后统一判定直播/重播并加标题前缀
     for p in progs:
-        p["title"] = apply_glossary(cache.get(p["title"], p["title"]))
-        p["desc"] = apply_glossary(cache.get(p["desc"], p["desc"])) if p["desc"] else ""
+        # 缓存命中也过 fix_terms，旧缓存里的机翻笑话（如气球对决）自动修正
+        p["title"] = fix_terms(p["title"], cache.get(p["title"], p["title"]))
+        p["desc"] = fix_terms(p["desc"], cache.get(p["desc"], p["desc"])) if p["desc"] else ""
     live_n, replay_n = mark_live_replay(progs)
     print(f"marked live={live_n} replay={replay_n}")
 
