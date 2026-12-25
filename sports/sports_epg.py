@@ -46,6 +46,11 @@ def parse_guide(data, wanted):
     for p in root.iter("programme"):
         if p.get("channel") in wanted:
             title = p.findtext("title") or ""
+            # tvpassport 等源标题是泛称（Baloncesto NBA），对阵在 sub-title
+            sub = (p.findtext("sub-title") or "").strip()
+            if sub and re.search(r"\bvs\.?\b", sub) and not re.search(
+                    r"\bvs\.?\b|对阵", title):
+                title = sub
             desc = p.findtext("desc") or ""
             progs.append({
                 "channel": p.get("channel"),
@@ -618,6 +623,135 @@ _ZH_DASH_RE = re.compile(
     r"(?![\u4e00-\u9fff(（]|\s*\([A-Z0-9]{2,4}\))")
 
 
+# ESPN 美国版（epg.iptvx.one espn-us）标题/简介常整段英文，机翻限速时
+# 只剩队名被术语表替换（如「NBA Basketball. 圣安东尼奥马刺 at 纽约尼克斯」）。
+# 固定节目名/赛事前缀/常见简介句式确定性中文化，不依赖机翻。
+_ESPN_US_TERMS = [
+    ("SportsCenter Special", "《体育中心》特别节目"),
+    ("SportsCenter. Year in Review", "体育中心年度回顾"),
+    ("SportsCenter", "体育中心"),
+    ("NBA Basketball.", "NBA篮球："),
+    ("NBA Basketball", "NBA篮球"),
+    ("College Football.", "大学橄榄球："),
+    ("College Football", "大学橄榄球"),
+    ("NBA Tip-Off", "NBA赛前秀"),
+    ("Inside the NBA", "NBA内幕秀"),
+    ("Lockheed Martin Armed Forces Bowl", "洛克希德·马丁武装部队碗赛"),
+    ("Frisco Bowl", "弗里斯科碗赛"),
+    ("Wasabi Fenway Bowl", "山葵芬威碗赛"),
+    ("68 Ventures Bowl", "68 Ventures碗赛"),
+    ("Air Force", "空军学院"),
+    ("James Madison", "詹姆斯·麦迪逊大学"),
+    ("Central Michigan", "中央密歇根大学"),
+    ("Pittsburgh", "匹兹堡大学"),
+    ("Marshall", "马歇尔大学"),
+    ("Liberty", "自由大学"),
+    ("New 墨西哥", "新墨西哥大学"),
+    ("Madison Square Garden", "麦迪逊广场花园"),
+    ("TD Garden", "北岸花园球馆"),
+    ("Crypto.com Arena", "加密货币网竞技场"),
+    ("Target Center", "标靶中心"),
+    ("Chase Center", "大通中心"),
+    ("ESPN's flagship program provides sports news, highlights and analysis.",
+     "ESPN王牌节目，提供体育新闻、集锦和分析。"),
+    ("Presenting the news, current affairs and game analysis from the world "
+     "of sports, complete with exclusive interviews.",
+     "播报体坛新闻、时事与比赛分析，含独家专访。"),
+    ("Stephen A. Smith debates the hottest topics in sports.",
+     "斯蒂芬·A·史密斯辩论体坛最热门话题。"),
+    ("Ernie Johnson, Shaquille O'Neal, Charles Barkley and Kenny Smith "
+     "ready viewers for NBA action.",
+     "厄尼·约翰逊、奥尼尔、巴克利和肯尼·史密斯为观众预热NBA比赛。"),
+    ("Ernie Johnson, Charles Barkley, Kenny Smith and Shaquille O'Neal "
+     "discuss and give analysis of tonight's games, including highlights "
+     "and interviews.", "厄尼·约翰逊、巴克利、肯尼·史密斯和奥尼尔点评今晚比赛，含集锦与采访。"),
+    ("A look at the moments that drove sports bettors wild during recent games.",
+     "回顾近期让球迷抓狂的倒霉时刻。"),
+    ("From Fenway Park in 波士顿.", "来自波士顿芬威球场。"),
+    ("From Hancock Whitney Stadium in Mobile, Ala.", "来自阿拉巴马州莫比尔的汉考克·惠特尼体育场。"),
+    ("Texas-圣安东尼奥", "德州圣安东尼奥大学"),
+    ("Host Mike Greenberg is joined by ESPN analysts to analyze the latest "
+     "news from the world of sports on a morning show originating from "
+     "Hudson Square in Lower Manhattan.",
+     "主持人迈克·格林伯格与ESPN分析师在曼哈顿下城哈德逊广场解析体坛最新动态。"),
+    ("Months after the Knicks beat the Spurs in the NBA Championship, the "
+     "two sides meet again on Christmas Day at MSG.",
+     "数月前尼克斯在NBA总决赛击败马刺，两队圣诞节在麦迪逊广场花园再相遇。"),
+    ("Boston have won four straight meetings against Miami, including a "
+     "147-129 victory in April, as the Heat arrive on Christmas Day looking "
+     "to end the run.", "波士顿已四连胜迈阿密，包括4月147-129大胜，热火圣诞节力争终结连败。"),
+    ("波士顿 have won four straight meetings against 迈阿密, including a "
+     "147-129 victory in April, as the Heat arrive on Christmas Day looking "
+     "to end the run.", "波士顿已四连胜迈阿密，包括4月147-129大胜，热火圣诞节力争终结连败。"),
+    ("Los Angeles have won four of the last five meetings between these "
+     "sides, including a 119-115 decision at this venue in February.",
+     "洛杉矶近五次交锋赢了四次，包括2月在此地119-115获胜。"),
+    ("The top-ranked Thunder visit a Minnesota side that beat them, 113-106, "
+     "in Oklahoma City last month.", "排名第一的雷霆客战明尼苏达，后者上月在俄克拉荷马城113-106击败过他们。"),
+    ("The top-ranked Thunder visit a 明尼苏达 side that beat them, 113-106, "
+     "in 俄克拉荷马城 last month.", "排名第一的雷霆客战明尼苏达，后者上月在俄克拉荷马城113-106击败过他们。"),
+    ("Golden State have won their last two meetings with Denver, including "
+     "a 142-117 victory at Chase Center on Dec. 10.",
+     "金州近两次交锋全胜丹佛，包括12月10日在大通中心142-117大胜。"),
+    ("金州 have won their last two meetings with 丹佛, including a 142-117 "
+     "victory at 大通中心 on Dec. 10.",
+     "金州近两次交锋全胜丹佛，包括12月10日在大通中心142-117大胜。"),
+    ("The UTSA Roadrunners (11-2) face the Air Force Falcons (9-3) at "
+     "Amon G. Carter Stadium in the Lockheed Martin Armed Forces Bowl. UTSA "
+     "brings a four-game win streak with Owen McCown, while Air Force "
+     "enters after a 42-19 road loss to New Mexico.",
+     "德州圣安东尼奥大学（11胜2负）对阵空军学院（9胜3负），洛克希德·马丁武装部队碗赛。"),
+    ("The UTSA Roadrunners (11-2) face the 空军学院 Falcons (9-3) at "
+     "Amon G. Carter Stadium in the 洛克希德·马丁武装部队碗赛. UTSA brings "
+     "a four-game win streak with Owen McCown, while 空军学院 enters after "
+     "a 42-19 road loss to 新墨西哥大学。",
+     "德州圣安东尼奥大学（11胜2负）对阵空军学院（9胜3负），洛克希德·马丁武装部队碗赛。"),
+    ("The Liberty Flames (11-2) face the New Mexico Lobos (11-2) at Ford "
+     "Center at The Star in the Frisco Bowl. Liberty features Deshawn "
+     "Purdie after a 20-17 loss to Jacksonville State, while New Mexico "
+     "brings a three-game win streak with Kiefer Sibley.",
+     "自由大学（11胜2负）对阵新墨西哥大学（11胜2负），弗里斯科碗赛。"),
+    ("The 自由大学 Flames (11-2) face the 新墨西哥大学 Lobos (11-2) at Ford "
+     "Center at The Star in the 弗里斯科碗赛. 自由大学 features Deshawn "
+     "Purdie after a 20-17 loss to Jacksonville State, while 新墨西哥大学 "
+     "brings a three-game win streak with Kiefer Sibley。",
+     "自由大学（11胜2负）对阵新墨西哥大学（11胜2负），弗里斯科碗赛。"),
+]
+_ESPN_NBA_SHORT = {
+    "Knicks": "纽约尼克斯队", "Spurs": "圣安东尼奥马刺队",
+    "Celtics": "波士顿凯尔特人队", "Heat": "迈阿密热火队",
+    "Lakers": "洛杉矶湖人队", "76ers": "费城76人队",
+    "Timberwolves": "明尼苏达森林狼队", "Thunder": "俄克拉荷马城雷霆队",
+    "Warriors": "金州勇士队", "Nuggets": "丹佛掘金队",
+}
+
+
+def _espn_us_terms(text):
+    text = re.sub(r"^[⋗>]\s*", "", text)
+    # 简介尾巴的分类词先去掉，整句替换才对得上
+    text = re.sub(r"[.。]\s+(?:News|Football|Basketball|Talk Show|eSports)$", "。", text)
+    for en, zh in _ESPN_US_TERMS:
+        text = text.replace(en, zh)
+    text = re.sub(r"(?<!《)Get Up(?!》)", "《Get Up》早间秀", text)
+    text = text.replace("《Get Up》早间秀 早间秀", "《Get Up》早间秀")
+    text = re.sub(r"(?<!《)First Take(?!》)", "《First Take》辩论秀", text)
+    text = text.replace("《First Take》辩论秀 辩论秀", "《First Take》辩论秀")
+    text = re.sub(r"(?<!《)Bad Beats(?!》)", "《Bad Beats》倒霉时刻", text)
+    # 简介句式：The Knicks host the Spurs in NBA regular-season play at X.
+    def _host(m):
+        home = _ESPN_NBA_SHORT.get(m.group(1), m.group(1))
+        away = _ESPN_NBA_SHORT.get(m.group(2), m.group(2))
+        return f"{home}主场迎战{away}，NBA常规赛，地点{m.group(3)}。"
+    text = re.sub(r"The (?:金州勇士|丹佛掘金|[\w ]+?) host the "
+                  r"(?:金州勇士|丹佛掘金|[\w ]+?) in NBA regular-season "
+                  r"play at ([^.]+)\.",
+                  lambda m: _host(type("M", (), {"group": lambda s, i, m=m: (
+                      m.group(0).split(" host the ")[0][4:],
+                      m.group(0).split(" host the ")[1].split(" in NBA")[0],
+                      m.group(1))[i - 1]})()), text)
+    return text.replace("。。", "。")
+
+
 def apply_glossary(text):
     """队名/赛事术语替换 + 简称 + vs 中文化；缓存命中与新翻译都走这里。
 
@@ -626,11 +760,15 @@ def apply_glossary(text):
     """
     if not text:
         return text
+    text = _espn_us_terms(text)
     text = re.sub(r"\s+(?:vs\.?|VS)\s+", " 对阵 ", text)
 
     # 英文名先译中文，简称统一由下面「对阵」相邻规则补，
     # 避免科威特骆驼赛这类非比赛语境也挂国家码
     text = _GLOSSARY_RE.sub(lambda m: TEAM_GLOSSARY[m.group(1)], text)
+    # 队名已中文化后的「中文 at 中文」是客场对阵（如马刺 at 尼克斯）
+    text = re.sub(r"(?<=[\u4e00-\u9fff0-9])\s+at\s+(?=[\u4e00-\u9fff])",
+                  " 对阵 ", text)
     text = _ZH_BEFORE_RE.sub(lambda m: f"{m.group(1)}({_ZH_ABBR[m.group(1)]})", text)
     text = _ZH_AFTER_RE.sub(
         lambda m: f"{m.group(1)}{m.group(2)}({_ZH_ABBR[m.group(2)]})", text)
