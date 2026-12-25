@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-25T03:26:30Z",
- "channels_total": 401,
- "channels_covered": 240,
- "programmes": 8835,
+ "updated_utc": "2026-12-25T04:06:43Z",
+ "channels_total": 402,
+ "channels_covered": 241,
+ "programmes": 8899,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -315,10 +315,16 @@
    "channels": 4,
    "programmes": 135,
    "new_programmes": 135
+  },
+  "extra:starhub.xml": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 64,
+   "new_programmes": 64
   }
  },
  "new_translated": 50,
- "cache_size": 6490,
+ "cache_size": 6524,
  "missing_channels": [
   "30AGolfKingdom.us@SD",
   "5Gold.il@SD",
