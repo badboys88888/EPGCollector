@@ -1,5 +1,9 @@
 [
  {
+  "id": "30AGolfKingdom.us@SD",
+  "name": "30A Golf Kingdom (720p)"
+ },
+ {
   "id": "5Gold.il@SD",
   "name": "5Gold (1080p)"
  },
@@ -16,24 +20,20 @@
   "name": "5Plus (1080p)"
  },
  {
-  "id": "5Sport4K.il@SD",
-  "name": "5Sport 4K (1080p)"
- },
- {
   "id": "5Sport.il@SD",
   "name": "5Sport"
+ },
+ {
+  "id": "5Sport4K.il@SD",
+  "name": "5Sport 4K (1080p)"
  },
  {
   "id": "5Stars.il@SD",
   "name": "5Stars (1080p)"
  },
  {
-  "id": "30AGolfKingdom.us@SD",
-  "name": "30A Golf Kingdom (720p)"
- },
- {
-  "id": "ASpor.tr@SD",
-  "name": "A Spor SD (1080p)"
+  "id": "A2CNN.al@SD",
+  "name": "A2 CNN (1080p)"
  },
  {
   "id": "ACCDigitalNetwork.us@SD",
@@ -84,16 +84,16 @@
   "name": "Alkass Seven (1080p)"
  },
  {
+  "id": "AlkassSHOOF.qa@SD",
+  "name": "Alkass SHOOF (1080p)"
+ },
+ {
   "id": "AlkassSHOOF2.qa@SD",
   "name": "Alkass SHOOF 2 (720p)"
  },
  {
   "id": "AlkassSHOOF3.qa@SD",
   "name": "Alkass SHOOF 3 (1080p)"
- },
- {
-  "id": "AlkassSHOOF.qa@SD",
-  "name": "Alkass SHOOF (1080p)"
  },
  {
   "id": "AlkassSix.qa@SD",
@@ -112,12 +112,20 @@
   "name": "Alkass Two (1080p)"
  },
  {
+  "id": "AmericanNinjaWarrior.us@SD",
+  "name": "American Ninja Warrior (1080p)"
+ },
+ {
   "id": "AmericaSports.ar@SD",
   "name": "America Sports (1080p)"
  },
  {
-  "id": "AmericanNinjaWarrior.us@SD",
-  "name": "American Ninja Warrior (1080p)"
+  "id": "Antena3CNN.ro@HD",
+  "name": "Antena 3 CNN HD (1080i)"
+ },
+ {
+  "id": "Antena3CNN.ro@SD",
+  "name": "Antena 3 CNN (1080p)"
  },
  {
   "id": "AntenaPlayEvents.ro@SD",
@@ -140,6 +148,10 @@
   "name": "AS3 Sport TV (1080p)"
  },
  {
+  "id": "ASpor.tr@SD",
+  "name": "A Spor SD (1080p)"
+ },
+ {
   "id": "AstrahanRuSport.ru@SD",
   "name": "Astrahan.Ru Sport (720p)"
  },
@@ -152,12 +164,44 @@
   "name": "Bahrain Sports 2 (720p) [Not 24/7]"
  },
  {
-  "id": "beINSports1.qa@MENA",
-  "name": "beIN Sports 1 (720p)"
+  "id": "BBCFour.uk@UK",
+  "name": "BBC Four (720p)"
+ },
+ {
+  "id": "BBCNews.uk@Europe",
+  "name": "BBC News Europe"
+ },
+ {
+  "id": "BBCNews.uk@NorthAmerica",
+  "name": "BBC News North America (1080p)"
+ },
+ {
+  "id": "BBCNews.uk@SouthAsia",
+  "name": "BBC News South Asia (720p)"
+ },
+ {
+  "id": "BBCNews.uk@UKHD",
+  "name": "BBC News UK HD (720p)"
+ },
+ {
+  "id": "BBCOne.uk@London",
+  "name": "BBC One (720p)"
+ },
+ {
+  "id": "BBCTwo.uk@HD",
+  "name": "BBC Two HD (720p)"
+ },
+ {
+  "id": "beINSports.qa@MENA",
+  "name": "beIN Sports (720p)"
  },
  {
   "id": "beINSports1.qa@France",
   "name": "beIN Sports 1 France (1080p)"
+ },
+ {
+  "id": "beINSports1.qa@MENA",
+  "name": "beIN Sports 1 (720p)"
  },
  {
   "id": "beINSports1Turk.tr@SD",
@@ -204,16 +248,16 @@
   "name": "beIN Sports 8 (1080p)"
  },
  {
-  "id": "beINSports.qa@MENA",
-  "name": "beIN Sports (720p)"
- },
- {
   "id": "beINSportsEnglish1.qa@SD",
   "name": "beIN Sports English 1 (1080p)"
  },
  {
   "id": "beINSportsNews.qa@SD",
   "name": "beIN Sports News (1080p)"
+ },
+ {
+  "id": "beINSPORTSXTRA.us@SD",
+  "name": "beIN SPORTS XTRA (1080p)"
  },
  {
   "id": "beINSportsXtra1.qa@SD",
@@ -252,10 +296,6 @@
   "name": "beIN Sports Xtra 9 (720p)"
  },
  {
-  "id": "beINSPORTSXTRA.us@SD",
-  "name": "beIN SPORTS XTRA (1080p)"
- },
- {
   "id": "beINSPORTSXTRAenEspanol.us@SD",
   "name": "beIN SPORTS XTRA en Espanol (1080p)"
  },
@@ -272,16 +312,16 @@
   "name": "Bicolor+ (720p)"
  },
  {
+  "id": "BicolorPlusPremium.pe@SD",
+  "name": "Bicolor+ Premium [Geo-blocked]"
+ },
+ {
   "id": "BicolorPlusPremium2.pe@SD",
   "name": "Bicolor+ Premium 2 (720p)"
  },
  {
   "id": "BicolorPlusPremium3.pe@SD",
   "name": "Bicolor+ Premium 3 (720p)"
- },
- {
-  "id": "BicolorPlusPremium.pe@SD",
-  "name": "Bicolor+ Premium [Geo-blocked]"
  },
  {
   "id": "BigTenNetwork.us@SD",
@@ -292,12 +332,12 @@
   "name": "Brondby TV"
  },
  {
-  "id": "CanalShowsport.ar@SD",
-  "name": "Canal Showsport (720p)"
- },
- {
   "id": "CanalPlusFoot.fr@SD",
   "name": "Canal+ Foot (1080p)"
+ },
+ {
+  "id": "CanalShowsport.ar@SD",
+  "name": "Canal Showsport (720p)"
  },
  {
   "id": "CBSSportsGolazoNetwork.us@SD",
@@ -330,6 +370,58 @@
  {
   "id": "ClaroSports.mx@SD",
   "name": "Claro Sports (1080p)"
+ },
+ {
+  "id": "CNN.us@HD",
+  "name": "CNN HD (720p)"
+ },
+ {
+  "id": "CNNenEspanol.us@SD",
+  "name": "CNN en Espanol (1080p)"
+ },
+ {
+  "id": "CNNHeadlines.us@SD",
+  "name": "CNN Headlines (1080p)"
+ },
+ {
+  "id": "CNNIndonesia.id@SD",
+  "name": "CNN Indonesia"
+ },
+ {
+  "id": "CNNInternational.us@Europe",
+  "name": "CNN International (1080p)"
+ },
+ {
+  "id": "CNNInternational.us@LatinAmerica",
+  "name": "CNN International Latin America (1080p)"
+ },
+ {
+  "id": "CNNInternational.us@MENA",
+  "name": "CNN International MENA (1080p)"
+ },
+ {
+  "id": "CNNInternational.us@NorthAmerica",
+  "name": "CNN International North America (1080p)"
+ },
+ {
+  "id": "CNNNews18.in@SD",
+  "name": "CNN News 18 (1080p)"
+ },
+ {
+  "id": "CNNOriginals.us@SD",
+  "name": "CNN Originals (1080p)"
+ },
+ {
+  "id": "CNNPortugal.pt@SD",
+  "name": "CNN Portugal (720p)"
+ },
+ {
+  "id": "CNNPrimaNews.cz@SD",
+  "name": "CNN Prima News (1080p)"
+ },
+ {
+  "id": "CNNTurk.tr@SD",
+  "name": "CNN Turk (1080p)"
  },
  {
   "id": "CricketGold.au@SD",
@@ -372,12 +464,12 @@
   "name": "DAZN Heldinnen x Pluto TV"
  },
  {
-  "id": "DDSports.in@SD",
-  "name": "DD Sports (1080p)"
- },
- {
   "id": "DDSports.in@HD",
   "name": "DD Sports HD (1080p)"
+ },
+ {
+  "id": "DDSports.in@SD",
+  "name": "DD Sports (1080p)"
  },
  {
   "id": "DraftKingsNetwork.us@SD",
@@ -404,6 +496,10 @@
   "name": "Equidia (1080p)"
  },
  {
+  "id": "ESPN.us@HD",
+  "name": "ESPN (United States) HD (720p)"
+ },
+ {
   "id": "ESPN2.us@HD",
   "name": "ESPN 2 HD (720p)"
  },
@@ -428,10 +524,6 @@
   "name": "ESPN8: The Ocho (1080p)"
  },
  {
-  "id": "ESPN.us@HD",
-  "name": "ESPN (United States) HD (720p)"
- },
- {
   "id": "ESPNDeportes.us@SD",
   "name": "ESPN Deportes (1080p)"
  },
@@ -444,20 +536,16 @@
   "name": "ESPN Premium HD"
  },
  {
-  "id": "ESPNU.us@SD",
-  "name": "ESPNU (720p)"
- },
- {
   "id": "ESPNU.us@HD",
   "name": "ESPNU HD (720p)"
  },
  {
-  "id": "Esport3.es@Originals",
-  "name": "Esport3 Originals (1080p) [Not 24/7]"
+  "id": "ESPNU.us@SD",
+  "name": "ESPNU (720p)"
  },
  {
-  "id": "Eurosport1.fr@France",
-  "name": "Eurosport 1 (1080p)"
+  "id": "Esport3.es@Originals",
+  "name": "Esport3 Originals (1080p) [Not 24/7]"
  },
  {
   "id": "Eurosport1.fr@Bulgaria",
@@ -466,6 +554,10 @@
  {
   "id": "Eurosport1.fr@Czechia",
   "name": "Eurosport 1 Czechia"
+ },
+ {
+  "id": "Eurosport1.fr@France",
+  "name": "Eurosport 1 (1080p)"
  },
  {
   "id": "Eurosport1.fr@Germany",
@@ -488,16 +580,16 @@
   "name": "Eurosport 1 UK (720p)"
  },
  {
-  "id": "Eurosport2.fr@France",
-  "name": "Eurosport 2 (1080p)"
- },
- {
   "id": "Eurosport2.fr@Bulgaria",
   "name": "Eurosport 2 Bulgaria"
  },
  {
   "id": "Eurosport2.fr@Czechia",
   "name": "Eurosport 2 Czechia"
+ },
+ {
+  "id": "Eurosport2.fr@France",
+  "name": "Eurosport 2 (1080p)"
  },
  {
   "id": "Eurosport2.fr@Hungary",
@@ -576,12 +668,12 @@
   "name": "FIFA+ Women (720p)"
  },
  {
-  "id": "FightBox.nl@SD",
-  "name": "FightBox (720p)"
- },
- {
   "id": "FightBox.nl@HD",
   "name": "FightBox HD"
+ },
+ {
+  "id": "FightBox.nl@SD",
+  "name": "FightBox (720p)"
  },
  {
   "id": "FITE247.us@SD",
@@ -648,12 +740,12 @@
   "name": "Fubo Sports Network (1080p)"
  },
  {
-  "id": "FUELTV.pt@EMEA",
-  "name": "FUEL TV (1080p)"
- },
- {
   "id": "FUELTV.pt@AU",
   "name": "FUEL TV AU (1080p)"
+ },
+ {
+  "id": "FUELTV.pt@EMEA",
+  "name": "FUEL TV (1080p)"
  },
  {
   "id": "FUELTV.pt@US",
@@ -704,6 +796,10 @@
   "name": "HTV Sports (1080p)"
  },
  {
+  "id": "HubPremier1.sg@SD",
+  "name": "Hub Premier 1"
+ },
+ {
   "id": "InterTV.it@SD",
   "name": "Inter TV (Italy) (1080p)"
  },
@@ -736,20 +832,16 @@
   "name": "L1 Max (1080p)"
  },
  {
-  "id": "LEquipe.fr@SD",
-  "name": "L'Equipe (1080p)"
- },
- {
   "id": "LacrosseTV.us@SD",
   "name": "Lacrosse TV (720p)"
  },
  {
-  "id": "M4Sport.hu@SD",
-  "name": "M4 Sport (1080p)"
+  "id": "LEquipe.fr@SD",
+  "name": "L'Equipe (1080p)"
  },
  {
-  "id": "MSports.pk@SD",
-  "name": "M Sports (1080p)"
+  "id": "M4Sport.hu@SD",
+  "name": "M4 Sport (1080p)"
  },
  {
   "id": "MadeinBOTV.it@SD",
@@ -816,6 +908,10 @@
   "name": "MRTV Sports [Not 24/7]"
  },
  {
+  "id": "MSports.pk@SD",
+  "name": "M Sports (1080p)"
+ },
+ {
   "id": "MUTV.uk@SD",
   "name": "MUTV (720p)"
  },
@@ -860,6 +956,10 @@
   "name": "Oman Sports TV (1080p) [Not 24/7]"
  },
  {
+  "id": "One2.il@SD",
+  "name": "One 2 (1080p)"
+ },
+ {
   "id": "ONGolf.vn@SD",
   "name": "ON Golf (1080p)"
  },
@@ -870,10 +970,6 @@
  {
   "id": "ONSportsPlus.vn@SD",
   "name": "ON Sports+ (720p)"
- },
- {
-  "id": "One2.il@SD",
-  "name": "One 2 (1080p)"
  },
  {
   "id": "ORFSportPlus.at@SD",
@@ -920,12 +1016,12 @@
   "name": "Pluto TV Deportes"
  },
  {
-  "id": "PlutoTVESports.us@LatAm",
-  "name": "Pluto TV E-Sports"
- },
- {
   "id": "PlutoTVEsportes.us@BR",
   "name": "Pluto TV Esportes"
+ },
+ {
+  "id": "PlutoTVESports.us@LatAm",
+  "name": "Pluto TV E-Sports"
  },
  {
   "id": "PlutoTVFishing.se@DK",
@@ -948,16 +1044,16 @@
   "name": "Pluto TV Handboll Live"
  },
  {
-  "id": "PlutoTVSnooker900.se@SE",
-  "name": "Pluto TV Snooker 900 (Sweden) (720p)"
- },
- {
   "id": "PlutoTVSnooker900.se@DK",
   "name": "Pluto TV Snooker 900 (Sweden) DK (720p)"
  },
  {
   "id": "PlutoTVSnooker900.se@NO",
   "name": "Pluto TV Snooker 900 (Sweden) NO (720p)"
+ },
+ {
+  "id": "PlutoTVSnooker900.se@SE",
+  "name": "Pluto TV Snooker 900 (Sweden) (720p)"
  },
  {
   "id": "PlutoTVSnooker900.us@CA",
@@ -968,10 +1064,6 @@
   "name": "Pluto TV Sport (Germany)"
  },
  {
-  "id": "PlutoTVSport.se@SE",
-  "name": "Pluto TV Sport (Sweden)"
- },
- {
   "id": "PlutoTVSport.se@DK",
   "name": "Pluto TV Sport (Sweden) DK"
  },
@@ -980,8 +1072,16 @@
   "name": "Pluto TV Sport (Sweden) NO"
  },
  {
+  "id": "PlutoTVSport.se@SE",
+  "name": "Pluto TV Sport (Sweden)"
+ },
+ {
   "id": "PokerGo.us@US",
   "name": "PokerGo"
+ },
+ {
+  "id": "PremierSports.ph@SD",
+  "name": "Premier Sports (1080p)"
  },
  {
   "id": "PremierSports1.ie@SD",
@@ -994,10 +1094,6 @@
  {
   "id": "PremierSports2.ph@SD",
   "name": "Premier Sports 2 (Philippines) (1080p)"
- },
- {
-  "id": "PremierSports.ph@SD",
-  "name": "Premier Sports (1080p)"
  },
  {
   "id": "PrimaSport1.ro@SD",
@@ -1056,20 +1152,16 @@
   "name": "Rally TV (1080p)"
  },
  {
+  "id": "RealitateaSportiva.ro@SD",
+  "name": "Realitatea Sportiva (720p)"
+ },
+ {
   "id": "RealMadridTV.es@SD",
   "name": "Real Madrid TV (1080p)"
  },
  {
   "id": "RealMadridTVEnglish.es@SD",
   "name": "Real Madrid TV English"
- },
- {
-  "id": "RealitateaSportiva.ro@SD",
-  "name": "Realitatea Sportiva (720p)"
- },
- {
-  "id": "RedBullTV.at@EUMENA",
-  "name": "Red Bull TV (1080p)"
  },
  {
   "id": "RedBullTV.at@AU",
@@ -1086,6 +1178,10 @@
  {
   "id": "RedBullTV.at@ES",
   "name": "Red Bull TV ES (1080p)"
+ },
+ {
+  "id": "RedBullTV.at@EUMENA",
+  "name": "Red Bull TV (1080p)"
  },
  {
   "id": "RedBullTV.at@SD",
@@ -1132,6 +1228,10 @@
   "name": "Sky Racing 1 (720p)"
  },
  {
+  "id": "SkySportBasket.it@SD",
+  "name": "Sky Sport Basket"
+ },
+ {
   "id": "SkySportMax.it@SD",
   "name": "Sky Sport Max (1080p)"
  },
@@ -1160,12 +1260,16 @@
   "name": "Spiler 2"
  },
  {
-  "id": "Sport1.cz@SD",
-  "name": "Sport1 (Czech Republic)"
+  "id": "Sport.sk@SD",
+  "name": "Sport (Slovakia) (1080p)"
  },
  {
   "id": "Sport1.cz@HD",
   "name": "Sport1 (Czech Republic) HD"
+ },
+ {
+  "id": "Sport1.cz@SD",
+  "name": "Sport1 (Czech Republic)"
  },
  {
   "id": "Sport1.de@SD",
@@ -1176,40 +1280,36 @@
   "name": "Sport 1 (Hungary)"
  },
  {
-  "id": "Sport2.cz@SD",
-  "name": "Sport2"
- },
- {
   "id": "Sport2.cz@HD",
   "name": "Sport2 HD"
+ },
+ {
+  "id": "Sport2.cz@SD",
+  "name": "Sport2"
  },
  {
   "id": "Sport2.hu@SD",
   "name": "Sport 2 (Hungary)"
  },
  {
-  "id": "Sport.sk@SD",
-  "name": "Sport (Slovakia) (1080p)"
- },
- {
   "id": "SportExtra.ro@SD",
   "name": "Sport Extra (576p)"
- },
- {
-  "id": "SportTotalFM.ro@SD",
-  "name": "Sport Total FM (576i)"
  },
  {
   "id": "SportsFirstTV.us@SD",
   "name": "Sports First TV (1080p)"
  },
  {
+  "id": "SportsGrid.us@SD",
+  "name": "SportsGrid (1080p)"
+ },
+ {
   "id": "SportsTelevision.kp@HD",
   "name": "Sports Television (1080p) [Not 24/7]"
  },
  {
-  "id": "SportsGrid.us@SD",
-  "name": "SportsGrid (1080p)"
+  "id": "SportTotalFM.ro@SD",
+  "name": "Sport Total FM (576i)"
  },
  {
   "id": "SqalaTV.pe@SD",
@@ -1244,10 +1344,6 @@
   "name": "Swerve Sports (720p)"
  },
  {
-  "id": "TSports7.th@SD",
-  "name": "T Sports 7 (240p)"
- },
- {
   "id": "TalentTV.lk@HD",
   "name": "Talent TV (720p)"
  },
@@ -1264,16 +1360,16 @@
   "name": "Teledeporte (720p) [Geo-blocked]"
  },
  {
-  "id": "TennisChannel2.us@SD",
-  "name": "Tennis Channel 2 (1080p)"
+  "id": "TennisChannel.us@Plus2",
+  "name": "Tennis Channel +2 (720p)"
  },
  {
   "id": "TennisChannel.us@SD",
   "name": "Tennis Channel (1080p)"
  },
  {
-  "id": "TennisChannel.us@Plus2",
-  "name": "Tennis Channel +2 (720p)"
+  "id": "TennisChannel2.us@SD",
+  "name": "Tennis Channel 2 (1080p)"
  },
  {
   "id": "TheCowboyChannelCanada.ca@SD",
@@ -1300,10 +1396,6 @@
   "name": "TNT Sports Premium ArgentinaHD (1080p)"
  },
  {
-  "id": "TRSport.it@SD",
-  "name": "TR Sport (480p)"
- },
- {
   "id": "TraceSportStars.fr@HD",
   "name": "Trace Sport Stars (1080p)"
  },
@@ -1312,12 +1404,20 @@
   "name": "Trace Sport Stars SD"
  },
  {
+  "id": "TRSport.it@SD",
+  "name": "TR Sport (480p)"
+ },
+ {
   "id": "TRTSporYildiz.tr@SD",
   "name": "TRT Spor Yildiz (1440p) [Geo-blocked]"
  },
  {
   "id": "TSNTheOcho.ca@SD",
   "name": "TSN The Ocho (1080p)"
+ },
+ {
+  "id": "TSports7.th@SD",
+  "name": "T Sports 7 (240p)"
  },
  {
   "id": "TUDN.us@SD",
@@ -1340,6 +1440,10 @@
   "name": "TV4 Motor (720p)"
  },
  {
+  "id": "TV4Sportkanalen.se@SD",
+  "name": "TV4 Sportkanalen"
+ },
+ {
   "id": "TV4SportLive1.se@SD",
   "name": "TV4 Sport Live 1 (1080p)"
  },
@@ -1354,10 +1458,6 @@
  {
   "id": "TV4SportLive4.se@SD",
   "name": "TV4 Sport Live 4 (720p)"
- },
- {
-  "id": "TV4Sportkanalen.se@SD",
-  "name": "TV4 Sportkanalen"
  },
  {
   "id": "TV4Tennis.se@SD",
@@ -1404,18 +1504,6 @@
   "name": "Unbeaten (1080p)"
  },
  {
-  "id": "VSportGolf.se@SD",
-  "name": "V Sport Golf (540p)"
- },
- {
-  "id": "VSportMotor.se@SD",
-  "name": "V Sport Motor (1080p)"
- },
- {
-  "id": "VSportVinter.se@SD",
-  "name": "V Sport Vinter (1080p)"
- },
- {
   "id": "VarzeshTV.ir@SD",
   "name": "Varzesh TV (1082p)"
  },
@@ -1428,6 +1516,18 @@
   "name": "Vinx TV (1080p)"
  },
  {
+  "id": "VSportGolf.se@SD",
+  "name": "V Sport Golf (540p)"
+ },
+ {
+  "id": "VSportMotor.se@SD",
+  "name": "V Sport Motor (1080p)"
+ },
+ {
+  "id": "VSportVinter.se@SD",
+  "name": "V Sport Vinter (1080p)"
+ },
+ {
   "id": "VTV6.vn@HD",
   "name": "VTV6 (720p)"
  },
@@ -1436,28 +1536,20 @@
   "name": "VTV Plus (1080p)"
  },
  {
-  "id": "WSport.za@SD",
-  "name": "W-Sport"
- },
- {
   "id": "WillowSports.us@SD",
   "name": "Willow Sports (1080p)"
- },
- {
-  "id": "WinSports.co@SD",
-  "name": "Win Sports (1080p)"
  },
  {
   "id": "WinPlusFutbol.co@SD",
   "name": "Win+ Futbol (1080p)"
  },
  {
-  "id": "WorldofFreesports.de@SD",
-  "name": "World of Freesports (1080p)"
+  "id": "WinSports.co@SD",
+  "name": "Win Sports (1080p)"
  },
  {
-  "id": "WorldPokerTour.us@US",
-  "name": "World Poker Tour (1080p)"
+  "id": "WorldofFreesports.de@SD",
+  "name": "World of Freesports (1080p)"
  },
  {
   "id": "WorldPokerTour.us@Germany",
@@ -1472,6 +1564,14 @@
   "name": "World Poker Tour UK (1080p)"
  },
  {
+  "id": "WorldPokerTour.us@US",
+  "name": "World Poker Tour (1080p)"
+ },
+ {
+  "id": "WSport.za@SD",
+  "name": "W-Sport"
+ },
+ {
   "id": "XFCTV.us@SD",
   "name": "XFC TV (720p)"
  },
@@ -1482,6 +1582,10 @@
  {
   "id": "YesNetwork.us@SD",
   "name": "Yes Network (720p)"
+ },
+ {
+  "id": "ZiggoSport.nl@SD",
+  "name": "Ziggo Sport SD (1080p)"
  },
  {
   "id": "ZiggoSport2.nl@HD",
@@ -1504,107 +1608,7 @@
   "name": "Ziggo Sport 6 (1080p)"
  },
  {
-  "id": "ZiggoSport.nl@SD",
-  "name": "Ziggo Sport SD (1080p)"
- },
- {
   "id": "ZonaDAZN.it@SD",
   "name": "Zona DAZN (1080p)"
- },
- {
-  "id": "BBCFour.uk@UK",
-  "name": "BBC Four (720p)"
- },
- {
-  "id": "BBCNews.uk@Europe",
-  "name": "BBC News Europe"
- },
- {
-  "id": "BBCNews.uk@NorthAmerica",
-  "name": "BBC News North America (1080p)"
- },
- {
-  "id": "BBCNews.uk@SouthAsia",
-  "name": "BBC News South Asia (720p)"
- },
- {
-  "id": "BBCNews.uk@UKHD",
-  "name": "BBC News UK HD (720p)"
- },
- {
-  "id": "BBCOne.uk@London",
-  "name": "BBC One (720p)"
- },
- {
-  "id": "BBCTwo.uk@HD",
-  "name": "BBC Two HD (720p)"
- },
- {
-  "id": "A2CNN.al@SD",
-  "name": "A2 CNN (1080p)"
- },
- {
-  "id": "Antena3CNN.ro@HD",
-  "name": "Antena 3 CNN HD (1080i)"
- },
- {
-  "id": "Antena3CNN.ro@SD",
-  "name": "Antena 3 CNN (1080p)"
- },
- {
-  "id": "CNN.us@HD",
-  "name": "CNN HD (720p)"
- },
- {
-  "id": "CNNHeadlines.us@SD",
-  "name": "CNN Headlines (1080p)"
- },
- {
-  "id": "CNNIndonesia.id@SD",
-  "name": "CNN Indonesia"
- },
- {
-  "id": "CNNInternational.us@Europe",
-  "name": "CNN International (1080p)"
- },
- {
-  "id": "CNNInternational.us@LatinAmerica",
-  "name": "CNN International Latin America (1080p)"
- },
- {
-  "id": "CNNInternational.us@MENA",
-  "name": "CNN International MENA (1080p)"
- },
- {
-  "id": "CNNInternational.us@NorthAmerica",
-  "name": "CNN International North America (1080p)"
- },
- {
-  "id": "CNNNews18.in@SD",
-  "name": "CNN News 18 (1080p)"
- },
- {
-  "id": "CNNOriginals.us@SD",
-  "name": "CNN Originals (1080p)"
- },
- {
-  "id": "CNNPortugal.pt@SD",
-  "name": "CNN Portugal (720p)"
- },
- {
-  "id": "CNNPrimaNews.cz@SD",
-  "name": "CNN Prima News (1080p)"
- },
- {
-  "id": "CNNTurk.tr@SD",
-  "name": "CNN Turk (1080p)"
- },
- {
-  "id": "CNNenEspanol.us@SD",
-  "name": "CNN en Espanol (1080p)"
- },
- {
-  "id": "HubPremier1.sg@SD",
-  "name": "Hub Premier 1"
  }
 ]
