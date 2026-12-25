@@ -92,6 +92,56 @@ def grab_bein(channels_file, out, days):
     return len(kept)
 
 
+def grab_alkass(channels_file, out, days):
+    """Alkass 官网自抓（shoofapi tv-guide-web.php）：beIN 排期只到
+    Alkass Seven，Eight 的 sports#40 在 bein.com 页面不存在。
+    官网接口只有当天排期（卡塔尔时间 UTC+3），每天 11:00 班抓当天。"""
+    qatar = timezone(timedelta(hours=3))
+    ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "Chrome/120 Safari/537.36")
+    wanted = {}
+    for c in ET.parse(channels_file).getroot():
+        wanted[c.get("site_id")] = c.get("xmltv_id")
+    found = {}
+    for name, xid in wanted.items():
+        url = ("https://shoofapi.alkass.net/Mix/tv-guide-web.php"
+               f"?channel_name={name}")
+        req = urllib.request.Request(url, headers={"User-Agent": ua})
+        data = json.loads(urllib.request.urlopen(req, timeout=60).read())
+        for it in data or []:
+            title = (it.get("name") or "").strip()
+            if not title:
+                continue
+            start = datetime.strptime(
+                it["start_time"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=qatar)
+            stop = datetime.strptime(
+                it["end_time"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=qatar)
+            if it.get("live"):
+                title = "Live: " + title
+            found[(xid, start, stop, title)] = (xid, start, stop, title)
+    progs = sorted(found.values(), key=lambda x: (x[0], x[1]))
+    kept, last = [], {}
+    for xid, start, stop, title in progs:
+        if xid in last and start < last[xid]:
+            continue
+        kept.append((xid, start, stop, title))
+        last[xid] = stop
+    tv = ET.Element("tv")
+    for xid in sorted(set(wanted.values())):
+        ch = ET.SubElement(tv, "channel", {"id": xid})
+        ET.SubElement(ch, "display-name").text = xid
+    for xid, start, stop, title in kept:
+        pe = ET.SubElement(tv, "programme", {
+            "start": start.astimezone(timezone.utc).strftime(
+                "%Y%m%d%H%M%S +0000"),
+            "stop": stop.astimezone(timezone.utc).strftime(
+                "%Y%m%d%H%M%S +0000"),
+            "channel": xid})
+        ET.SubElement(pe, "title").text = title
+    ET.ElementTree(tv).write(out, encoding="utf-8", xml_declaration=True)
+    return len(kept)
+
+
 def grab_bein_turk(channels_file, out, days):
     """beinsports.com.tr 官网自抓（Turk 1-4）：digiturk 接口地区封锁 403，
     改抓官网 /yayin-akisi/<rewriteId>/<星期> 页 __NEXT_DATA__ 里的
@@ -219,6 +269,10 @@ def main():
             if site == "bein.com":
                 n_bein = grab_bein(cf, out, DAYS)
                 print(f"bein.com custom grab programmes={n_bein}")
+                rc = 0
+            elif site == "alkass.net":
+                n_alk = grab_alkass(cf, out, DAYS)
+                print(f"alkass.net custom grab programmes={n_alk}")
                 rc = 0
             elif site == "beinsports.com.tr":
                 n_tr = grab_bein_turk(cf, out, DAYS)
