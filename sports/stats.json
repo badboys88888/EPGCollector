@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-25T10:01:59Z",
+ "updated_utc": "2026-12-25T14:38:33Z",
  "channels_total": 402,
- "channels_covered": 234,
- "programmes": 9245,
+ "channels_covered": 235,
+ "programmes": 9263,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -321,6 +321,12 @@
    "channels": 2,
    "programmes": 95,
    "new_programmes": 94
+  },
+  "extra:alkass.net.xml": {
+   "ok": true,
+   "channels": 8,
+   "programmes": 156,
+   "new_programmes": 18
   }
  },
  "new_translated": 2003,
