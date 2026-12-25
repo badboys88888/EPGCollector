@@ -52,6 +52,13 @@ def parse_guide(data, wanted):
                     r"\bvs\.?\b|对阵", title):
                 title = sub
             desc = p.findtext("desc") or ""
+            # TSN 等源标题是泛称（Live: NBA Basketball），对阵在简介
+            # 「The Knicks host the Spurs in ...」里，拼进标题才看得出打谁
+            if re.match(r"^Live: .*\b(Basketball|Football|Hockey|Baseball)$",
+                        title.strip()):
+                m = re.match(r"The (.+?) host the (.+?) in\b", desc.strip())
+                if m:
+                    title = f"{title.strip()}: {m.group(2)} vs {m.group(1)}"
             progs.append({
                 "channel": p.get("channel"),
                 "start": p.get("start"),
@@ -726,8 +733,100 @@ _ESPN_NBA_SHORT = {
 }
 
 
+_TSN_TERMS = [
+    ("Live: NBA Basketball", "直播：NBA篮球"),
+    ("Live: NFL Football", "直播：NFL橄榄球"),
+    ("Live: NHL Hockey", "直播：NHL冰球"),
+    ("Live: MLB Baseball", "直播：MLB棒球"),
+    ("Live: NBA Tip-Off", "NBA赛前秀"),
+    ("NBA Tip-Off", "NBA赛前秀"),
+    ("Live: NFL Christmas Day Pregame", "NFL圣诞节赛前秀"),
+    ("NFL Christmas Day Pregame", "NFL圣诞节赛前秀"),
+    ("Live: SportsCentre", "SportsCentre体育新闻"),
+    ("SportsCentre", "SportsCentre体育新闻"),
+    ("SC With Jay Onrait", "《SC》Jay Onrait主持的体育新闻"),
+    ("2027 IIHF World Junior Championship", "2027年IIHF世界青年冰球锦标赛"),
+    ("IIHF World Junior Preview Show", "IIHF世界青年冰球锦标赛前瞻"),
+    ("IIHF World Junior Pregame", "IIHF世界青年冰球锦标赛赛前秀"),
+    ("TSN World Juniors in 30", "【重播】TSN世青赛30分钟精华"),
+    ("CFL Playoffs in 30", "【重播】CFL季后赛30分钟精华"),
+    ("Why We Love Sports", "我们为什么热爱体育"),
+    ("PGA Tour Highlight Show", "PGA巡回赛集锦"),
+    ("Golf Talk Canada", "加拿大高尔夫谈话"),
+    ("Live: Overdrive", "《Overdrive》体育谈话"),
+    ("TSN's flagship show providing news, highlights, analysis and "
+     "interviews from the world of sports.",
+     "TSN王牌节目，提供体育新闻、集锦、分析和专访。"),
+    ("A look ahead at the IIHF World Juniors Championship to be held in "
+     "Red Deer and Edmonton, Alberta.",
+     "前瞻在阿尔伯塔省红鹿市和埃德蒙顿举行的IIHF世界青年冰球锦标赛。"),
+    ("Coverage of the 51st tournament featuring under-20 hockey teams "
+     "from around the world. From host cities Red Deer and Edmonton in "
+     "Alberta, Canada.",
+     "第51届赛事，全球U20冰球队参赛，主办城市为加拿大阿尔伯塔省红鹿市和埃德蒙顿。"),
+    ("From Rogers Place in Edmonton, Alberta.", "来自埃德蒙顿罗杰斯体育馆。"),
+    ("The top plays from 2026.", "2026年最佳镜头。"),
+    ("The top games from 2026.", "2026年最佳比赛。"),
+    ("Discussions of the positive aspects of sports.", "聊聊体育的美好一面。"),
+    ("Pregame coverage for NFL football game.", "NFL比赛赛前报道。"),
+    ("76ers", "费城76人"), ("Lakers", "洛杉矶湖人"),
+    ("Jaguars", "杰克逊维尔美洲虎"), ("Cowboys", "达拉斯牛仔"),
+    ("地点crypto。com Arena", "地点加密货币网竞技场"),
+    ("crypto.com Arena", "加密货币网竞技场"),
+    ("Lumen Field", "流明球场"), ("AT&T Stadium", "AT&T体育场"),
+    ("Host Ernie Johnson and analysts Shaquille O'Neal, Charles Barkley "
+     "and Kenny Smith ready viewers for NBA action before ESPN's "
+     "Wednesday night doubleheaders (and other select telecasts). Guest "
+     "analysts also are featured from time to time.",
+     "厄尼·约翰逊主持，奥尼尔、巴克利和肯尼·史密斯为观众预热NBA比赛，嘉宾分析师一起聊最新新闻与集锦。"),
+    ("The latest scores and highlights, with host Jay Onrait.",
+     "最新比分与集锦，Jay Onrait主持。"),
+    ("The best and worst from the world of sports.", "体坛最佳与最差时刻。"),
+    ("Shortened replays of CFL Playoffs games.", "CFL季后赛浓缩重播。"),
+    ("Featuring round recaps and highlights from tournament events.",
+     "各轮回顾与赛事集锦。"),
+    ("2026 SC Top 10-SC: Top World Junior Moments.",
+     "2026年SC十大：世青赛最佳时刻。"),
+    ("TSN's Mark Zecchino and Bob Weeks discuss the news in the world "
+     "of golf.", "TSN的Mark Zecchino与Bob Weeks聊高尔夫新闻。"),
+    ("Expert analysis on the day's biggest sports stories.",
+     "专家解析今日体坛大事件。"),
+    ("Pregame coverage of the 2027 IIHF World Juniors.",
+     "2027年IIHF世青赛赛前报道。"),
+    ("From Dec. 26, 2026.", "2026年12月26日比赛。"),
+    ("Stephen A. Smith hosts this weekday morning sports debate show. "
+     "Smith provides his expert takes on the day's trending sports topics "
+     "and under-the-radar news. They're regularly joined by veteran "
+     "analysts and the top guests in sports and entertainment.",
+     "斯蒂芬·A·史密斯主持工作日早间体育辩论秀，点评当日热门话题与冷门新闻，常有资深分析师和体坛娱乐嘉宾加入。"),
+    ("Host Ernie Johnson and analysts Shaquille O'Neal, Charles Barkley "
+     "and Kenny Smith ready viewers for NBA action before ESPN's "
+     "Wednesday night doubleheaders (and other select telecasts). Guest "
+     "analysts also are featured from time to time.",
+     "厄尼·约翰逊主持，奥尼尔、巴克利和肯尼·史密斯为观众预热NBA比赛，嘉宾分析师一起聊最新新闻与集锦。"),
+    ("Seattle enters at 9-5, having won three straight while the Rams "
+     "arrive at 8-6 off a win over Dallas in this late-season NFC West "
+     "clash.",
+     "西雅图9胜5负三连胜，公羊8胜6负刚赢达拉斯，这是一场赛季末的国联西区对决。"),
+    ("Dallas enter at 5-9 and losers of three straight, while "
+     "Jacksonville arrive at 10-4 and winners of three of their last "
+     "four.", "达拉斯5胜9负三连败，杰克逊维尔10胜4负近四场赢了三场。"),
+    ("The Detroit Lions host the New York Giants in NFL regular-season "
+     "play at Ford Field. At 11-3, the Lions have won nine of their last "
+     "ten games; the Giants arrive at 8-5-1 after back-to-back losses "
+     "before last week's win over the Browns.",
+     "底特律雄狮主场迎战纽约巨人，NFL常规赛，地点福特球场。雄狮11胜3负近十场赢九场；巨人8胜5负1平，上周赢布朗前曾两连败。"),
+]
+
+
 def _espn_us_terms(text):
     text = re.sub(r"^[⋗>]\s*", "", text)
+    for en, zh in _TSN_TERMS:
+        text = text.replace(en, zh)
+    if text.strip() == "SC":
+        text = "SC体育中心"
+    text = re.sub(r"^Live:\s*", "直播：", text)
+    text = text.replace("体育新闻体育新闻", "体育新闻")
     # 简介尾巴的分类词先去掉，整句替换才对得上
     text = re.sub(r"[.。]\s+(?:News|Football|Basketball|Talk Show|eSports)$", "。", text)
     for en, zh in _ESPN_US_TERMS:
@@ -752,6 +851,13 @@ def _espn_us_terms(text):
                       m.group(0).split(" host the ")[0][4:],
                       m.group(0).split(" host the ")[1].split(" in NBA")[0],
                       m.group(1))[i - 1]})()), text)
+    def _host_nfl(m):
+        home = _ESPN_NBA_SHORT.get(m.group(1), m.group(1))
+        away = _ESPN_NBA_SHORT.get(m.group(2), m.group(2))
+        return f"{home}主场迎战{away}，NFL常规赛，地点{m.group(3)}。"
+    text = re.sub(r"The ([\w ]+?) host the ([\w ]+?) in (?:NFL "
+                  r"regular-season play|regular-season Week \d+ NFL action) "
+                  r"at ([^.]+)\.", _host_nfl, text)
     return text.replace("。。", "。")
 
 
@@ -873,7 +979,7 @@ _REPLAY_WORD_RE = re.compile(
     r"重播|回放|集锦|回顾|精选|硬木经典|经典比赛|经典赛事|经典日"
     r"|replay|highlights|condensed", re.I)
 _LIVE_EXCLUDE_RE = re.compile(
-    r"演播室|已验证直播|直播独家|独家报道|新闻|游戏中心|早间节目|直播间"
+    r"演播室|已验证直播|直播独家|独家报道|新闻|游戏中心|早间节目|直播间|赛前秀|赛前报道"
     r"|比赛日直播|全职现场直播|联赛直播$|除夕|flash"
     r"|live studio|verified live|live aid", re.I)
 # 对阵两侧出现这些词说明是节目名不是队名（欢迎秀 - 日期、新闻简报 - 演播室）
@@ -991,9 +1097,10 @@ def mark_live_replay(items):
         if p["_mark"] == "live":
             live_n += 1
             if not title.startswith("🔴"):
-                p["title"] = (LIVE_PREFIX + title
-                              if not title.startswith("现场直播")
-                              else "🔴" + title)
+                clean = re.sub(r"^直播[：:]\s*", "", title)
+                p["title"] = (LIVE_PREFIX + clean
+                              if not clean.startswith("现场直播")
+                              else "🔴" + clean)
         elif p["_mark"] == "replay":
             replay_n += 1
             if not title.startswith(REPLAY_PREFIX):
