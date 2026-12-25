@@ -1614,5 +1614,253 @@
  {
   "id": "ZonaDAZN.it@SD",
   "name": "Zona DAZN (1080p)"
+ },
+ {
+  "id": "DAZN1.uk@GermanyHD",
+  "name": "DAZN 1 HD"
+ },
+ {
+  "id": "DAZN2.uk@GermanyHD",
+  "name": "DAZN 2 HD"
+ },
+ {
+  "id": "SkySport1.de@HD",
+  "name": "Sky Sport 1 HD"
+ },
+ {
+  "id": "SkySport2.de@HD",
+  "name": "Sky Sport 2 HD"
+ },
+ {
+  "id": "SkySport3.de@HD",
+  "name": "Sky Sport 3 HD"
+ },
+ {
+  "id": "SkySport4.de@HD",
+  "name": "Sky Sport 4 HD"
+ },
+ {
+  "id": "SkySport5.de@HD",
+  "name": "Sky Sport 5 HD"
+ },
+ {
+  "id": "SkySport6.de@HD",
+  "name": "Sky Sport 6 HD"
+ },
+ {
+  "id": "SkySport7.de@HD",
+  "name": "Sky Sport 7 HD"
+ },
+ {
+  "id": "SkySport8.de@HD",
+  "name": "Sky Sport 8 HD"
+ },
+ {
+  "id": "SkySport9.de@HD",
+  "name": "Sky Sport 9 HD"
+ },
+ {
+  "id": "SkySport10.de@HD",
+  "name": "Sky Sport 10 HD"
+ },
+ {
+  "id": "SkySportBundesliga1.de@HD",
+  "name": "Sky Sport Bundesliga 1 HD"
+ },
+ {
+  "id": "SkySportBundesliga2.de@HD",
+  "name": "Sky Sport Bundesliga 2 HD"
+ },
+ {
+  "id": "SkySportBundesliga3.de@HD",
+  "name": "Sky Sport Bundesliga 3 HD"
+ },
+ {
+  "id": "SkySportBundesliga4.de@HD",
+  "name": "Sky Sport Bundesliga 4 HD"
+ },
+ {
+  "id": "SkySportBundesliga5.de@HD",
+  "name": "Sky Sport Bundesliga 5 HD"
+ },
+ {
+  "id": "SkySportBundesliga6.de@HD",
+  "name": "Sky Sport Bundesliga 6 HD"
+ },
+ {
+  "id": "SkySportBundesliga7.de@HD",
+  "name": "Sky Sport Bundesliga 7 HD"
+ },
+ {
+  "id": "SkySportBundesliga8.de@HD",
+  "name": "Sky Sport Bundesliga 8 HD"
+ },
+ {
+  "id": "SkySportBundesliga9.de@HD",
+  "name": "Sky Sport Bundesliga 9 HD"
+ },
+ {
+  "id": "SkySportBundesliga10.de@HD",
+  "name": "Sky Sport Bundesliga 10 HD"
+ },
+ {
+  "id": "SkySportBundesliga.de@HD",
+  "name": "Sky Sport Bundesliga HD"
+ },
+ {
+  "id": "SkySportF1.de@HD",
+  "name": "Sky Sport F1 HD"
+ },
+ {
+  "id": "SkySportGolf.de@HD",
+  "name": "Sky Sport Golf HD"
+ },
+ {
+  "id": "SkySportMix.de@HD",
+  "name": "Sky Sport Mix HD"
+ },
+ {
+  "id": "SkySportNews.de@HD",
+  "name": "Sky Sport News HD"
+ },
+ {
+  "id": "SkySportPremierLeague.de@HD",
+  "name": "Sky Sport Premier League HD"
+ },
+ {
+  "id": "SkySportTennis.de@HD",
+  "name": "Sky Sport Tennis HD"
+ },
+ {
+  "id": "SkySportTopEvent.de@HD",
+  "name": "Sky Sport Top Event HD"
+ },
+ {
+  "id": "DAZN2.es@SD",
+  "name": "DAZN 2 ES"
+ },
+ {
+  "id": "DAZNLaLiga.es@SD",
+  "name": "DAZN Mundial ES"
+ },
+ {
+  "id": "DAZN1.it@SD",
+  "name": "DAZN 1 IT"
+ },
+ {
+  "id": "DAZN2.pt@SD",
+  "name": "DAZN 2 PT"
+ },
+ {
+  "id": "DAZN5.pt@SD",
+  "name": "DAZN 5 PT"
+ },
+ {
+  "id": "DAZN3.pt@SD",
+  "name": "DAZN 3 PT"
+ },
+ {
+  "id": "DAZN1.pt@SD",
+  "name": "DAZN 1 PT"
+ },
+ {
+  "id": "DAZN4.pt@SD",
+  "name": "DAZN 4 PT"
+ },
+ {
+  "id": "CanalPlusSport.fr@SD",
+  "name": "CANAL+SPORT"
+ },
+ {
+  "id": "CanalPlusSport360.fr@SD",
+  "name": "CANAL+SPORT360"
+ },
+ {
+  "id": "CanalPlusLive1.fr@SD",
+  "name": "CANAL+LIVE 1"
+ },
+ {
+  "id": "CanalPlusLive2.fr@SD",
+  "name": "CANAL+LIVE 2"
+ },
+ {
+  "id": "CanalPlusLive3.fr@SD",
+  "name": "CANAL+LIVE 3"
+ },
+ {
+  "id": "CanalPlusLive4.fr@SD",
+  "name": "CANAL+LIVE 4"
+ },
+ {
+  "id": "CanalPlusLive5.fr@SD",
+  "name": "CANAL+LIVE 5"
+ },
+ {
+  "id": "CanalPlusLive6.fr@SD",
+  "name": "CANAL+LIVE 6"
+ },
+ {
+  "id": "CanalPlusLive7.fr@SD",
+  "name": "CANAL+LIVE 7"
+ },
+ {
+  "id": "CanalPlusLive8.fr@SD",
+  "name": "CANAL+LIVE 8"
+ },
+ {
+  "id": "CanalPlusLive9.fr@SD",
+  "name": "CANAL+LIVE 9"
+ },
+ {
+  "id": "CanalPlusLive10.fr@SD",
+  "name": "CANAL+LIVE 10"
+ },
+ {
+  "id": "CanalPlusLive11.fr@SD",
+  "name": "CANAL+LIVE 11"
+ },
+ {
+  "id": "CanalPlusLive12.fr@SD",
+  "name": "CANAL+LIVE 12"
+ },
+ {
+  "id": "CanalPlusLive13.fr@SD",
+  "name": "CANAL+LIVE 13"
+ },
+ {
+  "id": "CanalPlusLive14.fr@SD",
+  "name": "CANAL+LIVE 14"
+ },
+ {
+  "id": "CanalPlusLive15.fr@SD",
+  "name": "CANAL+LIVE 15"
+ },
+ {
+  "id": "CanalPlusLive16.fr@SD",
+  "name": "CANAL+LIVE 16"
+ },
+ {
+  "id": "CanalPlusLive17.fr@SD",
+  "name": "CANAL+LIVE 17"
+ },
+ {
+  "id": "CanalPlusLive18.fr@SD",
+  "name": "CANAL+LIVE 18"
+ },
+ {
+  "id": "CanalPlusLive19.fr@SD",
+  "name": "CANAL+LIVE 19"
+ },
+ {
+  "id": "beINSports2.qa@France",
+  "name": "BEIN SPORTS 2"
+ },
+ {
+  "id": "beINSports3.qa@France",
+  "name": "BEIN SPORTS 3"
+ },
+ {
+  "id": "RMCSport2.fr@SD",
+  "name": "RMC SPORT 2"
  }
 ]
