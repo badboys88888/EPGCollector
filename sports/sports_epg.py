@@ -311,6 +311,18 @@ TEAM_GLOSSARY = {
     "Atlético Nacional": "国民竞技", "Millonarios": "百万富翁",
     "América de Cali": "卡利美洲", "LDU Quito": "基多大学",
     "Belgrano": "贝尔格拉诺", "Atlético Mineiro": "米内罗竞技",
+    # 阿根廷甲级联赛（TNT Sports Premium Argentina / ESPN Premium 排期）
+    "Boca Jrs.": "博卡青年", "San Lorenzo": "圣洛伦索",
+    "Huracán": "飓风队", "Talleres (Cba.)": "塔列雷斯",
+    "Instituto": "科尔多瓦学院", "Aldosivi": "阿尔多西维",
+    "Central Córdoba": "圣地亚哥中央科尔多瓦", "Unión": "圣菲联合",
+    "Sarmiento": "萨米恩托", "Platense": "普拉滕斯",
+    "Argentinos Jrs.": "阿根廷青年人", "Atl. Tucumán": "图库曼竞技",
+    "Banfield": "班菲尔德", "Lanús": "拉努斯",
+    "Ind. Rivadavia": "里瓦达维亚独立",
+    "Estudiantes (RC)": "里奥夸尔托大学生",
+    "Estudiantes (LP)": "拉普拉塔大学生",
+    "Barracas Central": "巴拉卡斯中央",
     "Cruzeiro": "克鲁塞罗", "Internacional": "南里奥格兰德国际",
     # MLS/墨西哥
     "Inter Miami": "迈阿密国际", "LA Galaxy": "洛杉矶银河",
