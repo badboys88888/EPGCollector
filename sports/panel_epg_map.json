@@ -1308,6 +1308,62 @@
   {
    "id": "nowSports6.hk@SD",
    "name": "Now Sports TV 6 HK"
+  },
+  {
+   "id": "SkySportsMainEvent.gb@SD",
+   "name": "Sky Sports Main Event"
+  },
+  {
+   "id": "SkySportsPremierLeague.gb@SD",
+   "name": "Sky Sports Premier League"
+  },
+  {
+   "id": "SkySportsFootball.gb@SD",
+   "name": "Sky Sports Football"
+  },
+  {
+   "id": "SkySportsCricket.gb@SD",
+   "name": "Sky Sports Cricket"
+  },
+  {
+   "id": "SkySportsGolf.gb@SD",
+   "name": "Sky Sports Golf"
+  },
+  {
+   "id": "SkySportsF1.gb@SD",
+   "name": "Sky Sports F1"
+  },
+  {
+   "id": "SkySportsAction.gb@SD",
+   "name": "Sky Sports Action"
+  },
+  {
+   "id": "SkySportsArena.gb@SD",
+   "name": "Sky Sports Arena"
+  },
+  {
+   "id": "SkySportsMix.gb@SD",
+   "name": "Sky Sports Mix"
+  },
+  {
+   "id": "SkySportsNews.gb@SD",
+   "name": "Sky Sports News"
+  },
+  {
+   "id": "SkySportsRacing.gb@SD",
+   "name": "Sky Sports Racing"
+  },
+  {
+   "id": "SkySportsTennis.gb@SD",
+   "name": "Sky Sports Tennis"
+  },
+  {
+   "id": "SkySportsPlus.gb@SD",
+   "name": "Sky Sports+"
+  },
+  {
+   "id": "SkySportsNFL.gb@SD",
+   "name": "Sky Sports NFL"
   }
  ],
  "remap_sources": [
@@ -1669,7 +1725,20 @@
     "TNT.Sports.3.HD.uk": "TNTSports3.uk@SD",
     "TNT.Sports.4.HD.uk": "TNTSports4.uk@SD",
     "TNT.Sports.10.HD.uk": "TNTSports10.uk@SD",
-    "TNT.Sports.Ultimate.HD.uk": "TNTSportsUltimate.uk@SD"
+    "TNT.Sports.Ultimate.HD.uk": "TNTSportsUltimate.uk@SD",
+    "SkySpMainEvHD.uk": "SkySportsMainEvent.gb@SD",
+    "SkySp.PL.HD.uk": "SkySportsPremierLeague.gb@SD",
+    "SkySp.Fball.HD.uk": "SkySportsFootball.gb@SD",
+    "SkySp.Cricket.uk": "SkySportsCricket.gb@SD",
+    "SkySp.Golf.HD.uk": "SkySportsGolf.gb@SD",
+    "SkySp.F1.HD.uk": "SkySportsF1.gb@SD",
+    "SkySp.ActionHD.uk": "SkySportsAction.gb@SD",
+    "SkySp.Mix.HD.uk": "SkySportsMix.gb@SD",
+    "SkySp.News.HD.uk": "SkySportsNews.gb@SD",
+    "SkySp.Racing.HD.uk": "SkySportsRacing.gb@SD",
+    "SkySp.Tennis.HD.uk": "SkySportsTennis.gb@SD",
+    "SkySp+HD.uk": "SkySportsPlus.gb@SD",
+    "Sky.Sports.NFL.uk": "SkySportsNFL.gb@SD"
    },
    "days": 4
   },
@@ -2151,6 +2220,34 @@
   "M. Liga DE Campeones 12 ES": "MLigaCampeones12.es@SD",
   "Sky Sport 251 DE": "",
   "Sky Sport 256 DE": "",
-  "Now Sports 631 HK": "nowSports1.hk"
+  "Now Sports 631 HK": "nowSports1.hk",
+  "Sky Sports Main Event GB": "SkySportsMainEvent.gb@SD",
+  "Sky Sports Main Event UK": "SkySportsMainEvent.gb@SD",
+  "Sky Sports Premier League GB": "SkySportsPremierLeague.gb@SD",
+  "Sky Sports Premier League UK": "SkySportsPremierLeague.gb@SD",
+  "Sky Sports Football GB": "SkySportsFootball.gb@SD",
+  "Sky Sports Football UK": "SkySportsFootball.gb@SD",
+  "Sky Sports Cricket GB": "SkySportsCricket.gb@SD",
+  "Sky Sports Cricket UK": "SkySportsCricket.gb@SD",
+  "Sky Sports Golf GB": "SkySportsGolf.gb@SD",
+  "Sky Sports Golf UK": "SkySportsGolf.gb@SD",
+  "Sky Sports F1 GB": "SkySportsF1.gb@SD",
+  "Sky Sports F1 UK": "SkySportsF1.gb@SD",
+  "Sky Sports Action GB": "SkySportsAction.gb@SD",
+  "Sky Sports Action UK": "SkySportsAction.gb@SD",
+  "Sky Sports Arena GB": "SkySportsArena.gb@SD",
+  "Sky Sports Arena UK": "SkySportsArena.gb@SD",
+  "Sky Sports Mix GB": "SkySportsMix.gb@SD",
+  "Sky Sports Mix UK": "SkySportsMix.gb@SD",
+  "Sky Sports News GB": "SkySportsNews.gb@SD",
+  "Sky Sports News UK": "SkySportsNews.gb@SD",
+  "Sky Sports Racing GB": "SkySportsRacing.gb@SD",
+  "Sky Sports Racing UK": "SkySportsRacing.gb@SD",
+  "Sky Sports Tennis GB": "SkySportsTennis.gb@SD",
+  "Sky Sports Tennis UK": "SkySportsTennis.gb@SD",
+  "Sky Sports+ GB": "SkySportsPlus.gb@SD",
+  "Sky Sports+ UK": "SkySportsPlus.gb@SD",
+  "Sky Sports NFL GB": "SkySportsNFL.gb@SD",
+  "Sky Sports NFL UK": "SkySportsNFL.gb@SD"
  }
 }
