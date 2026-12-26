@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-26T06:00:36Z",
- "channels_total": 690,
- "channels_covered": 508,
- "programmes": 24950,
+ "updated_utc": "2026-12-26T06:06:44Z",
+ "channels_total": 691,
+ "channels_covered": 511,
+ "programmes": 25174,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -13,8 +13,8 @@
   "broadcastatlas": {
    "ok": true,
    "channels": 72,
-   "programmes": 1757,
-   "new_programmes": 1451
+   "programmes": 1709,
+   "new_programmes": 1414
   },
   "extra:airtelxstream.in.xml": {
    "ok": true,
@@ -56,7 +56,7 @@
    "ok": true,
    "channels": 2,
    "programmes": 122,
-   "new_programmes": 113
+   "new_programmes": 115
   },
   "extra:distro.tv.fb.xml": {
    "ok": true,
@@ -110,7 +110,7 @@
    "ok": true,
    "channels": 11,
    "programmes": 481,
-   "new_programmes": 462
+   "new_programmes": 463
   },
   "extra:gigatv.3bbtv.co.th.xml": {
    "ok": true,
@@ -122,7 +122,7 @@
    "ok": true,
    "channels": 9,
    "programmes": 479,
-   "new_programmes": 478
+   "new_programmes": 479
   },
   "extra:horizon.tv.fb.xml": {
    "ok": true,
@@ -188,7 +188,7 @@
    "ok": true,
    "channels": 5,
    "programmes": 118,
-   "new_programmes": 116
+   "new_programmes": 118
   },
   "extra:orangetv.orange.es.xml": {
    "ok": true,
@@ -330,9 +330,9 @@
   },
   "remap:kanya-us-remap": {
    "ok": true,
-   "channels": 3,
-   "programmes": 159,
-   "new_programmes": 147
+   "channels": 5,
+   "programmes": 258,
+   "new_programmes": 224
   },
   "remap:epgshare-br1": {
    "ok": true,
@@ -343,20 +343,20 @@
   "remap:epgshare-us-sports1": {
    "ok": true,
    "channels": 60,
-   "programmes": 1646,
-   "new_programmes": 1646
+   "programmes": 1652,
+   "new_programmes": 1652
   },
   "remap:xmltvfr": {
    "ok": true,
    "channels": 62,
-   "programmes": 3577,
-   "new_programmes": 3573
+   "programmes": 3588,
+   "new_programmes": 3584
   },
   "remap:open-epg-fr": {
    "ok": true,
    "channels": 6,
-   "programmes": 404,
-   "new_programmes": 404
+   "programmes": 402,
+   "new_programmes": 402
   },
   "remap:epgshare-fr1": {
    "ok": true,
@@ -420,9 +420,9 @@
   },
   "remap:iptv-epg-hk": {
    "ok": true,
-   "channels": 3,
-   "programmes": 394,
-   "new_programmes": 394
+   "channels": 4,
+   "programmes": 537,
+   "new_programmes": 537
   },
   "remap:iptv-epg-cl": {
    "ok": true,
@@ -437,10 +437,10 @@
    "new_programmes": 56
   }
  },
- "new_translated": 1154,
+ "new_translated": 75,
  "marked_live": 89,
- "marked_replay": 3939,
- "cache_size": 13952,
+ "marked_replay": 3956,
+ "cache_size": 14027,
  "missing_channels": [
   "30AGolfKingdom.us@SD",
   "5Gold.il@SD",
@@ -485,8 +485,6 @@
   "DAZNLaLiga2.uk@Spain",
   "DSportsUruguayPremium.uy@SD",
   "DTPlay.bo@SD",
-  "ESPN.us@HD",
-  "ESPN2.us@HD",
   "ESPN6LatinAmerica.us@SD",
   "ESPNU.us@HD",
   "ElCanaldelFutbol.ec@SD",
