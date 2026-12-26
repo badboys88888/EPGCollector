@@ -83,24 +83,6 @@ def parse_guide(data, wanted):
                 m = re.match(r"The (.+?) host the (.+?) in\b", desc.strip())
                 if m:
                     title = f"{title.strip()}: {m.group(2)} vs {m.group(1)}"
-            # TNT 等源标题是泛称（Live Premier League / Live A-League），
-            # 对阵在简介开头「Aston Villa v Leeds United (kick-off ...)」，
-            # 不拼进标题用户看不出打谁。只对泛称赛事标题拼，杂志/新闻不拼
-            if not re.search(r"\bvs?\.?\b|对阵", title) and re.search(
-                    r"^(Live\b|Live:|Coverage\b)|League|Premiership|"
-                    r"Championship|Gallagher PREM|Test Cricket|"
-                    r"\b(NBA|NFL|NHL|MLB|UFC|SPFL)\b|Serie A|Bundesliga|"
-                    r"Ligue 1|LaLiga|Premier League|A-League",
-                    title.strip()):
-                m = re.match(
-                    r"(?:Coverage of )?(?:The )?(.{2,40}?) (?:v|vs\.?) "
-                    r"(.{2,40}?)(?: \(kick-off| \(| – | - |\.|,|$)",
-                    desc.strip())
-                if m and not re.search(
-                        r"\b(the|a|an|in|at|from|with|and)\b.*\b(the|in|at)\b",
-                        m.group(1), re.I):
-                    title = (f"{title.strip()}: {m.group(1).strip()} vs "
-                             f"{m.group(2).strip()}")
             cats = " / ".join((c.text or "").strip()
                                for c in p.findall("category") if c.text)
             progs.append({
@@ -1102,8 +1084,7 @@ _EVENT_PATTERNS = [
     (r"billie jean king cup|fed cup", "比利·简·金杯"),
     (r"atp finals|nitto atp", "ATP年终总决赛"),
     (r"wta finals", "WTA年终总决赛"),
-    # 具体大师赛站名必须排在泛称 masters 1000 前，否则简介
-    # 「ATP 1000 Roma」先命中泛称、罗马大师赛永远提取不到
+    (r"masters 1000|atp masters|atp 1000", "ATP大师赛"),
     (r"indian wells", "印第安维尔斯大师赛"),
     (r"miami open", "迈阿密公开赛"),
     (r"monte[\s-]*carlo", "蒙特卡洛大师赛"),
@@ -1111,8 +1092,7 @@ _EVENT_PATTERNS = [
     (r"italian open|internazionali bnl|atp roma|atp 1000 roma", "罗马大师赛"),
     (r"cincinnati open", "辛辛那提公开赛"),
     (r"shanghai masters", "上海大师赛"),
-    (r"paris masters|rolex paris|atp 1000 parigi|parigi-bercy", "巴黎大师赛"),
-    (r"masters 1000|atp masters|atp 1000", "ATP大师赛"),
+    (r"paris masters|rolex paris", "巴黎大师赛"),
     (r"atp 500", "ATP500"), (r"atp 250", "ATP250"),
     (r"wta 1000", "WTA1000"), (r"wta 500", "WTA500"),
     (r"formula 1|\bf1\b|grand prix", "F1大奖赛"),
@@ -1171,7 +1151,7 @@ def extract_event(orig_title, sub, cat, desc, zh_title):
 
 def fix_terms(src, dst):
     low = src.lower()
-    _it = {'Salto con gli Sci': '跳台滑雪', 'Ciclocross': '自行车越野赛', 'Pattinaggio di Figura': '花样滑冰', 'Skeleton': '钢架雪车', 'Passaggi': '过场', 'Snowboard': '单板滑雪', 'Pallavolo: Serie A Femminile': '排球：意甲女排', 'Pallavolo: Serie A Maschile': '排球：意甲男排', 'Nuoto': '游泳', 'Freestyle': '自由式滑雪', 'Bob': '雪车', 'Sollevamento Pesi': '举重', 'Pallanuoto': '水球', 'Sci Alpino: Coppa del Mondo femminile': '高山滑雪：女子世界杯'}
+    _it = {'Salto con gli Sci': '跳台滑雪', 'Ciclocross': '公路越野', 'Pattinaggio di Figura': '花样滑冰', 'Skeleton': '钢架雪车', 'Passaggi': '过场', 'Snowboard': '单板滑雪', 'Pallavolo: Serie A Femminile': '排球：意甲女排', 'Pallavolo: Serie A Maschile': '排球：意甲男排', 'Nuoto': '游泳', 'Freestyle': '自由式滑雪', 'Bob': '雪车', 'Sollevamento Pesi': '举重', 'Pallanuoto': '水球', 'Sci Alpino: Coppa del Mondo femminile': '高山滑雪：女子世界杯'}
     if src.strip() in _it:
         return _it[src.strip()]
     # 网球 Sinner 机翻成「罪人」（2026-12-26 用户截图）；缓存旧译也改回
@@ -1179,59 +1159,6 @@ def fix_terms(src, dst):
         dst = dst.replace('罪人', '辛纳').replace('辛纳辛纳', '辛纳')
     if 'ruud' in low:
         dst = dst.replace('路德', '鲁德')
-    # 意大利语 Finale=决赛，机翻成「结局」/音译「菲纳莱」；Doppio=双打
-    # （机翻「多皮奥」）、Singolare=单打、Maschile=男子、Femminile=女子
-    # （2026-12-26 用户截图 Sky Sport Tennis「结局多皮奥」）
-    dst = dst.replace(')结局 Singolare Maschile', ') 男单决赛')
-    dst = dst.replace('结局 Singolare Maschile', '男单决赛')
-    dst = dst.replace('Finale Singolare Maschile', '男单决赛')
-    dst = dst.replace('Finale Singolare', '单打决赛')
-    dst = dst.replace('Singolare 决赛', '单打决赛')
-    dst = dst.replace('辛格拉雷：决赛', '单打决赛')
-    dst = dst.replace('结局多皮奥', '双打决赛')
-    dst = dst.replace('半决赛 Doppio', '双打半决赛')
-    dst = dst.replace('菲纳莱·马斯奇莱', '男单决赛')
-    dst = dst.replace('结局马斯奇莱', '男单决赛')
-    dst = dst.replace('结局女性', '女子决赛')
-    dst = dst.replace('结局马施', '男子决赛')
-    if 'finale' in low or 'final' in low:
-        dst = dst.replace('结局', '决赛').replace('菲纳莱', '决赛')
-    if 'doppio' in low:
-        dst = dst.replace('多皮奥', '双打').replace('Doppio', '双打')
-    if 'singolare' in low:
-        dst = dst.replace('Singolare', '单打')
-    # Cyclo-cross 是自行车越野，用户定词序「世界杯自行车越野赛」
-    # （2026-12-26 TNT 2 截图标题只写「世界杯 直播：越野赛」没自行车）
-    if any(k in low for k in ('cyclo-cross', 'cyclocross', 'ciclocross',
-                              'veldrijden', 'велокросс')):
-        for a, b in (
-            ('世界杯 直播：越野赛', '世界杯直播：自行车越野赛'),
-            ('世界杯 公路越野赛：Coupe du monde', '世界杯自行车越野赛'),
-            ('UCI 自行车越野赛：世界杯', 'UCI 世界杯自行车越野赛'),
-            ('UCI 自行车越野世界杯', 'UCI 世界杯自行车越野赛'),
-            ('UCI 越野世界杯赛', 'UCI 世界杯自行车越野赛'),
-            ('UCI 越野世界杯', 'UCI 世界杯自行车越野赛'),
-            ('UCI 越野赛：世界杯', 'UCI 世界杯自行车越野赛'),
-            ('UCI 越野赛： Coppa del mondo', 'UCI 世界杯自行车越野赛'),
-            ('公路越野世界杯', '世界杯自行车越野赛'),
-            ('自行车越野世界杯', '世界杯自行车越野赛'),
-            ('越野世界杯赛', '世界杯自行车越野赛'),
-            ('越野世界杯', '世界杯自行车越野赛'),
-            ('世界杯 越野赛', '世界杯自行车越野赛'),
-            ('越野赛：Weltcup', '世界杯自行车越野赛'),
-            ('越野赛：Coppa Del Mondo', '世界杯自行车越野赛'),
-            ('越野赛：Világkupa', '世界杯自行车越野赛'),
-            ('越野赛 Кубок мира', '世界杯自行车越野赛'),
-            ('公路越野 Кубок мира', '世界杯自行车越野赛'),
-            ('速度越野赛。 Кубок мира', '世界杯自行车越野赛'),
-            ('公路越野', '自行车越野赛'),
-            ('越野系列赛', '自行车越野系列赛'),
-            ('直播：越野赛', '直播：自行车越野'),
-        ):
-            dst = dst.replace(a, b)
-        if dst.strip() in ('越野赛', '越野'):
-            dst = '自行车越野赛'
-        dst = dst.replace('自行车自行车越野赛', '自行车越野赛')
     if 'court' in low:
         dst = dst.replace('中央法院', '中央球场').replace('法院', '球场')
     # 西语 baloncesto / 英语 basketball 机翻常成「气球」或音译「巴隆塞斯托」
