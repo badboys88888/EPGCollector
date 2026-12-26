@@ -1,0 +1,2137 @@
+{
+ "_comment": "panel 体育订阅 EPG 扩充映射。channels=额外频道，remap_sources=现成XMLTV源按map改id并入(窗口days天)，panel_bindings=panel台名->xmltv_id(update.py用)。",
+ "channels": [
+  {
+   "id": "ACCDigitalNetwork.us@SD",
+   "name": "ESPN Acc Digital Network US"
+  },
+  {
+   "id": "ACCNetwork.us@SD",
+   "name": "ESPN Acc Network US"
+  },
+  {
+   "id": "ACISportTV.it",
+   "name": "Sky Aci Sport TV IT"
+  },
+  {
+   "id": "ADSports1.ae@SD",
+   "name": "AD Sport 1 AR"
+  },
+  {
+   "id": "ADSports2.ae@SD",
+   "name": "AD Sport 2 AR"
+  },
+  {
+   "id": "ADSportsExtra.ae@SD",
+   "name": "AD Sports TV Extra"
+  },
+  {
+   "id": "AXSTV.us@SD",
+   "name": "Axs TV US"
+  },
+  {
+   "id": "AfterFootTV.fr",
+   "name": "L' Quipe After Foot TV FR"
+  },
+  {
+   "id": "AllWomensSportsNetwork.us@SD",
+   "name": "All Women's Sports Network US"
+  },
+  {
+   "id": "Arryadia3.ma@SD",
+   "name": "Arryadia 3 AR"
+  },
+  {
+   "id": "AutoMotorSport.de@SD",
+   "name": "Auto Motor Sport DE"
+  },
+  {
+   "id": "Automoto.fr",
+   "name": "Automoto FR"
+  },
+  {
+   "id": "BetisTV.es@SD",
+   "name": "Betis ES"
+  },
+  {
+   "id": "Big12Studios.us@SD",
+   "name": "Big 12 Studios US"
+  },
+  {
+   "id": "BigTenNetwork.us@SD",
+   "name": "Big Ten Network US"
+  },
+  {
+   "id": "BilliardTV.us@SD",
+   "name": "Billiard TV US"
+  },
+  {
+   "id": "BowlingTV.us@SD",
+   "name": "Bowling TV US"
+  },
+  {
+   "id": "CanalPlusFoot.fr@SD",
+   "name": "Canal+ Foot FR"
+  },
+  {
+   "id": "CanalPlusLive1.fr@SD",
+   "name": "Canal+ Live 1 FR"
+  },
+  {
+   "id": "CanalPlusLive10.fr@SD",
+   "name": "Canal+ Live 10 FR"
+  },
+  {
+   "id": "CanalPlusLive11.fr@SD",
+   "name": "Canal+ Live 11 FR"
+  },
+  {
+   "id": "CanalPlusLive12.fr@SD",
+   "name": "Canal+ Live 12 FR"
+  },
+  {
+   "id": "CanalPlusLive13.fr@SD",
+   "name": "Canal+ Live 13 FR"
+  },
+  {
+   "id": "CanalPlusLive14.fr@SD",
+   "name": "Canal+ Live 14 FR"
+  },
+  {
+   "id": "CanalPlusLive15.fr@SD",
+   "name": "Canal+ Live 15 FR"
+  },
+  {
+   "id": "CanalPlusLive16.fr@SD",
+   "name": "Canal+ Live 16 FR"
+  },
+  {
+   "id": "CanalPlusLive17.fr@SD",
+   "name": "Canal+ Live 17 FR"
+  },
+  {
+   "id": "CanalPlusLive18.fr@SD",
+   "name": "Canal+ Live 18 FR"
+  },
+  {
+   "id": "CanalPlusLive19.fr@SD",
+   "name": "Canal+ Live 19 FR"
+  },
+  {
+   "id": "CanalPlusLive2.fr@SD",
+   "name": "Canal+ Live 2 FR"
+  },
+  {
+   "id": "CanalPlusLive3.fr@SD",
+   "name": "Canal+ Live 3 FR"
+  },
+  {
+   "id": "CanalPlusLive4.fr@SD",
+   "name": "Canal+ Live 4 FR"
+  },
+  {
+   "id": "CanalPlusLive5.fr@SD",
+   "name": "Canal+ Live 5 FR"
+  },
+  {
+   "id": "CanalPlusLive6.fr@SD",
+   "name": "Canal+ Live 6 FR"
+  },
+  {
+   "id": "CanalPlusLive7.fr@SD",
+   "name": "Canal+ Live 7 FR"
+  },
+  {
+   "id": "CanalPlusLive8.fr@SD",
+   "name": "Canal+ Live 8 FR"
+  },
+  {
+   "id": "CanalPlusLive9.fr@SD",
+   "name": "Canal+ Live 9 FR"
+  },
+  {
+   "id": "CanalPlusPremierLeague.fr",
+   "name": "Canal+ Premier League FR"
+  },
+  {
+   "id": "CanalPlusSport.fr@SD",
+   "name": "Canal+ Sport FR"
+  },
+  {
+   "id": "CanalPlusSport2.af",
+   "name": "Canal+ Sport 2"
+  },
+  {
+   "id": "CanalPlusSport3.af",
+   "name": "Canal+ Sport 3"
+  },
+  {
+   "id": "CanalPlusSport360.fr@SD",
+   "name": "Canal+ Sport 360"
+  },
+  {
+   "id": "CanalPlusSport4.af",
+   "name": "Canal+ Sport 4"
+  },
+  {
+   "id": "CanalPlusSport5.af",
+   "name": "Canal+ Sport 5"
+  },
+  {
+   "id": "ClassHorseTV.it",
+   "name": "Sky Horse TV IT"
+  },
+  {
+   "id": "ClipMyHorseTV.de@SD",
+   "name": "Clipmyhorse.tv DE"
+  },
+  {
+   "id": "DAZN1.fr@SD",
+   "name": "DAZN 1 FR"
+  },
+  {
+   "id": "DAZN1.it@SD",
+   "name": "DAZN Channel IT"
+  },
+  {
+   "id": "DAZN1.uk@GermanyHD",
+   "name": "DAZN Bar 1 DE"
+  },
+  {
+   "id": "DAZN1.uk@Spain",
+   "name": "DAZN 1 ES"
+  },
+  {
+   "id": "DAZN2.es@SD",
+   "name": "DAZN 2 ES"
+  },
+  {
+   "id": "DAZN2.fr@SD",
+   "name": "DAZN 2 FR"
+  },
+  {
+   "id": "DAZN2.uk@GermanyHD",
+   "name": "DAZN Bar 2 DE"
+  },
+  {
+   "id": "DAZN3.uk@Spain",
+   "name": "DAZN 3 ES"
+  },
+  {
+   "id": "DAZN4.es@SD",
+   "name": "DAZN 4 ES"
+  },
+  {
+   "id": "DAZNBar1.es@SD",
+   "name": "DAZN Bar 1 ES"
+  },
+  {
+   "id": "DAZNBar2.es@SD",
+   "name": "DAZN Bar 2 ES"
+  },
+  {
+   "id": "DAZNLaLiga2.uk@Spain",
+   "name": "Dazn Laliga 2 ES"
+  },
+  {
+   "id": "DiscoveryTurboTV.us@SD",
+   "name": "Discovery Turbo TV US"
+  },
+  {
+   "id": "DraftKingsNetwork.us@SD",
+   "name": "Draftkings Network US"
+  },
+  {
+   "id": "DubaiRacing1.ae@SD",
+   "name": "Dubai Racing 1 AR"
+  },
+  {
+   "id": "DubaiRacing2.ae@SD",
+   "name": "Dubai Racing 2 AR"
+  },
+  {
+   "id": "DubaiSports1.ae@SD",
+   "name": "Dubai Sports 1 AR"
+  },
+  {
+   "id": "DubaiSports2.ae@SD",
+   "name": "Dubai Sports 2 AR"
+  },
+  {
+   "id": "ESPN1.nl",
+   "name": "ESPN 1 NL"
+  },
+  {
+   "id": "ESPN2.nl",
+   "name": "ESPN 2 NL"
+  },
+  {
+   "id": "ESPN3.nl",
+   "name": "ESPN 3 NL"
+  },
+  {
+   "id": "ESPN4.nl",
+   "name": "ESPN 4 NL"
+  },
+  {
+   "id": "ESPNews.us@SD",
+   "name": "ESPN News US"
+  },
+  {
+   "id": "ElToroTV.es@SD",
+   "name": "El Toro TV ES"
+  },
+  {
+   "id": "Equidia.fr@SD",
+   "name": "Equidia FR"
+  },
+  {
+   "id": "Eurosport1.de@SD",
+   "name": "Eurosport 1 DE"
+  },
+  {
+   "id": "Eurosport1.es@SD",
+   "name": "Eurosport 1 ES"
+  },
+  {
+   "id": "Eurosport1.fr@France",
+   "name": "Eurosport 1 FR"
+  },
+  {
+   "id": "Eurosport1.it@SD",
+   "name": "Sky Eurosport 1 IT"
+  },
+  {
+   "id": "Eurosport1.nl@SD",
+   "name": "Eurosport 1 NL"
+  },
+  {
+   "id": "Eurosport2.de@SD",
+   "name": "Eurosport 2 DE"
+  },
+  {
+   "id": "Eurosport2.es@SD",
+   "name": "Eurosport 2 ES"
+  },
+  {
+   "id": "Eurosport2.fr@France",
+   "name": "Eurosport 2 FR"
+  },
+  {
+   "id": "Eurosport2.it@SD",
+   "name": "Sky Eurosport 2 IT"
+  },
+  {
+   "id": "Eurosport2.nl@SD",
+   "name": "Eurosport 2 NL"
+  },
+  {
+   "id": "Eurosport3601.fr",
+   "name": "Eurosport 360 1 FR"
+  },
+  {
+   "id": "EvenementsSports4KUHD.fr",
+   "name": "Evenement Sport Hdr FR"
+  },
+  {
+   "id": "FoxSports1.us@HD",
+   "name": "Fox Sports 1 US"
+  },
+  {
+   "id": "FoxSports2.us@HD",
+   "name": "Fox Sports 2 US"
+  },
+  {
+   "id": "FuboSportsNetwork.us@SD",
+   "name": "Fubo Sports Network US"
+  },
+  {
+   "id": "GOL.es",
+   "name": "Gol ES"
+  },
+  {
+   "id": "GolfPlus.fr",
+   "name": "Golf+ FR"
+  },
+  {
+   "id": "InfoSportPlus.fr",
+   "name": "Infosport+ FR"
+  },
+  {
+   "id": "InterChannel.it",
+   "name": "Sky Inter IT"
+  },
+  {
+   "id": "InterTV.it@SD",
+   "name": "Sky Inter IT"
+  },
+  {
+   "id": "JournalDuGolfTV.fr",
+   "name": "Journal DU Golf FR"
+  },
+  {
+   "id": "KSASports1.sa@SD",
+   "name": "Ksa Sports 1 AR"
+  },
+  {
+   "id": "KuwaitSportPlus.kw@SD",
+   "name": "Ktv Sport Plus AR"
+  },
+  {
+   "id": "LEquipe21.fr",
+   "name": "LA Cha NE L'equipe FR"
+  },
+  {
+   "id": "LaLigaHypermotion.es@SD",
+   "name": "Laliga Hypermotion ES"
+  },
+  {
+   "id": "LaLigaHypermotion2.es@SD",
+   "name": "Laliga Hypermotion TV 2 ES"
+  },
+  {
+   "id": "LibyaSport1.ly@SD",
+   "name": "Libya Sport 1 AR"
+  },
+  {
+   "id": "Ligue1Plus.fr",
+   "name": "Ligue 1+"
+  },
+  {
+   "id": "Ligue1Plus10.fr",
+   "name": "Ligue 1+ 10 FR"
+  },
+  {
+   "id": "Ligue1Plus2.fr",
+   "name": "Ligue 1+ 2 FR"
+  },
+  {
+   "id": "Ligue1Plus3.fr",
+   "name": "Ligue 1+ 3 FR"
+  },
+  {
+   "id": "Ligue1Plus4.fr",
+   "name": "Ligue 1+ 4 FR"
+  },
+  {
+   "id": "Ligue1Plus5.fr",
+   "name": "Ligue 1+ 5 FR"
+  },
+  {
+   "id": "Ligue1Plus6.fr",
+   "name": "Ligue 1+ 6 FR"
+  },
+  {
+   "id": "Ligue1Plus7.fr",
+   "name": "Ligue 1+ 7 FR"
+  },
+  {
+   "id": "Ligue1Plus8.fr",
+   "name": "Ligue 1+ 8 FR"
+  },
+  {
+   "id": "Ligue1Plus9.fr",
+   "name": "Ligue 1+ 9 FR"
+  },
+  {
+   "id": "MBaloncesto.es@SD",
+   "name": "M+ Baloncesto ES"
+  },
+  {
+   "id": "MBaloncesto2.es@SD",
+   "name": "M+ Baloncesto 2 ES"
+  },
+  {
+   "id": "MDeportes2.es",
+   "name": "M. Deportes 2 ES"
+  },
+  {
+   "id": "MDeportes3.es",
+   "name": "M. Deportes 3 ES"
+  },
+  {
+   "id": "MDeportes4.es",
+   "name": "M. Deportes 4 ES"
+  },
+  {
+   "id": "MDeportes5.es",
+   "name": "M. Deportes 5 ES"
+  },
+  {
+   "id": "MEllas.es@SD",
+   "name": "M. Ellas ES"
+  },
+  {
+   "id": "MLB-ArizonaDiamondbacks.us",
+   "name": "MLB Arizona Diamondbacks"
+  },
+  {
+   "id": "MLB-Athletics.us",
+   "name": "MLB Oakland Athletics"
+  },
+  {
+   "id": "MLB-AtlantaBraves.us",
+   "name": "MLB Atlanta Braves"
+  },
+  {
+   "id": "MLB-BaltimoreOrioles.us",
+   "name": "MLB Baltimore Orioles"
+  },
+  {
+   "id": "MLB-BostonRedSox.us",
+   "name": "MLB Boston Red Sox"
+  },
+  {
+   "id": "MLB-ChicagoCubs.us",
+   "name": "MLB Chicago Cubs"
+  },
+  {
+   "id": "MLB-ChicagoWhiteSox.us",
+   "name": "MLB Chicago White Sox"
+  },
+  {
+   "id": "MLB-CincinnatiReds.us",
+   "name": "MLB Cincinnati Reds"
+  },
+  {
+   "id": "MLB-ClevelandGuardians.us",
+   "name": "MLB Cleveland Guardians"
+  },
+  {
+   "id": "MLB-ColoradoRockies.us",
+   "name": "MLB Colorado Rockies"
+  },
+  {
+   "id": "MLB-DetroitTigers.us",
+   "name": "MLB Detroit Tigers"
+  },
+  {
+   "id": "MLB-HoustonAstros.us",
+   "name": "MLB Houston Astros"
+  },
+  {
+   "id": "MLB-KansasCityRoyals.us",
+   "name": "MLB Kansas City Royals"
+  },
+  {
+   "id": "MLB-LosAngelesAngels.us",
+   "name": "MLB Los Angeles Angels"
+  },
+  {
+   "id": "MLB-LosAngelesDodgers.us",
+   "name": "MLB Los Angeles Dodgers"
+  },
+  {
+   "id": "MLB-MiamiMarlins.us",
+   "name": "MLB Miami Marlins"
+  },
+  {
+   "id": "MLB-MilwaukeeBrewers.us",
+   "name": "MLB Milwaukee Brewers"
+  },
+  {
+   "id": "MLB-MinnesotaTwins.us",
+   "name": "MLB Minnesota Twins"
+  },
+  {
+   "id": "MLB-NewYorkMets.us",
+   "name": "MLB New York Mets"
+  },
+  {
+   "id": "MLB-NewYorkYankees.us",
+   "name": "MLB New York Yankees"
+  },
+  {
+   "id": "MLB-PhiladelphiaPhillies.us",
+   "name": "MLB Philadelphia Phillies"
+  },
+  {
+   "id": "MLB-PittsburghPirates.us",
+   "name": "MLB Pittsburgh Pirates"
+  },
+  {
+   "id": "MLB-SanDiegoPadres.us",
+   "name": "MLB San Diego Padres"
+  },
+  {
+   "id": "MLB-SanFranciscoGiants.us",
+   "name": "MLB San Francisco Giants"
+  },
+  {
+   "id": "MLB-SeattleMariners.us",
+   "name": "MLB Seattle Mariners"
+  },
+  {
+   "id": "MLB-StLouisCardinals.us",
+   "name": "MLB St. Louis Cardinals"
+  },
+  {
+   "id": "MLB-TampaBayRays.us",
+   "name": "MLB Tampa Bay Rays"
+  },
+  {
+   "id": "MLB-TexasRangers.us",
+   "name": "MLB Texas Rangers"
+  },
+  {
+   "id": "MLB-TorontoBlueJays.us",
+   "name": "MLB Toronto Blue Jays"
+  },
+  {
+   "id": "MLB-WashingtonNationals.us",
+   "name": "MLB Washington Nationals"
+  },
+  {
+   "id": "MLBNetwork.us@SD",
+   "name": "Mlb Network US"
+  },
+  {
+   "id": "MLBNetworkStrikeZone.us@SD",
+   "name": "Mlb Strike Zone US"
+  },
+  {
+   "id": "MLaLiga.es",
+   "name": "M. Laliga ES"
+  },
+  {
+   "id": "MLaLiga2.es",
+   "name": "M. Laliga 2 ES"
+  },
+  {
+   "id": "MLaLiga3.es",
+   "name": "M. Laliga 3 ES"
+  },
+  {
+   "id": "MLaLiga4.es",
+   "name": "M. Laliga 4 ES"
+  },
+  {
+   "id": "MLigaCampeones10.es@SD",
+   "name": "M+ Liga DE Campeones 10 ES"
+  },
+  {
+   "id": "MLigaCampeones11.es@SD",
+   "name": "M+ Liga DE Campeones 11 ES"
+  },
+  {
+   "id": "MLigaCampeones12.es@SD",
+   "name": "M+ Liga DE Campeones 12 ES"
+  },
+  {
+   "id": "MLigaCampeones3.es@SD",
+   "name": "M+ Liga DE Campeones 3 ES"
+  },
+  {
+   "id": "MLigaCampeones7.es@SD",
+   "name": "M+ Liga DE Campeones 7 ES"
+  },
+  {
+   "id": "MLigaCampeones8.es@SD",
+   "name": "M+ Liga DE Campeones 8 ES"
+  },
+  {
+   "id": "MLigaCampeones9.es@SD",
+   "name": "M+ Liga DE Campeones 9 ES"
+  },
+  {
+   "id": "MSGSportsZone.us@SD",
+   "name": "Msg SportsZone US"
+  },
+  {
+   "id": "MilanTV.it",
+   "name": "Sky Milan IT"
+  },
+  {
+   "id": "MilanTV.it@SD",
+   "name": "Sky Milan IT"
+  },
+  {
+   "id": "MotorVisionTV.fr",
+   "name": "Motorvision FR"
+  },
+  {
+   "id": "MotorvisionTV.de@SD",
+   "name": "Motorvision TV DE"
+  },
+  {
+   "id": "MovistarDeportes.es",
+   "name": "M. Deportes ES"
+  },
+  {
+   "id": "MovistarGolf.es",
+   "name": "M. Golf ES"
+  },
+  {
+   "id": "NBA-AtlantaHawks.us",
+   "name": "NBA Atlanta Hawks"
+  },
+  {
+   "id": "NBA-BostonCeltics.us",
+   "name": "NBA Boston Celtics"
+  },
+  {
+   "id": "NBA-BrooklynNets.us",
+   "name": "NBA Brooklyn Nets"
+  },
+  {
+   "id": "NBA-CharlotteHornets.us",
+   "name": "NBA Charlotte Hornets"
+  },
+  {
+   "id": "NBA-ChicagoBulls.us",
+   "name": "NBA Chicago Bulls"
+  },
+  {
+   "id": "NBA-ClevelandCavaliers.us",
+   "name": "NBA Cleveland Cavaliers"
+  },
+  {
+   "id": "NBA-DallasMavericks.us",
+   "name": "NBA Dallas Mavericks"
+  },
+  {
+   "id": "NBA-DenverNuggets.us",
+   "name": "NBA Denver Nuggets"
+  },
+  {
+   "id": "NBA-DetroitPistons.us",
+   "name": "NBA Detroit Pistons"
+  },
+  {
+   "id": "NBA-GoldenStateWarriors.us",
+   "name": "NBA Golden State Warriors"
+  },
+  {
+   "id": "NBA-HoustonRockets.us",
+   "name": "NBA Houston Rockets"
+  },
+  {
+   "id": "NBA-IndianaPacers.us",
+   "name": "NBA Indiana Pacers"
+  },
+  {
+   "id": "NBA-LAClippers.us",
+   "name": "NBA Los Angeles Clippers"
+  },
+  {
+   "id": "NBA-LosAngelesLakers.us",
+   "name": "NBA Los Angeles Lakers"
+  },
+  {
+   "id": "NBA-MemphisGrizzlies.us",
+   "name": "NBA Memphis Grizzlies"
+  },
+  {
+   "id": "NBA-MiamiHeat.us",
+   "name": "NBA Miami Heat"
+  },
+  {
+   "id": "NBA-MilwaukeeBucks.us",
+   "name": "NBA Milwaukee Bucks"
+  },
+  {
+   "id": "NBA-MinnesotaTimberwolves.us",
+   "name": "NBA Minnesota Timberwolves"
+  },
+  {
+   "id": "NBA-NewOrleansPelicans.us",
+   "name": "NBA New Orleans Pelicans"
+  },
+  {
+   "id": "NBA-NewYorkKnicks.us",
+   "name": "NBA New York Knicks"
+  },
+  {
+   "id": "NBA-OklahomaCityThunder.us",
+   "name": "NBA Oklahoma City Thunder"
+  },
+  {
+   "id": "NBA-OrlandoMagic.us",
+   "name": "NBA Orlando Magic"
+  },
+  {
+   "id": "NBA-Philadelphia76ers.us",
+   "name": "NBA Philadelphia 76ers"
+  },
+  {
+   "id": "NBA-PhoenixSuns.us",
+   "name": "NBA Phoenix Suns"
+  },
+  {
+   "id": "NBA-PortlandTrailBlazers.us",
+   "name": "NBA Portland Trail Blazers"
+  },
+  {
+   "id": "NBA-SacramentoKings.us",
+   "name": "NBA Sacramento Kings"
+  },
+  {
+   "id": "NBA-SanAntonioSpurs.us",
+   "name": "NBA San Antonio Spurs"
+  },
+  {
+   "id": "NBA-TorontoRaptors.us",
+   "name": "NBA Toronto Raptors"
+  },
+  {
+   "id": "NBA-UtahJazz.us",
+   "name": "NBA Utah Jazz"
+  },
+  {
+   "id": "NBA-WashingtonWizards.us",
+   "name": "NBA Washington Wizards"
+  },
+  {
+   "id": "NBATV.us@SD",
+   "name": "NBA TV US"
+  },
+  {
+   "id": "NBCSportsNOW.us@SD",
+   "name": "Nbc Sports NOW US"
+  },
+  {
+   "id": "NFLNetwork.us@SD",
+   "name": "NFL Network US"
+  },
+  {
+   "id": "NFLRedZone.us@SD",
+   "name": "NFL Redzone US"
+  },
+  {
+   "id": "NHLNetwork.us@SD",
+   "name": "Nhl Network US"
+  },
+  {
+   "id": "NovasportsPremierLeague.gr@HD",
+   "name": "Nova Sport Premier League"
+  },
+  {
+   "id": "OLTV.fr",
+   "name": "OL TV FR"
+  },
+  {
+   "id": "ONTimeSport2.eg@SD",
+   "name": "Ontime Sport 2 Egy AR"
+  },
+  {
+   "id": "OmanSport.om@SD",
+   "name": "Oman TV Sports AR"
+  },
+  {
+   "id": "OneToroTV.es@SD",
+   "name": "Onetoro ES"
+  },
+  {
+   "id": "PBRRidePass.us@SD",
+   "name": "Pbr RidePass US"
+  },
+  {
+   "id": "PokerGo.us@US",
+   "name": "PokerGO US"
+  },
+  {
+   "id": "PremierSports1.ie@SD",
+   "name": "Premier Sports 1"
+  },
+  {
+   "id": "PremierSports2.ie@SD",
+   "name": "Premier Sports 2"
+  },
+  {
+   "id": "Premiere2.br@SD",
+   "name": "Premiere 2 BR US"
+  },
+  {
+   "id": "Premiere3.br@SD",
+   "name": "Premiere 3 BR US"
+  },
+  {
+   "id": "Premiere4.br@SD",
+   "name": "Premiere 4 BR US"
+  },
+  {
+   "id": "Premiere5.br@SD",
+   "name": "Premiere 5 BR US"
+  },
+  {
+   "id": "Premiere6.br@SD",
+   "name": "Premiere 6 BR US"
+  },
+  {
+   "id": "Premiere7.br@SD",
+   "name": "Premiere 7 BR US"
+  },
+  {
+   "id": "PremiereClubes.br@SD",
+   "name": "Premiere BR US"
+  },
+  {
+   "id": "RMCMecanique.fr",
+   "name": "RMC Mecanic FR"
+  },
+  {
+   "id": "RMCSport1.fr@SD",
+   "name": "RMC Sport 1 FR"
+  },
+  {
+   "id": "RMCSport2.fr@SD",
+   "name": "RMC Sport 2 FR"
+  },
+  {
+   "id": "RMCSport3.fr",
+   "name": "RMC Sport Live 3 FR"
+  },
+  {
+   "id": "RMCSportLive2.fr",
+   "name": "RMC Sport Live 2 FR"
+  },
+  {
+   "id": "RaiSport.it@SD",
+   "name": "Rai Sport IT"
+  },
+  {
+   "id": "RealMadridTV.es@SD",
+   "name": "R. Madrid TV ES"
+  },
+  {
+   "id": "RyzSportsNetwork.us@SD",
+   "name": "Ryz Sports US"
+  },
+  {
+   "id": "SECNetwork.us@SD",
+   "name": "ESPN SEC Network US"
+  },
+  {
+   "id": "SPEEDVISION.us@SD",
+   "name": "Speedvision US"
+  },
+  {
+   "id": "SkySport1.de@HD",
+   "name": "Sky Sport 1 DE"
+  },
+  {
+   "id": "SkySport10.de@HD",
+   "name": "Sky Sport 10 DE"
+  },
+  {
+   "id": "SkySport2.de@HD",
+   "name": "Sky Sport 2 DE"
+  },
+  {
+   "id": "SkySport24.it@SD",
+   "name": "Sky Sport 24 IT"
+  },
+  {
+   "id": "SkySport251.it@SD",
+   "name": "Sky Sport 251"
+  },
+  {
+   "id": "SkySport256.it@SD",
+   "name": "Sky Sport 256"
+  },
+  {
+   "id": "SkySport3.de@HD",
+   "name": "Sky Sport 3 DE"
+  },
+  {
+   "id": "SkySport4.de@HD",
+   "name": "Sky Sport 4 DE"
+  },
+  {
+   "id": "SkySport5.de@HD",
+   "name": "Sky Sport 5 DE"
+  },
+  {
+   "id": "SkySport6.de@HD",
+   "name": "Sky Sport 6 DE"
+  },
+  {
+   "id": "SkySport7.de@HD",
+   "name": "Sky Sport 7 DE"
+  },
+  {
+   "id": "SkySport8.de@HD",
+   "name": "Sky Sport 8 DE"
+  },
+  {
+   "id": "SkySport9.de@HD",
+   "name": "Sky Sport 9 DE"
+  },
+  {
+   "id": "SkySportArena.it@SD",
+   "name": "Sky Sport Arena IT"
+  },
+  {
+   "id": "SkySportAustria7.at",
+   "name": "Sky Sport Austria 7 During Games Only DE"
+  },
+  {
+   "id": "SkySportAustria8.at",
+   "name": "Sky Sport Austria 8 During Games Only DE"
+  },
+  {
+   "id": "SkySportBundesliga.de@HD",
+   "name": "Sky Sport Bundesliga DE"
+  },
+  {
+   "id": "SkySportBundesliga1.de@HD",
+   "name": "Sky Bundesliga 1 DE"
+  },
+  {
+   "id": "SkySportBundesliga10.de@HD",
+   "name": "Sky Bundesliga 10 DE"
+  },
+  {
+   "id": "SkySportBundesliga2.de@HD",
+   "name": "Sky Bundesliga 2 DE"
+  },
+  {
+   "id": "SkySportBundesliga3.de@HD",
+   "name": "Sky Bundesliga 3 DE"
+  },
+  {
+   "id": "SkySportBundesliga4.de@HD",
+   "name": "Sky Bundesliga 4 DE"
+  },
+  {
+   "id": "SkySportBundesliga5.de@HD",
+   "name": "Sky Bundesliga 5 DE"
+  },
+  {
+   "id": "SkySportBundesliga6.de@HD",
+   "name": "Sky Bundesliga 6 DE"
+  },
+  {
+   "id": "SkySportBundesliga7.de@HD",
+   "name": "Sky Bundesliga 7 DE"
+  },
+  {
+   "id": "SkySportBundesliga8.de@HD",
+   "name": "Sky Bundesliga 8 DE"
+  },
+  {
+   "id": "SkySportBundesliga9.de@HD",
+   "name": "Sky Bundesliga 9 DE"
+  },
+  {
+   "id": "SkySportCalcio.it@HD",
+   "name": "Sky Sport Calcio IT"
+  },
+  {
+   "id": "SkySportF1.de@HD",
+   "name": "Sky Sport F1 DE"
+  },
+  {
+   "id": "SkySportF1.it",
+   "name": "Sky Sport F1 IT"
+  },
+  {
+   "id": "SkySportGolf.de@HD",
+   "name": "Sky Sport Golf DE"
+  },
+  {
+   "id": "SkySportGolf.it@SD",
+   "name": "Sky Sport Golf IT"
+  },
+  {
+   "id": "SkySportMix.de@HD",
+   "name": "Sky Sport Mix DE"
+  },
+  {
+   "id": "SkySportMotoGP.it@SD",
+   "name": "Sky Sport MotoGP IT"
+  },
+  {
+   "id": "SkySportNBA.it",
+   "name": "Sky Sport NBA IT"
+  },
+  {
+   "id": "SkySportNews.de@HD",
+   "name": "Sky Sport News DE"
+  },
+  {
+   "id": "SkySportPremierLeague.de@HD",
+   "name": "Sky Sport Premier League DE"
+  },
+  {
+   "id": "SkySportTennis.de@HD",
+   "name": "Sky Sport Tennis DE"
+  },
+  {
+   "id": "SkySportTennis.it@SD",
+   "name": "Sky Sport Tennis IT"
+  },
+  {
+   "id": "SkySportTopEvent.de@HD",
+   "name": "Sky Sport Top Event DE"
+  },
+  {
+   "id": "SkySportUno.it@SD",
+   "name": "Sky Sport Uno IT"
+  },
+  {
+   "id": "Sport1.de@SD",
+   "name": "Sport 1 DE"
+  },
+  {
+   "id": "SportEnFrance.fr",
+   "name": "Sport EN France FR"
+  },
+  {
+   "id": "SportdigitalFUSSBALL.de@SD",
+   "name": "Sportdigital Fussball DE"
+  },
+  {
+   "id": "SportsGrid.us@SD",
+   "name": "SportsGrid US"
+  },
+  {
+   "id": "SportsmanChannel.us@SD",
+   "name": "Sportsman Channel US"
+  },
+  {
+   "id": "StarzplaySports1.ae@SD",
+   "name": "Starzplay Sports 1 AR"
+  },
+  {
+   "id": "StarzplaySports2.ae@SD",
+   "name": "Starzplay Sports 2 AR"
+  },
+  {
+   "id": "SuperTennis.it",
+   "name": "Sky Super Tennis IT"
+  },
+  {
+   "id": "SwerveSports.us@SD",
+   "name": "Swerve Combat US"
+  },
+  {
+   "id": "TNTSports1.uk@SD",
+   "name": "TNT Sports 1"
+  },
+  {
+   "id": "TNTSports10.uk@SD",
+   "name": "TNT Sports 10"
+  },
+  {
+   "id": "TNTSports2.uk@SD",
+   "name": "TNT Sports 2"
+  },
+  {
+   "id": "TNTSports3.uk@SD",
+   "name": "TNT Sports 3"
+  },
+  {
+   "id": "TNTSports4.uk@SD",
+   "name": "TNT Sports 4"
+  },
+  {
+   "id": "TNTSportsPremium.cl@SD",
+   "name": "TNT Sport Chile"
+  },
+  {
+   "id": "TNTSportsUltimate.uk@SD",
+   "name": "TNT Sport Ultimate"
+  },
+  {
+   "id": "TRACESportStars.fr",
+   "name": "Trace Sport Star FR"
+  },
+  {
+   "id": "Teledeporte.es@SD",
+   "name": "Teledeporte ES"
+  },
+  {
+   "id": "TennisChannel.us@Plus2",
+   "name": "Tennis Channel 2 US"
+  },
+  {
+   "id": "TennisChannel.us@SD",
+   "name": "Tennis Channel US"
+  },
+  {
+   "id": "TheCowboyChannel.us@SD",
+   "name": "Cowboy+ Sports US"
+  },
+  {
+   "id": "TheNBAChannel.us@SD",
+   "name": "The NBA Channel US"
+  },
+  {
+   "id": "TyCSportsUSA.ar@SD",
+   "name": "Tyc Sports US"
+  },
+  {
+   "id": "ViaplayTV.nl@HD",
+   "name": "Viaplay TV NL"
+  },
+  {
+   "id": "Waidwerk.de@SD",
+   "name": "Waidwerk DE"
+  },
+  {
+   "id": "Willow2Xtra.us@SD",
+   "name": "Willow Sports 2 US"
+  },
+  {
+   "id": "WillowCricket.us@SD",
+   "name": "Willow Cricket US"
+  },
+  {
+   "id": "WillowSports.us@SD",
+   "name": "Willow Sports US"
+  },
+  {
+   "id": "WorldFishingNetwork.us@SD",
+   "name": "World Fishing Network US"
+  },
+  {
+   "id": "WorldPokerTour.us@US",
+   "name": "World Poker Tour US"
+  },
+  {
+   "id": "ZiggoSport.nl@SD",
+   "name": "Ziggo Sport NL"
+  },
+  {
+   "id": "ZiggoSport2.nl@HD",
+   "name": "Ziggo Sport 2 NL"
+  },
+  {
+   "id": "ZiggoSport3.nl@HD",
+   "name": "Ziggo Sport 3 NL"
+  },
+  {
+   "id": "ZiggoSport4.nl@HD",
+   "name": "Ziggo Sport 4 NL"
+  },
+  {
+   "id": "ZiggoSport5.nl@HD",
+   "name": "Ziggo Sport 5 NL"
+  },
+  {
+   "id": "ZiggoSport6.nl@HD",
+   "name": "Ziggo Sport 6 NL"
+  },
+  {
+   "id": "beINSPORTSMAX10.fr",
+   "name": "beIN Sports Max 10 FR"
+  },
+  {
+   "id": "beINSPORTSMAX4.fr",
+   "name": "beIN Sports Max 4 FR"
+  },
+  {
+   "id": "beINSPORTSMAX5.fr",
+   "name": "beIN Sports Max 5 FR"
+  },
+  {
+   "id": "beINSPORTSMAX6.fr",
+   "name": "beIN Sports Max 6 FR"
+  },
+  {
+   "id": "beINSPORTSMAX7.fr",
+   "name": "beIN Sports Max 7 FR"
+  },
+  {
+   "id": "beINSPORTSMAX8.fr",
+   "name": "beIN Sports Max 8 FR"
+  },
+  {
+   "id": "beINSPORTSMAX9.fr",
+   "name": "beIN Sports Max 9 FR"
+  },
+  {
+   "id": "beINSPORTSXTRA.us@SD",
+   "name": "beIN Sports Xtra US"
+  },
+  {
+   "id": "beINSports.qa@MENA",
+   "name": "beIN Sports AR"
+  },
+  {
+   "id": "beINSports1.qa@France",
+   "name": "beIN Sports 1 FR"
+  },
+  {
+   "id": "beINSports2.qa@France",
+   "name": "beIN Sports 2 FR"
+  },
+  {
+   "id": "beINSports3.qa@France",
+   "name": "beIN Sports 3 FR"
+  },
+  {
+   "id": "beINSports9.qa@MENA",
+   "name": "beIN Sports 9 AR"
+  },
+  {
+   "id": "beINSportsEnEspanol.us@SD",
+   "name": "beIN Sports EN Espa OL US"
+  },
+  {
+   "id": "beINSportsEnglish2.qa@SD",
+   "name": "beIN Sports EN2 AR"
+  },
+  {
+   "id": "beINSportsFrench1.qa@SD",
+   "name": "beIN Sports French AR"
+  },
+  {
+   "id": "beINSportsUSA.us@SD",
+   "name": "beIN Sports US"
+  },
+  {
+   "id": "eSports1.de@SD",
+   "name": "Esports1 DE"
+  },
+  {
+   "id": "nowSports3.hk@SD",
+   "name": "Now Sports TV 3 HK"
+  },
+  {
+   "id": "nowSports5.hk@SD",
+   "name": "Now Sports TV 5 HK"
+  },
+  {
+   "id": "nowSports6.hk@SD",
+   "name": "Now Sports TV 6 HK"
+  }
+ ],
+ "remap_sources": [
+  {
+   "name": "epgshare-us2",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
+   "map": {
+    "ACC.Digital.Network.us2": "ACCDigitalNetwork.us@SD",
+    "Bowling.TV.us2": "BowlingTV.us@SD",
+    "MSG.SportsZone.us2": "MSGSportsZone.us@SD",
+    "Big.12.Studios.us2": "Big12Studios.us@SD",
+    "AXS.TV.us2": "AXSTV.us@SD",
+    "NFL.RedZone.HD.us2": "NFLRedZone.us@SD",
+    "MLB.Network.Strike.Zone.HD.us2": "MLBNetworkStrikeZone.us@SD",
+    "Sportsman.Channel.us2": "SportsmanChannel.us@SD",
+    "World.Fishing.Network.HD.(US).us2": "WorldFishingNetwork.us@SD",
+    "Willow.Cricket.HD.us2": "WillowCricket.us@SD",
+    "Willow.2.Xtra.us2": "Willow2Xtra.us@SD",
+    "Ryz.Sports.Network.us2": "RyzSportsNetwork.us@SD",
+    "TyC.Sports.Internacional.USA.us2": "TyCSportsUSA.ar@SD",
+    "beIN.Sports.USA.HD.us2": "beINSportsUSA.us@SD",
+    "beIN.Sports.En.Español.HD.us2": "beINSportsEnEspanol.us@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "kanya-us-remap",
+   "url": "https://epg.kanya.io/us/guide.xml.gz",
+   "map": {
+    "682e43b21295f98347710917": "AllWomensSportsNetwork.us@SD",
+    "6373bfe48e2036e4410ddb82": "DiscoveryTurboTV.us@SD",
+    "6792c30abc03978b9b8bb832": "TheNBAChannel.us@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-br1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_BR1.xml.gz",
+   "map": {
+    "São.Paulo/SP..Premiere.Clubes.br": "PremiereClubes.br@SD",
+    "São.Paulo/SP..Premiere.2.br": "Premiere2.br@SD",
+    "São.Paulo/SP..Premiere.3.br": "Premiere3.br@SD",
+    "São.Paulo/SP..Premiere.4.br": "Premiere4.br@SD",
+    "São.Paulo/SP..Premiere.5.br": "Premiere5.br@SD",
+    "São.Paulo/SP..Premiere.6.br": "Premiere6.br@SD",
+    "São.Paulo/SP..Premiere.7.br": "Premiere7.br@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-us-sports1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz",
+   "map": {
+    "NBA-AtlantaHawks.us": "NBA-AtlantaHawks.us",
+    "NBA-BostonCeltics.us": "NBA-BostonCeltics.us",
+    "NBA-BrooklynNets.us": "NBA-BrooklynNets.us",
+    "NBA-CharlotteHornets.us": "NBA-CharlotteHornets.us",
+    "NBA-ChicagoBulls.us": "NBA-ChicagoBulls.us",
+    "NBA-ClevelandCavaliers.us": "NBA-ClevelandCavaliers.us",
+    "NBA-DallasMavericks.us": "NBA-DallasMavericks.us",
+    "NBA-DenverNuggets.us": "NBA-DenverNuggets.us",
+    "NBA-DetroitPistons.us": "NBA-DetroitPistons.us",
+    "NBA-GoldenStateWarriors.us": "NBA-GoldenStateWarriors.us",
+    "NBA-HoustonRockets.us": "NBA-HoustonRockets.us",
+    "NBA-IndianaPacers.us": "NBA-IndianaPacers.us",
+    "NBA-LAClippers.us": "NBA-LAClippers.us",
+    "NBA-LosAngelesLakers.us": "NBA-LosAngelesLakers.us",
+    "NBA-MemphisGrizzlies.us": "NBA-MemphisGrizzlies.us",
+    "NBA-MiamiHeat.us": "NBA-MiamiHeat.us",
+    "NBA-MilwaukeeBucks.us": "NBA-MilwaukeeBucks.us",
+    "NBA-MinnesotaTimberwolves.us": "NBA-MinnesotaTimberwolves.us",
+    "NBA-NewOrleansPelicans.us": "NBA-NewOrleansPelicans.us",
+    "NBA-NewYorkKnicks.us": "NBA-NewYorkKnicks.us",
+    "NBA-OklahomaCityThunder.us": "NBA-OklahomaCityThunder.us",
+    "NBA-OrlandoMagic.us": "NBA-OrlandoMagic.us",
+    "NBA-Philadelphia76ers.us": "NBA-Philadelphia76ers.us",
+    "NBA-PhoenixSuns.us": "NBA-PhoenixSuns.us",
+    "NBA-PortlandTrailBlazers.us": "NBA-PortlandTrailBlazers.us",
+    "NBA-SacramentoKings.us": "NBA-SacramentoKings.us",
+    "NBA-SanAntonioSpurs.us": "NBA-SanAntonioSpurs.us",
+    "NBA-TorontoRaptors.us": "NBA-TorontoRaptors.us",
+    "NBA-UtahJazz.us": "NBA-UtahJazz.us",
+    "NBA-WashingtonWizards.us": "NBA-WashingtonWizards.us",
+    "MLB-ArizonaDiamondbacks.us": "MLB-ArizonaDiamondbacks.us",
+    "MLB-AtlantaBraves.us": "MLB-AtlantaBraves.us",
+    "MLB-BaltimoreOrioles.us": "MLB-BaltimoreOrioles.us",
+    "MLB-BostonRedSox.us": "MLB-BostonRedSox.us",
+    "MLB-ChicagoCubs.us": "MLB-ChicagoCubs.us",
+    "MLB-ChicagoWhiteSox.us": "MLB-ChicagoWhiteSox.us",
+    "MLB-CincinnatiReds.us": "MLB-CincinnatiReds.us",
+    "MLB-ClevelandGuardians.us": "MLB-ClevelandGuardians.us",
+    "MLB-ColoradoRockies.us": "MLB-ColoradoRockies.us",
+    "MLB-DetroitTigers.us": "MLB-DetroitTigers.us",
+    "MLB-HoustonAstros.us": "MLB-HoustonAstros.us",
+    "MLB-KansasCityRoyals.us": "MLB-KansasCityRoyals.us",
+    "MLB-LosAngelesAngels.us": "MLB-LosAngelesAngels.us",
+    "MLB-LosAngelesDodgers.us": "MLB-LosAngelesDodgers.us",
+    "MLB-MiamiMarlins.us": "MLB-MiamiMarlins.us",
+    "MLB-MilwaukeeBrewers.us": "MLB-MilwaukeeBrewers.us",
+    "MLB-MinnesotaTwins.us": "MLB-MinnesotaTwins.us",
+    "MLB-NewYorkMets.us": "MLB-NewYorkMets.us",
+    "MLB-NewYorkYankees.us": "MLB-NewYorkYankees.us",
+    "MLB-Athletics.us": "MLB-Athletics.us",
+    "MLB-PhiladelphiaPhillies.us": "MLB-PhiladelphiaPhillies.us",
+    "MLB-PittsburghPirates.us": "MLB-PittsburghPirates.us",
+    "MLB-SanDiegoPadres.us": "MLB-SanDiegoPadres.us",
+    "MLB-SanFranciscoGiants.us": "MLB-SanFranciscoGiants.us",
+    "MLB-SeattleMariners.us": "MLB-SeattleMariners.us",
+    "MLB-St.LouisCardinals.us": "MLB-StLouisCardinals.us",
+    "MLB-TampaBayRays.us": "MLB-TampaBayRays.us",
+    "MLB-TexasRangers.us": "MLB-TexasRangers.us",
+    "MLB-TorontoBlueJays.us": "MLB-TorontoBlueJays.us",
+    "MLB-WashingtonNationals.us": "MLB-WashingtonNationals.us"
+   },
+   "days": 5
+  },
+  {
+   "name": "xmltvfr",
+   "url": "https://xmltvfr.fr/xmltv/xmltv.xml",
+   "map": {
+    "Ligue1Plus.fr": "Ligue1Plus.fr",
+    "Ligue1Plus2.fr": "Ligue1Plus2.fr",
+    "Ligue1Plus3.fr": "Ligue1Plus3.fr",
+    "Ligue1Plus4.fr": "Ligue1Plus4.fr",
+    "Ligue1Plus5.fr": "Ligue1Plus5.fr",
+    "Ligue1Plus6.fr": "Ligue1Plus6.fr",
+    "Ligue1Plus7.fr": "Ligue1Plus7.fr",
+    "Ligue1Plus8.fr": "Ligue1Plus8.fr",
+    "Ligue1Plus9.fr": "Ligue1Plus9.fr",
+    "Ligue1Plus10.fr": "Ligue1Plus10.fr",
+    "CanalPlusLive1.fr": "CanalPlusLive1.fr@SD",
+    "CanalPlusLive2.fr": "CanalPlusLive2.fr@SD",
+    "CanalPlusLive3.fr": "CanalPlusLive3.fr@SD",
+    "CanalPlusLive4.fr": "CanalPlusLive4.fr@SD",
+    "CanalPlusLive5.fr": "CanalPlusLive5.fr@SD",
+    "CanalPlusLive6.fr": "CanalPlusLive6.fr@SD",
+    "CanalPlusLive7.fr": "CanalPlusLive7.fr@SD",
+    "CanalPlusLive8.fr": "CanalPlusLive8.fr@SD",
+    "CanalPlusLive9.fr": "CanalPlusLive9.fr@SD",
+    "CanalPlusLive10.fr": "CanalPlusLive10.fr@SD",
+    "CanalPlusLive11.fr": "CanalPlusLive11.fr@SD",
+    "CanalPlusLive12.fr": "CanalPlusLive12.fr@SD",
+    "CanalPlusLive13.fr": "CanalPlusLive13.fr@SD",
+    "CanalPlusLive14.fr": "CanalPlusLive14.fr@SD",
+    "CanalPlusLive15.fr": "CanalPlusLive15.fr@SD",
+    "CanalPlusLive16.fr": "CanalPlusLive16.fr@SD",
+    "CanalPlusLive17.fr": "CanalPlusLive17.fr@SD",
+    "CanalPlusLive18.fr": "CanalPlusLive18.fr@SD",
+    "CanalPlusLive19.fr": "CanalPlusLive19.fr@SD",
+    "CanalPlusSport.fr": "CanalPlusSport.fr@SD",
+    "CanalPlusSport360.fr": "CanalPlusSport360.fr@SD",
+    "CanalPlusPremierLeague.fr": "CanalPlusPremierLeague.fr",
+    "CanalPlusSport2.af": "CanalPlusSport2.af",
+    "CanalPlusSport3.af": "CanalPlusSport3.af",
+    "CanalPlusSport4.af": "CanalPlusSport4.af",
+    "CanalPlusSport5.af": "CanalPlusSport5.af",
+    "RMCSport1.fr": "RMCSport1.fr@SD",
+    "RMCSport2.fr": "RMCSport2.fr@SD",
+    "RMCSport3.fr": "RMCSport3.fr",
+    "Equidia.fr": "Equidia.fr@SD",
+    "InfosportPlus.fr": "InfoSportPlus.fr",
+    "SportEnFrance.fr": "SportEnFrance.fr",
+    "GolfPlus.fr": "GolfPlus.fr",
+    "LEquipe21.fr": "LEquipe21.fr",
+    "Eurosport1.fr": "Eurosport1.fr@France",
+    "Eurosport2.fr": "Eurosport2.fr@France",
+    "Eurosport3601.fr": "Eurosport3601.fr",
+    "beINSPORTSMAX4.fr": "beINSPORTSMAX4.fr",
+    "beINSPORTSMAX5.fr": "beINSPORTSMAX5.fr",
+    "beINSPORTSMAX6.fr": "beINSPORTSMAX6.fr",
+    "beINSPORTSMAX7.fr": "beINSPORTSMAX7.fr",
+    "beINSPORTSMAX8.fr": "beINSPORTSMAX8.fr",
+    "beINSPORTSMAX9.fr": "beINSPORTSMAX9.fr",
+    "beINSPORTSMAX10.fr": "beINSPORTSMAX10.fr",
+    "beINSPORTS1.fr": "beINSports1.qa@France",
+    "beINSPORTS2.fr": "beINSports2.qa@France",
+    "beINSPORTS3.fr": "beINSports3.qa@France",
+    "MotorVisionTV.fr": "MotorVisionTV.fr",
+    "EvenementsSports4KUHD.fr": "EvenementsSports4KUHD.fr",
+    "DAZN.fr": "DAZN1.fr@SD",
+    "DAZN2.fr": "DAZN2.fr@SD",
+    "CanalPlusFoot.fr": "CanalPlusFoot.fr@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "open-epg-fr",
+   "url": "https://www.open-epg.com/files/france.xml.gz",
+   "map": {
+    "RMCSportLive2.fr": "RMCSportLive2.fr",
+    "JournalDuGolfTV.fr": "JournalDuGolfTV.fr",
+    "Automoto.fr": "Automoto.fr",
+    "OLTV.fr": "OLTV.fr",
+    "TRACESportStars.fr": "TRACESportStars.fr",
+    "AfterFootTV.fr": "AfterFootTV.fr"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-fr1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
+   "map": {
+    "RMC.Mecanic.fr": "RMCMecanique.fr"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-ae1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_AE1.xml.gz",
+   "map": {
+    "AD.Sports.1.HD.ae": "ADSports1.ae@SD",
+    "AD.Sports.2.HD.ae": "ADSports2.ae@SD",
+    "en:.AD.Sports.Extra.ae": "ADSportsExtra.ae@SD",
+    "Dubai.Sports.1.ae": "DubaiSports1.ae@SD",
+    "Dubai.Sports.2.ae": "DubaiSports2.ae@SD",
+    "Dubai.Racing.1.ae": "DubaiRacing1.ae@SD",
+    "Dubai.Racing.2.ae": "DubaiRacing2.ae@SD",
+    "Kuwait.TV.Sport.Plus.HD.ae": "KuwaitSportPlus.kw@SD",
+    "On.Time.Sport.2.HD.ae": "ONTimeSport2.eg@SD",
+    "en:.STARZPLAY.Sports.1.ae": "StarzplaySports1.ae@SD",
+    "en:.STARZPLAY.Sports.2.ae": "StarzplaySports2.ae@SD",
+    "Libya.Sport.ae": "LibyaSport1.ly@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-de1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz",
+   "map": {
+    "Sky.Sport.1.de": "SkySport1.de@HD",
+    "Sky.Sport.Bundesliga.1.de": "SkySportBundesliga1.de@HD",
+    "Sky.Sport.2.de": "SkySport2.de@HD",
+    "Sky.Sport.Bundesliga.2.de": "SkySportBundesliga2.de@HD",
+    "Sky.Sport.3.de": "SkySport3.de@HD",
+    "Sky.Sport.Bundesliga.3.de": "SkySportBundesliga3.de@HD",
+    "Sky.Sport.4.de": "SkySport4.de@HD",
+    "Sky.Sport.Bundesliga.4.de": "SkySportBundesliga4.de@HD",
+    "Sky.Sport.5.de": "SkySport5.de@HD",
+    "Sky.Sport.Bundesliga.5.de": "SkySportBundesliga5.de@HD",
+    "Sky.Sport.6.de": "SkySport6.de@HD",
+    "Sky.Sport.Bundesliga.6.de": "SkySportBundesliga6.de@HD",
+    "Sky.Sport.7.de": "SkySport7.de@HD",
+    "Sky.Sport.Bundesliga.7.de": "SkySportBundesliga7.de@HD",
+    "Sky.Sport.8.de": "SkySport8.de@HD",
+    "Sky.Sport.Bundesliga.8.de": "SkySportBundesliga8.de@HD",
+    "Sky.Sport.9.de": "SkySport9.de@HD",
+    "Sky.Sport.Bundesliga.9.de": "SkySportBundesliga9.de@HD",
+    "Sky.Sport.10.de": "SkySport10.de@HD",
+    "Sky.Sport.Bundesliga.10.de": "SkySportBundesliga10.de@HD",
+    "Sky.Sport.Bundesliga.de": "SkySportBundesliga.de@HD",
+    "Sky.Sport.F1.de": "SkySportF1.de@HD",
+    "Sky.Sport.Golf.de": "SkySportGolf.de@HD",
+    "Sky.Sport.Tennis.de": "SkySportTennis.de@HD",
+    "Sky.Sport.Mix.de": "SkySportMix.de@HD",
+    "Sky.Sport.News.de": "SkySportNews.de@HD",
+    "Sky.Sport.Premier.League.de": "SkySportPremierLeague.de@HD",
+    "Sky.Sport.Top.Event.de": "SkySportTopEvent.de@HD",
+    "DAZN.1.de": "DAZN1.uk@GermanyHD",
+    "DAZN.2.de": "DAZN2.uk@GermanyHD",
+    "Eurosport.1.de": "Eurosport1.de@SD",
+    "Eurosport.2.de": "Eurosport2.de@SD",
+    "Sky.Sport.Austria.7.HD.de": "SkySportAustria7.at",
+    "Sky.Sport.Austria.8.HD.de": "SkySportAustria8.at",
+    "SPORT1.de": "Sport1.de@SD",
+    "sportdigital.Fussball.de": "SportdigitalFUSSBALL.de@SD",
+    "Auto.Motor.Sport.de": "AutoMotorSport.de@SD",
+    "Motorvision.TV.de": "MotorvisionTV.de@SD",
+    "eSports1.de": "eSports1.de@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-it1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
+   "map": {
+    "Sky.Sport.Calcio.it": "SkySportCalcio.it@HD",
+    "Sky.Sport.Arena.it": "SkySportArena.it@SD",
+    "Sky.Sport.24.it": "SkySport24.it@SD",
+    "Sky.Sport..251.it": "SkySport251.it@SD",
+    "Sky.Sport..256.it": "SkySport256.it@SD",
+    "Sky.Sport.F1.it": "SkySportF1.it",
+    "Sky.Sport.Golf.it": "SkySportGolf.it@SD",
+    "Sky.Sport.Uno.it": "SkySportUno.it@SD",
+    "Sky.Sport.Tennis.it": "SkySportTennis.it@SD",
+    "Sky.Sport.MotoGP.it": "SkySportMotoGP.it@SD",
+    "Sky.Sport.NBA.it": "SkySportNBA.it",
+    "SuperTennis.HD.it": "SuperTennis.it",
+    "ACI.Sport.Tv.it": "ACISportTV.it",
+    "Horse.TV.HD.it": "ClassHorseTV.it",
+    "Inter.TV.it": "InterChannel.it",
+    "Milan.TV.it": "MilanTV.it",
+    "DAZN.1.it.it": "DAZN1.it@SD",
+    "Eurosport.Italia.it": "Eurosport1.it@SD",
+    "Eurosport.2.Italia.it": "Eurosport2.it@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-es1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz",
+   "map": {
+    "DAZN.1.es": "DAZN1.uk@Spain",
+    "DAZN.2.es": "DAZN2.es@SD",
+    "DAZN.3.es": "DAZN3.uk@Spain",
+    "DAZN.4.es": "DAZN4.es@SD",
+    "DAZN.1.Bar.es": "DAZNBar1.es@SD",
+    "DAZN.2.Bar.es": "DAZNBar2.es@SD",
+    "Movistar.Deportes.1.es": "MovistarDeportes.es",
+    "Movistar.Deportes.2.es": "MDeportes2.es",
+    "Movistar.Deportes.3.es": "MDeportes3.es",
+    "M+.LALIGA.TV.es": "MLaLiga.es",
+    "Movistar.Golf.es": "MovistarGolf.es",
+    "GOL.PLAY.es": "GOL.es",
+    "Eurosport.1.es": "Eurosport1.es@SD",
+    "Eurosport.2.es": "Eurosport2.es@SD",
+    "M+.LALIGA.TV.2.es": "MLaLiga2.es",
+    "M+.LALIGA.TV.3.es": "MLaLiga3.es",
+    "M+.LALIGA.TV.4.es": "MLaLiga4.es",
+    "BetisTV.es": "BetisTV.es@SD",
+    "Teledeporte.es": "Teledeporte.es@SD",
+    "El.Toro.TV.es": "ElToroTV.es@SD",
+    "OneToro.TV.es": "OneToroTV.es@SD",
+    "LaLiga.TV.Hypermotion.es": "LaLigaHypermotion.es@SD",
+    "LaLiga.TV.Hypermotion.2.es": "LaLigaHypermotion2.es@SD",
+    "M+.Vamos.3.es": "MEllas.es@SD",
+    "Movistar.Liga.de.Campeones.3.es": "MLigaCampeones3.es@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-nl1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz",
+   "map": {
+    "Ziggo.Sport.Totaal.nl": "ZiggoSport.nl@SD",
+    "Ziggo.Sport.2.nl": "ZiggoSport2.nl@HD",
+    "Ziggo.Sport.3.nl": "ZiggoSport3.nl@HD",
+    "Ziggo.Sport.4.nl": "ZiggoSport4.nl@HD",
+    "Ziggo.Sport.5.nl": "ZiggoSport5.nl@HD",
+    "Ziggo.Sport.6.nl": "ZiggoSport6.nl@HD",
+    "ESPN.nl": "ESPN1.nl",
+    "ESPN.2.nl": "ESPN2.nl",
+    "ESPN.3.nl": "ESPN3.nl",
+    "ESPN.4.nl": "ESPN4.nl",
+    "Eurosport.1.nl": "Eurosport1.nl@SD",
+    "Eurosport.2.nl": "Eurosport2.nl@SD",
+    "Viaplay.TV.nl": "ViaplayTV.nl@HD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-uk1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz",
+   "map": {
+    "TNT.Sports.1.HD.uk": "TNTSports1.uk@SD",
+    "TNT.Sports.2.HD.uk": "TNTSports2.uk@SD",
+    "TNT.Sports.3.HD.uk": "TNTSports3.uk@SD",
+    "TNT.Sports.4.HD.uk": "TNTSports4.uk@SD",
+    "TNT.Sports.10.HD.uk": "TNTSports10.uk@SD",
+    "TNT.Sports.Ultimate.HD.uk": "TNTSportsUltimate.uk@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-sa",
+   "url": "https://iptv-epg.org/files/epg-sa.xml.gz",
+   "map": {
+    "ksasports1.sa": "KSASports1.sa@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-om",
+   "url": "https://iptv-epg.org/files/epg-om.xml.gz",
+   "map": {
+    "قناةعمانالرياضية.om": "OmanSport.om@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-ma",
+   "url": "https://iptv-epg.org/files/epg-ma.xml.gz",
+   "map": {
+    "arryadia3.ma": "Arryadia3.ma@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-hk",
+   "url": "https://iptv-epg.org/files/epg-hk.xml.gz",
+   "map": {
+    "NowSports3.hk": "nowSports3.hk@SD",
+    "NowSports5.hk": "nowSports5.hk@SD",
+    "NowSports6.hk": "nowSports6.hk@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-cl",
+   "url": "https://iptv-epg.org/files/epg-cl.xml.gz",
+   "map": {
+    "TNTSportsPremium.cl": "TNTSportsPremium.cl@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-gr1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_GR1.xml.gz",
+   "map": {
+    "Novasports.Premier.League.HD.gr": "NovasportsPremierLeague.gr@HD"
+   },
+   "days": 4
+  }
+ ],
+ "panel_bindings": {
+  "AD Sport 1 AR": "ADSports1.ae@SD",
+  "AD Sport 2 AR": "ADSports2.ae@SD",
+  "AD Sport Extra 1 AR": "ADSportsExtra.ae@SD",
+  "AD Sports 1 AR": "ADSports1.ae@SD",
+  "AD Sports 2 AR": "ADSports2.ae@SD",
+  "AD Sports TV Extra": "ADSportsExtra.ae@SD",
+  "All Women's Sports Network US": "AllWomensSportsNetwork.us@SD",
+  "Automoto FR": "Automoto.fr",
+  "Automoto LA Cha NE FR": "Automoto.fr",
+  "Automoto La Chaine FR": "Automoto.fr",
+  "Axs TV US": "AXSTV.us@SD",
+  "Big 12 Studios US": "Big12Studios.us@SD",
+  "Big Ten Network US": "BigTenNetwork.us@SD",
+  "Billiard TV US": "BilliardTV.us@SD",
+  "Bowling TV US": "BowlingTV.us@SD",
+  "Canal+ 360 FR": "CanalPlusSport360.fr@SD",
+  "Canal+ Foot FR": "CanalPlusFoot.fr@SD",
+  "Canal+ Foot Hdr FR": "CanalPlusFoot.fr@SD",
+  "Canal+ Live 1 FR": "CanalPlusLive1.fr@SD",
+  "Canal+ Live 10 FR": "CanalPlusLive10.fr@SD",
+  "Canal+ Live 11 FR": "CanalPlusLive11.fr@SD",
+  "Canal+ Live 12 FR": "CanalPlusLive12.fr@SD",
+  "Canal+ Live 13 FR": "CanalPlusLive13.fr@SD",
+  "Canal+ Live 14 FR": "CanalPlusLive14.fr@SD",
+  "Canal+ Live 15 FR": "CanalPlusLive15.fr@SD",
+  "Canal+ Live 16 FR": "CanalPlusLive16.fr@SD",
+  "Canal+ Live 17 FR": "CanalPlusLive17.fr@SD",
+  "Canal+ Live 18 FR": "CanalPlusLive18.fr@SD",
+  "Canal+ Live 19 FR": "CanalPlusLive19.fr@SD",
+  "Canal+ Live 2 FR": "CanalPlusLive2.fr@SD",
+  "Canal+ Live 3 FR": "CanalPlusLive3.fr@SD",
+  "Canal+ Live 4 FR": "CanalPlusLive4.fr@SD",
+  "Canal+ Live 5 FR": "CanalPlusLive5.fr@SD",
+  "Canal+ Live 6 FR": "CanalPlusLive6.fr@SD",
+  "Canal+ Live 7 FR": "CanalPlusLive7.fr@SD",
+  "Canal+ Live 8 FR": "CanalPlusLive8.fr@SD",
+  "Canal+ Live 9 FR": "CanalPlusLive9.fr@SD",
+  "Canal+ Premier League FR": "CanalPlusPremierLeague.fr",
+  "Canal+ Sport": "CanalPlusSport.fr@SD",
+  "Canal+ Sport 1 FR": "CanalPlusSport.fr@SD",
+  "Canal+ Sport 2": "CanalPlusSport2.af",
+  "Canal+ Sport 3": "CanalPlusSport3.af",
+  "Canal+ Sport 360": "CanalPlusSport360.fr@SD",
+  "Canal+ Sport 360 FR": "CanalPlusSport360.fr@SD",
+  "Canal+ Sport 4": "CanalPlusSport4.af",
+  "Canal+ Sport 5": "CanalPlusSport5.af",
+  "Canal+ Sport FR": "CanalPlusSport.fr@SD",
+  "Cowboy+ Sports US": "TheCowboyChannel.us@SD",
+  "DAZN 1 ES": "DAZN1.uk@Spain",
+  "DAZN 1 Espa A": "DAZN1.uk@Spain",
+  "DAZN 1 FR": "DAZN1.fr@SD",
+  "DAZN 2 ES": "DAZN2.es@SD",
+  "DAZN 2 FR": "DAZN2.fr@SD",
+  "DAZN 3 ES": "DAZN3.uk@Spain",
+  "DAZN 4 ES": "DAZN4.es@SD",
+  "DAZN Bar 1 DE": "DAZN1.uk@GermanyHD",
+  "DAZN Bar 1 ES": "DAZNBar1.es@SD",
+  "DAZN Bar 2 DE": "DAZN2.uk@GermanyHD",
+  "DAZN Bar 2 ES": "DAZNBar2.es@SD",
+  "DAZN Channel IT": "DAZN1.it@SD",
+  "Discovery Turbo TV US": "DiscoveryTurboTV.us@SD",
+  "Discovery Turbo US": "DiscoveryTurboTV.us@SD",
+  "Draftkings Network US": "DraftKingsNetwork.us@SD",
+  "Dubai Racing 1 AR": "DubaiRacing1.ae@SD",
+  "Dubai Racing 2 AR": "DubaiRacing2.ae@SD",
+  "Dubai Sport 1 AR": "DubaiSports1.ae@SD",
+  "Dubai Sport 2 AR": "DubaiSports2.ae@SD",
+  "Dubai Sports 1 AR": "DubaiSports1.ae@SD",
+  "Dubai Sports 2 AR": "DubaiSports2.ae@SD",
+  "ESPN 1 NL": "ESPN1.nl",
+  "ESPN 2 NL": "ESPN2.nl",
+  "ESPN 3 NL": "ESPN3.nl",
+  "ESPN 4 NL": "ESPN4.nl",
+  "ESPN Acc Digital Network US": "ACCDigitalNetwork.us@SD",
+  "ESPN Acc Network US": "ACCNetwork.us@SD",
+  "ESPN News US": "ESPNews.us@SD",
+  "ESPN SEC Network US": "SECNetwork.us@SD",
+  "Equidia FR": "Equidia.fr@SD",
+  "Equipe 21 FR": "LEquipe21.fr",
+  "Eurosport 1 DE": "Eurosport1.de@SD",
+  "Eurosport 1 ES": "Eurosport1.es@SD",
+  "Eurosport 1 FR": "Eurosport1.fr@France",
+  "Eurosport 1 NL": "Eurosport1.nl@SD",
+  "Eurosport 2 DE": "Eurosport2.de@SD",
+  "Eurosport 2 ES": "Eurosport2.es@SD",
+  "Eurosport 2 FR": "Eurosport2.fr@France",
+  "Eurosport 2 NL": "Eurosport2.nl@SD",
+  "Eurosport 360 1": "Eurosport3601.fr",
+  "Eurosport 360 1 FR": "Eurosport3601.fr",
+  "Eurosport Player Live 1 IT": "Eurosport1.it@SD",
+  "Eurosport Player Live 2 IT": "Eurosport2.it@SD",
+  "Evenement Sport Hdr FR": "EvenementsSports4KUHD.fr",
+  "Fox Sports 1 US": "FoxSports1.us@HD",
+  "Fox Sports 2 US": "FoxSports2.us@HD",
+  "Fubo Sports Network US": "FuboSportsNetwork.us@SD",
+  "Gol ES": "GOL.es",
+  "Golf Channel FR": "GolfPlus.fr",
+  "Golf+ FR": "GolfPlus.fr",
+  "Infosport+ FR": "InfoSportPlus.fr",
+  "Journal DU Golf FR": "JournalDuGolfTV.fr",
+  "Ksa Sports 1 AR": "KSASports1.sa@SD",
+  "Ktv Sport Plus AR": "KuwaitSportPlus.kw@SD",
+  "L' Quipe After Foot TV FR": "AfterFootTV.fr",
+  "L'Equipe After Foot TV FR": "AfterFootTV.fr",
+  "L'equipe 1 FR": "LEquipe21.fr",
+  "L'equipe FR": "LEquipe21.fr",
+  "LA Cha NE L'equipe FR": "LEquipe21.fr",
+  "La Chaine L'Equipe FR": "LEquipe21.fr",
+  "Ligue 1+": "Ligue1Plus.fr",
+  "Ligue 1+ 1 FR": "Ligue1Plus.fr",
+  "Ligue 1+ 10 FR": "Ligue1Plus10.fr",
+  "Ligue 1+ 2 FR": "Ligue1Plus2.fr",
+  "Ligue 1+ 3 FR": "Ligue1Plus3.fr",
+  "Ligue 1+ 4 FR": "Ligue1Plus4.fr",
+  "Ligue 1+ 5 FR": "Ligue1Plus5.fr",
+  "Ligue 1+ 6 FR": "Ligue1Plus6.fr",
+  "Ligue 1+ 7 FR": "Ligue1Plus7.fr",
+  "Ligue 1+ 8 FR": "Ligue1Plus8.fr",
+  "Ligue 1+ 9 FR": "Ligue1Plus9.fr",
+  "Ligue 1+ FR": "Ligue1Plus.fr",
+  "M. Deportes 2 ES": "MDeportes2.es",
+  "M. Deportes 3 ES": "MDeportes3.es",
+  "M. Deportes ES": "MovistarDeportes.es",
+  "M. Golf ES": "MovistarGolf.es",
+  "M. Laliga 1 ES": "MLaLiga.es",
+  "M. Laliga 2 ES": "MLaLiga2.es",
+  "M. Laliga 3 ES": "MLaLiga3.es",
+  "M. Laliga 4 ES": "MLaLiga4.es",
+  "M. Laliga ES": "MLaLiga.es",
+  "Mlb Arizona Diamondbacks US": "MLB-ArizonaDiamondbacks.us",
+  "Mlb Atlanta Braves US": "MLB-AtlantaBraves.us",
+  "Mlb Baltimore Orioles US": "MLB-BaltimoreOrioles.us",
+  "Mlb Boston Red Sox US": "MLB-BostonRedSox.us",
+  "Mlb Chicago Cubs US": "MLB-ChicagoCubs.us",
+  "Mlb Chicago White Sox US": "MLB-ChicagoWhiteSox.us",
+  "Mlb Cincinnati Reds US": "MLB-CincinnatiReds.us",
+  "Mlb Cleveland Guardians US": "MLB-ClevelandGuardians.us",
+  "Mlb Colorado Rockies US": "MLB-ColoradoRockies.us",
+  "Mlb Detroit Tigers US": "MLB-DetroitTigers.us",
+  "Mlb Houston Astros US": "MLB-HoustonAstros.us",
+  "Mlb Kansas City Royals US": "MLB-KansasCityRoyals.us",
+  "Mlb Los Angeles Angels US": "MLB-LosAngelesAngels.us",
+  "Mlb Los Angeles Dodgers US": "MLB-LosAngelesDodgers.us",
+  "Mlb Miami Marlins US": "MLB-MiamiMarlins.us",
+  "Mlb Milwaukee Brewers US": "MLB-MilwaukeeBrewers.us",
+  "Mlb Minnesota Twins US": "MLB-MinnesotaTwins.us",
+  "Mlb Network US": "MLBNetwork.us@SD",
+  "Mlb New York Mets US": "MLB-NewYorkMets.us",
+  "Mlb New York Yankees US": "MLB-NewYorkYankees.us",
+  "Mlb Oakland Athletics US": "MLB-Athletics.us",
+  "Mlb Philadelphia Phillies US": "MLB-PhiladelphiaPhillies.us",
+  "Mlb Pittsburgh Pirates US": "MLB-PittsburghPirates.us",
+  "Mlb San Diego Padres US": "MLB-SanDiegoPadres.us",
+  "Mlb San Francisco Giants US": "MLB-SanFranciscoGiants.us",
+  "Mlb Seattle Mariners US": "MLB-SeattleMariners.us",
+  "Mlb St. Louis Cardinals US": "MLB-StLouisCardinals.us",
+  "Mlb Strike Zone US": "MLBNetworkStrikeZone.us@SD",
+  "Mlb Tampa Bay Rays US": "MLB-TampaBayRays.us",
+  "Mlb Texas Rangers US": "MLB-TexasRangers.us",
+  "Mlb Toronto Blue Jays US": "MLB-TorontoBlueJays.us",
+  "Mlb Washington Nationals US": "MLB-WashingtonNationals.us",
+  "Motorvision FR": "MotorVisionTV.fr",
+  "Msg SportsZone US": "MSGSportsZone.us@SD",
+  "NBA Atlanta Hawks P US": "NBA-AtlantaHawks.us",
+  "NBA Atlanta Hawks US": "NBA-AtlantaHawks.us",
+  "NBA Boston Celtics P US": "NBA-BostonCeltics.us",
+  "NBA Boston Celtics US": "NBA-BostonCeltics.us",
+  "NBA Brooklyn Nets P US": "NBA-BrooklynNets.us",
+  "NBA Brooklyn Nets US": "NBA-BrooklynNets.us",
+  "NBA Charlotte Hornets P US": "NBA-CharlotteHornets.us",
+  "NBA Charlotte Hornets US": "NBA-CharlotteHornets.us",
+  "NBA Chicago Bulls P US": "NBA-ChicagoBulls.us",
+  "NBA Chicago Bulls US": "NBA-ChicagoBulls.us",
+  "NBA Cleveland Cavaliers P US": "NBA-ClevelandCavaliers.us",
+  "NBA Cleveland Cavaliers US": "NBA-ClevelandCavaliers.us",
+  "NBA Dallas Mavericks P US": "NBA-DallasMavericks.us",
+  "NBA Dallas Mavericks US": "NBA-DallasMavericks.us",
+  "NBA Denver Nuggets P US": "NBA-DenverNuggets.us",
+  "NBA Denver Nuggets US": "NBA-DenverNuggets.us",
+  "NBA Detroit Pistons P US": "NBA-DetroitPistons.us",
+  "NBA Detroit Pistons US": "NBA-DetroitPistons.us",
+  "NBA Golden State Warriors P US": "NBA-GoldenStateWarriors.us",
+  "NBA Golden State Warriors US": "NBA-GoldenStateWarriors.us",
+  "NBA Houston Rockets P US": "NBA-HoustonRockets.us",
+  "NBA Houston Rockets US": "NBA-HoustonRockets.us",
+  "NBA Indiana Pacers P US": "NBA-IndianaPacers.us",
+  "NBA Indiana Pacers US": "NBA-IndianaPacers.us",
+  "NBA Los Angeles Clippers P US": "NBA-LAClippers.us",
+  "NBA Los Angeles Clippers US": "NBA-LAClippers.us",
+  "NBA Los Angeles Lakers P US": "NBA-LosAngelesLakers.us",
+  "NBA Los Angeles Lakers US": "NBA-LosAngelesLakers.us",
+  "NBA Memphis Grizzlies P US": "NBA-MemphisGrizzlies.us",
+  "NBA Memphis Grizzlies US": "NBA-MemphisGrizzlies.us",
+  "NBA Miami Heat P US": "NBA-MiamiHeat.us",
+  "NBA Miami Heat US": "NBA-MiamiHeat.us",
+  "NBA Milwaukee Bucks P US": "NBA-MilwaukeeBucks.us",
+  "NBA Milwaukee Bucks US": "NBA-MilwaukeeBucks.us",
+  "NBA Minnesota Timberwolves P US": "NBA-MinnesotaTimberwolves.us",
+  "NBA Minnesota Timberwolves US": "NBA-MinnesotaTimberwolves.us",
+  "NBA New Orleans Pelicans P US": "NBA-NewOrleansPelicans.us",
+  "NBA New Orleans Pelicans US": "NBA-NewOrleansPelicans.us",
+  "NBA New York Knicks P US": "NBA-NewYorkKnicks.us",
+  "NBA New York Knicks US": "NBA-NewYorkKnicks.us",
+  "NBA Oklahoma City Thunder P US": "NBA-OklahomaCityThunder.us",
+  "NBA Oklahoma City Thunder US": "NBA-OklahomaCityThunder.us",
+  "NBA Orlando Magic P US": "NBA-OrlandoMagic.us",
+  "NBA Orlando Magic US": "NBA-OrlandoMagic.us",
+  "NBA Philadelphia 76ers P US": "NBA-Philadelphia76ers.us",
+  "NBA Philadelphia 76ers US": "NBA-Philadelphia76ers.us",
+  "NBA Phoenix Suns P US": "NBA-PhoenixSuns.us",
+  "NBA Phoenix Suns US": "NBA-PhoenixSuns.us",
+  "NBA Portland Trail Blazers P US": "NBA-PortlandTrailBlazers.us",
+  "NBA Portland Trail Blazers US": "NBA-PortlandTrailBlazers.us",
+  "NBA Sacramento Kings P US": "NBA-SacramentoKings.us",
+  "NBA Sacramento Kings US": "NBA-SacramentoKings.us",
+  "NBA San Antonio Spurs P US": "NBA-SanAntonioSpurs.us",
+  "NBA San Antonio Spurs US": "NBA-SanAntonioSpurs.us",
+  "NBA TV US": "NBATV.us@SD",
+  "NBA Toronto Raptors P US": "NBA-TorontoRaptors.us",
+  "NBA Toronto Raptors US": "NBA-TorontoRaptors.us",
+  "NBA Utah Jazz P US": "NBA-UtahJazz.us",
+  "NBA Utah Jazz US": "NBA-UtahJazz.us",
+  "NBA Washington Wizards P US": "NBA-WashingtonWizards.us",
+  "NBA Washington Wizards US": "NBA-WashingtonWizards.us",
+  "NFL Network US": "NFLNetwork.us@SD",
+  "NFL Redzone US": "NFLRedZone.us@SD",
+  "Nbc Sports NOW US": "NBCSportsNOW.us@SD",
+  "Nhl Network US": "NHLNetwork.us@SD",
+  "OL TV FR": "OLTV.fr",
+  "Oman TV Sports AR": "OmanSport.om@SD",
+  "Ontime Sport 2 Egy AR": "ONTimeSport2.eg@SD",
+  "Pbr RidePass US": "PBRRidePass.us@SD",
+  "PokerGO US": "PokerGo.us@US",
+  "Premier Sports 1": "PremierSports1.ie@SD",
+  "Premier Sports 2": "PremierSports2.ie@SD",
+  "Premiere 2 BR US": "Premiere2.br@SD",
+  "Premiere 3 BR US": "Premiere3.br@SD",
+  "Premiere 4 BR US": "Premiere4.br@SD",
+  "Premiere 5 BR US": "Premiere5.br@SD",
+  "Premiere 6 BR US": "Premiere6.br@SD",
+  "Premiere 7 BR US": "Premiere7.br@SD",
+  "Premiere BR US": "PremiereClubes.br@SD",
+  "RMC Mecanic FR": "RMCMecanique.fr",
+  "RMC Sport 1 FR": "RMCSport1.fr@SD",
+  "RMC Sport 2 FR": "RMCSport2.fr@SD",
+  "RMC Sport FR": "RMCSport1.fr@SD",
+  "RMC Sport Live 2 FR": "RMCSportLive2.fr",
+  "RMC Sport Live 3 FR": "RMCSport3.fr",
+  "Ryz Sports US": "RyzSportsNetwork.us@SD",
+  "Sky Aci Sport TV IT": "ACISportTV.it",
+  "Sky Bundesliga 1 DE": "SkySportBundesliga1.de@HD",
+  "Sky Bundesliga 10 DE": "SkySportBundesliga10.de@HD",
+  "Sky Bundesliga 2 DE": "SkySportBundesliga2.de@HD",
+  "Sky Bundesliga 3 DE": "SkySportBundesliga3.de@HD",
+  "Sky Bundesliga 4 DE": "SkySportBundesliga4.de@HD",
+  "Sky Bundesliga 5 DE": "SkySportBundesliga5.de@HD",
+  "Sky Bundesliga 6 DE": "SkySportBundesliga6.de@HD",
+  "Sky Bundesliga 7 DE": "SkySportBundesliga7.de@HD",
+  "Sky Bundesliga 8 DE": "SkySportBundesliga8.de@HD",
+  "Sky Bundesliga 9 DE": "SkySportBundesliga9.de@HD",
+  "Sky Calcio 1 IT": "SkySportCalcio.it@HD",
+  "Sky Calcio 2 IT": "SkySportCalcio.it@HD",
+  "Sky Calcio 3 IT": "SkySportCalcio.it@HD",
+  "Sky Calcio 4 IT": "SkySportCalcio.it@HD",
+  "Sky Calcio 5 IT": "SkySportCalcio.it@HD",
+  "Sky Calcio 6 IT": "SkySportCalcio.it@HD",
+  "Sky Calcio 7 IT": "SkySportCalcio.it@HD",
+  "Sky Eurosport 1 IT": "Eurosport1.it@SD",
+  "Sky Eurosport 2 IT": "Eurosport2.it@SD",
+  "Sky Horse TV IT": "ClassHorseTV.it",
+  "Sky Inter IT": "InterTV.it@SD",
+  "Sky Milan IT": "MilanTV.it@SD",
+  "Sky Sport 1 DE": "SkySport1.de@HD",
+  "Sky Sport 10 DE": "SkySport10.de@HD",
+  "Sky Sport 2 DE": "SkySport2.de@HD",
+  "Sky Sport 24": "SkySport24.it@SD",
+  "Sky Sport 24 IT": "SkySport24.it@SD",
+  "Sky Sport 251": "SkySport251.it@SD",
+  "Sky Sport 256": "SkySport256.it@SD",
+  "Sky Sport 3 DE": "SkySport3.de@HD",
+  "Sky Sport 4 DE": "SkySport4.de@HD",
+  "Sky Sport 5 DE": "SkySport5.de@HD",
+  "Sky Sport 6 DE": "SkySport6.de@HD",
+  "Sky Sport 7 DE": "SkySport7.de@HD",
+  "Sky Sport 8 DE": "SkySport8.de@HD",
+  "Sky Sport 9 DE": "SkySport9.de@HD",
+  "Sky Sport Arena IT": "SkySportArena.it@SD",
+  "Sky Sport Austria 7 During Games Only DE": "SkySportAustria7.at",
+  "Sky Sport Austria 8 During Games Only DE": "SkySportAustria8.at",
+  "Sky Sport Bundesliga DE": "SkySportBundesliga.de@HD",
+  "Sky Sport Calcio IT": "SkySportCalcio.it@HD",
+  "Sky Sport F1 DE": "SkySportF1.de@HD",
+  "Sky Sport F1 IT": "SkySportF1.it",
+  "Sky Sport Golf DE": "SkySportGolf.de@HD",
+  "Sky Sport Golf IT": "SkySportGolf.it@SD",
+  "Sky Sport Mix DE": "SkySportMix.de@HD",
+  "Sky Sport MotoGP IT": "SkySportMotoGP.it@SD",
+  "Sky Sport NBA IT": "SkySportNBA.it",
+  "Sky Sport News DE": "SkySportNews.de@HD",
+  "Sky Sport Premier League DE": "SkySportPremierLeague.de@HD",
+  "Sky Sport Tennis DE": "SkySportTennis.de@HD",
+  "Sky Sport Tennis IT": "SkySportTennis.it@SD",
+  "Sky Sport Top Event DE": "SkySportTopEvent.de@HD",
+  "Sky Sport Uno IT": "SkySportUno.it@SD",
+  "Sky Super Tennis IT": "SuperTennis.it",
+  "Speedvision US": "SPEEDVISION.us@SD",
+  "Sport EN France FR": "SportEnFrance.fr",
+  "Sport: Uk: Premier Sports 1": "PremierSports1.ie@SD",
+  "SportsGrid US": "SportsGrid.us@SD",
+  "Sportsman Channel US": "SportsmanChannel.us@SD",
+  "Starzplay / AD Sport 1 AR": "ADSports1.ae@SD",
+  "Starzplay / AD Sport 2 AR": "ADSports2.ae@SD",
+  "Starzplay Sport AR": "StarzplaySports1.ae@SD",
+  "Starzplay Sports 1 AR": "StarzplaySports1.ae@SD",
+  "Starzplay Sports 2 AR": "StarzplaySports2.ae@SD",
+  "Swerve Combat US": "SwerveSports.us@SD",
+  "TNT Sport 1": "TNTSports1.uk@SD",
+  "TNT Sport 2": "TNTSports2.uk@SD",
+  "TNT Sport 4": "TNTSports4.uk@SD",
+  "TNT Sport Ultimate": "TNTSportsUltimate.uk@SD",
+  "TNT Sports 1": "TNTSports1.uk@SD",
+  "TNT Sports 10": "TNTSports10.uk@SD",
+  "TNT Sports 2": "TNTSports2.uk@SD",
+  "TNT Sports 3": "TNTSports3.uk@SD",
+  "TNT Sports 4": "TNTSports4.uk@SD",
+  "Tennis Channel 2 US": "TennisChannel.us@Plus2",
+  "Tennis Channel US": "TennisChannel.us@SD",
+  "The NBA Channel US": "TheNBAChannel.us@SD",
+  "Trace Sport Star FR": "TRACESportStars.fr",
+  "Trace Sport Stars FR": "TRACESportStars.fr",
+  "Trace Sports FR": "TRACESportStars.fr",
+  "Tyc Sports US": "TyCSportsUSA.ar@SD",
+  "Willow Cricket US": "WillowCricket.us@SD",
+  "Willow Sports 2 US": "Willow2Xtra.us@SD",
+  "Willow Sports US": "WillowSports.us@SD",
+  "World Fishing Network US": "WorldFishingNetwork.us@SD",
+  "World Poker Tour US": "WorldPokerTour.us@US",
+  "Ziggo Sport 2 NL": "ZiggoSport2.nl@HD",
+  "Ziggo Sport 3 NL": "ZiggoSport3.nl@HD",
+  "Ziggo Sport 4 NL": "ZiggoSport4.nl@HD",
+  "Ziggo Sport 5 NL": "ZiggoSport5.nl@HD",
+  "Ziggo Sport 6 NL": "ZiggoSport6.nl@HD",
+  "Ziggo Sport NL": "ZiggoSport.nl@SD",
+  "beIN Sports": "beINSports.qa@MENA",
+  "beIN Sports AR": "beINSports.qa@MENA",
+  "beIN Sports EN Espa OL US": "beINSportsEnEspanol.us@SD",
+  "beIN Sports Max 10 FR": "beINSPORTSMAX10.fr",
+  "beIN Sports Max 4 FR": "beINSPORTSMAX4.fr",
+  "beIN Sports Max 5 FR": "beINSPORTSMAX5.fr",
+  "beIN Sports Max 6 FR": "beINSPORTSMAX6.fr",
+  "beIN Sports Max 7 FR": "beINSPORTSMAX7.fr",
+  "beIN Sports Max 8 FR": "beINSPORTSMAX8.fr",
+  "beIN Sports Max 9 FR": "beINSPORTSMAX9.fr",
+  "beIN Sports US": "beINSportsUSA.us@SD",
+  "beIN Sports Xtra US": "beINSPORTSXTRA.us@SD",
+  "KSA Sports 1 AR": "KSASports1.sa@SD",
+  "Libya Sport 1 AR": "LibyaSport1.ly@SD",
+  "Arryadia 3 AR": "Arryadia3.ma@SD",
+  "Now Sports TV 3 HK": "nowSports3.hk@SD",
+  "Now Sports TV 5 HK": "nowSports5.hk@SD",
+  "Now Sports TV 6 HK": "nowSports6.hk@SD",
+  "Nova Sport Premier League": "NovasportsPremierLeague.gr@HD",
+  "Nova Sports Premier League": "NovasportsPremierLeague.gr@HD",
+  "TNT Sport Chile": "TNTSportsPremium.cl@SD",
+  "Betis ES": "BetisTV.es@SD",
+  "Teledeporte ES": "Teledeporte.es@SD",
+  "El Toro TV ES": "ElToroTV.es@SD",
+  "Onetoro ES": "OneToroTV.es@SD",
+  "Onetoro bk ES": "OneToroTV.es@SD",
+  "Laliga Hypermotion ES": "LaLigaHypermotion.es@SD",
+  "Laliga Hypermotion TV ES": "LaLigaHypermotion.es@SD",
+  "Laliga Hypermotion TV 2 ES": "LaLigaHypermotion2.es@SD",
+  "M. Ellas ES": "MEllas.es@SD",
+  "M+ Ellas ES": "MEllas.es@SD",
+  "M+ Liga DE Campeones 3 ES": "MLigaCampeones3.es@SD",
+  "Sport 1 DE": "Sport1.de@SD",
+  "Sportdigital Fussball DE": "SportdigitalFUSSBALL.de@SD",
+  "Auto Motor Sport DE": "AutoMotorSport.de@SD",
+  "Motorvision TV DE": "MotorvisionTV.de@SD",
+  "Esports1 DE": "eSports1.de@SD",
+  "Viaplay TV NL": "ViaplayTV.nl@HD",
+  "beIN Sports 9 AR": "beINSports9.qa@MENA",
+  "beIN Sports EN2 AR": "beINSportsEnglish2.qa@SD",
+  "beIN Sports 2 EN": "beINSportsEnglish2.qa@SD",
+  "beIN Sports French AR": "beINSportsFrench1.qa@SD",
+  "Rai Sport IT": "RaiSport.it@SD",
+  "R. Madrid TV ES": "RealMadridTV.es@SD",
+  "Real Madrid TV ES": "RealMadridTV.es@SD",
+  "Dazn Laliga 2 ES": "DAZNLaLiga2.uk@Spain",
+  "DAZN LaLiga 2 ES": "DAZNLaLiga2.uk@Spain",
+  "M. Deportes 4 ES": "MDeportes4.es",
+  "M. Deportes 5 ES": "MDeportes5.es",
+  "M+ Baloncesto ES": "MBaloncesto.es@SD",
+  "M+ Baloncesto 2 ES": "MBaloncesto2.es@SD",
+  "Clipmyhorse.tv DE": "ClipMyHorseTV.de@SD",
+  "ClipMyHorse.TV DE": "ClipMyHorseTV.de@SD",
+  "Waidwerk DE": "Waidwerk.de@SD",
+  "M+ Liga DE Campeones 7 ES": "MLigaCampeones7.es@SD",
+  "M+ Liga DE Campeones 8 ES": "MLigaCampeones8.es@SD",
+  "M+ Liga DE Campeones 9 ES": "MLigaCampeones9.es@SD",
+  "M+ Liga DE Campeones 10 ES": "MLigaCampeones10.es@SD",
+  "M+ Liga DE Campeones 11 ES": "MLigaCampeones11.es@SD",
+  "M+ Liga DE Campeones 12 ES": "MLigaCampeones12.es@SD",
+  "M+ Deportes 2 ES": "MDeportes2.es",
+  "M+ Deportes 3 ES": "MDeportes3.es",
+  "M+ Deportes ES": "MovistarDeportes.es",
+  "M+ Golf ES": "MovistarGolf.es",
+  "M+ Laliga 1 ES": "MLaLiga.es",
+  "M+ Laliga 2 ES": "MLaLiga2.es",
+  "M+ Laliga 3 ES": "MLaLiga3.es",
+  "M+ Laliga 4 ES": "MLaLiga4.es",
+  "M+ Laliga ES": "MLaLiga.es",
+  "M. Liga DE Campeones 3 ES": "MLigaCampeones3.es@SD",
+  "M+ Deportes 4 ES": "MDeportes4.es",
+  "M+ Deportes 5 ES": "MDeportes5.es",
+  "M. Baloncesto ES": "MBaloncesto.es@SD",
+  "M. Baloncesto 2 ES": "MBaloncesto2.es@SD",
+  "M. Liga DE Campeones 7 ES": "MLigaCampeones7.es@SD",
+  "M. Liga DE Campeones 8 ES": "MLigaCampeones8.es@SD",
+  "M. Liga DE Campeones 9 ES": "MLigaCampeones9.es@SD",
+  "M. Liga DE Campeones 10 ES": "MLigaCampeones10.es@SD",
+  "M. Liga DE Campeones 11 ES": "MLigaCampeones11.es@SD",
+  "M. Liga DE Campeones 12 ES": "MLigaCampeones12.es@SD"
+ }
+}
