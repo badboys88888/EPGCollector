@@ -1159,6 +1159,27 @@ def fix_terms(src, dst):
         dst = dst.replace('罪人', '辛纳').replace('辛纳辛纳', '辛纳')
     if 'ruud' in low:
         dst = dst.replace('路德', '鲁德')
+    # 意大利语 Finale=决赛，机翻成「结局」/音译「菲纳莱」；Doppio=双打
+    # （机翻「多皮奥」）、Singolare=单打、Maschile=男子、Femminile=女子
+    # （2026-12-26 用户截图 Sky Sport Tennis「结局多皮奥」）
+    dst = dst.replace(')结局 Singolare Maschile', ') 男单决赛')
+    dst = dst.replace('结局 Singolare Maschile', '男单决赛')
+    dst = dst.replace('Finale Singolare Maschile', '男单决赛')
+    dst = dst.replace('Finale Singolare', '单打决赛')
+    dst = dst.replace('Singolare 决赛', '单打决赛')
+    dst = dst.replace('辛格拉雷：决赛', '单打决赛')
+    dst = dst.replace('结局多皮奥', '双打决赛')
+    dst = dst.replace('半决赛 Doppio', '双打半决赛')
+    dst = dst.replace('菲纳莱·马斯奇莱', '男单决赛')
+    dst = dst.replace('结局马斯奇莱', '男单决赛')
+    dst = dst.replace('结局女性', '女子决赛')
+    dst = dst.replace('结局马施', '男子决赛')
+    if 'finale' in low or 'final' in low:
+        dst = dst.replace('结局', '决赛').replace('菲纳莱', '决赛')
+    if 'doppio' in low:
+        dst = dst.replace('多皮奥', '双打').replace('Doppio', '双打')
+    if 'singolare' in low:
+        dst = dst.replace('Singolare', '单打')
     if 'court' in low:
         dst = dst.replace('中央法院', '中央球场').replace('法院', '球场')
     # 西语 baloncesto / 英语 basketball 机翻常成「气球」或音译「巴隆塞斯托」
