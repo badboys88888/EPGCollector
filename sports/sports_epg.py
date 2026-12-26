@@ -1171,7 +1171,7 @@ def extract_event(orig_title, sub, cat, desc, zh_title):
 
 def fix_terms(src, dst):
     low = src.lower()
-    _it = {'Salto con gli Sci': '跳台滑雪', 'Ciclocross': '公路越野', 'Pattinaggio di Figura': '花样滑冰', 'Skeleton': '钢架雪车', 'Passaggi': '过场', 'Snowboard': '单板滑雪', 'Pallavolo: Serie A Femminile': '排球：意甲女排', 'Pallavolo: Serie A Maschile': '排球：意甲男排', 'Nuoto': '游泳', 'Freestyle': '自由式滑雪', 'Bob': '雪车', 'Sollevamento Pesi': '举重', 'Pallanuoto': '水球', 'Sci Alpino: Coppa del Mondo femminile': '高山滑雪：女子世界杯'}
+    _it = {'Salto con gli Sci': '跳台滑雪', 'Ciclocross': '自行车越野赛', 'Pattinaggio di Figura': '花样滑冰', 'Skeleton': '钢架雪车', 'Passaggi': '过场', 'Snowboard': '单板滑雪', 'Pallavolo: Serie A Femminile': '排球：意甲女排', 'Pallavolo: Serie A Maschile': '排球：意甲男排', 'Nuoto': '游泳', 'Freestyle': '自由式滑雪', 'Bob': '雪车', 'Sollevamento Pesi': '举重', 'Pallanuoto': '水球', 'Sci Alpino: Coppa del Mondo femminile': '高山滑雪：女子世界杯'}
     if src.strip() in _it:
         return _it[src.strip()]
     # 网球 Sinner 机翻成「罪人」（2026-12-26 用户截图）；缓存旧译也改回
@@ -1200,6 +1200,38 @@ def fix_terms(src, dst):
         dst = dst.replace('多皮奥', '双打').replace('Doppio', '双打')
     if 'singolare' in low:
         dst = dst.replace('Singolare', '单打')
+    # Cyclo-cross 是自行车越野，用户定词序「世界杯自行车越野赛」
+    # （2026-12-26 TNT 2 截图标题只写「世界杯 直播：越野赛」没自行车）
+    if any(k in low for k in ('cyclo-cross', 'cyclocross', 'ciclocross',
+                              'veldrijden', 'велокросс')):
+        for a, b in (
+            ('世界杯 直播：越野赛', '世界杯直播：自行车越野赛'),
+            ('世界杯 公路越野赛：Coupe du monde', '世界杯自行车越野赛'),
+            ('UCI 自行车越野赛：世界杯', 'UCI 世界杯自行车越野赛'),
+            ('UCI 自行车越野世界杯', 'UCI 世界杯自行车越野赛'),
+            ('UCI 越野世界杯赛', 'UCI 世界杯自行车越野赛'),
+            ('UCI 越野世界杯', 'UCI 世界杯自行车越野赛'),
+            ('UCI 越野赛：世界杯', 'UCI 世界杯自行车越野赛'),
+            ('UCI 越野赛： Coppa del mondo', 'UCI 世界杯自行车越野赛'),
+            ('公路越野世界杯', '世界杯自行车越野赛'),
+            ('自行车越野世界杯', '世界杯自行车越野赛'),
+            ('越野世界杯赛', '世界杯自行车越野赛'),
+            ('越野世界杯', '世界杯自行车越野赛'),
+            ('世界杯 越野赛', '世界杯自行车越野赛'),
+            ('越野赛：Weltcup', '世界杯自行车越野赛'),
+            ('越野赛：Coppa Del Mondo', '世界杯自行车越野赛'),
+            ('越野赛：Világkupa', '世界杯自行车越野赛'),
+            ('越野赛 Кубок мира', '世界杯自行车越野赛'),
+            ('公路越野 Кубок мира', '世界杯自行车越野赛'),
+            ('速度越野赛。 Кубок мира', '世界杯自行车越野赛'),
+            ('公路越野', '自行车越野赛'),
+            ('越野系列赛', '自行车越野系列赛'),
+            ('直播：越野赛', '直播：自行车越野'),
+        ):
+            dst = dst.replace(a, b)
+        if dst.strip() in ('越野赛', '越野'):
+            dst = '自行车越野赛'
+        dst = dst.replace('自行车自行车越野赛', '自行车越野赛')
     if 'court' in low:
         dst = dst.replace('中央法院', '中央球场').replace('法院', '球场')
     # 西语 baloncesto / 英语 basketball 机翻常成「气球」或音译「巴隆塞斯托」
