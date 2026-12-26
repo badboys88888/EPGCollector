@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-26T15:54:47Z",
+ "updated_utc": "2026-12-26T17:09:46Z",
  "channels_total": 704,
  "channels_covered": 524,
- "programmes": 26590,
+ "programmes": 26685,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -13,8 +13,8 @@
   "broadcastatlas": {
    "ok": true,
    "channels": 73,
-   "programmes": 2229,
-   "new_programmes": 1773
+   "programmes": 2180,
+   "new_programmes": 1739
   },
   "extra:airtelxstream.in.xml": {
    "ok": true,
@@ -268,6 +268,12 @@
    "programmes": 351,
    "new_programmes": 323
   },
+  "extra:tvguide.ie.xml": {
+   "ok": true,
+   "channels": 2,
+   "programmes": 116,
+   "new_programmes": 116
+  },
   "extra:tvireland.ie.fb.xml": {
    "ok": true,
    "channels": 3,
@@ -316,17 +322,11 @@
    "programmes": 96,
    "new_programmes": 96
   },
-  "extra:whattowatch.com.fb.xml": {
-   "ok": true,
-   "channels": 2,
-   "programmes": 97,
-   "new_programmes": 95
-  },
   "remap:epgshare-us2": {
    "ok": true,
    "channels": 15,
-   "programmes": 1317,
-   "new_programmes": 1317
+   "programmes": 1314,
+   "new_programmes": 1314
   },
   "remap:kanya-us-remap": {
    "ok": true,
@@ -343,26 +343,26 @@
   "remap:epgshare-us-sports1": {
    "ok": true,
    "channels": 60,
-   "programmes": 1464,
-   "new_programmes": 1464
+   "programmes": 1512,
+   "new_programmes": 1512
   },
   "remap:xmltvfr": {
    "ok": true,
    "channels": 62,
-   "programmes": 3736,
-   "new_programmes": 3731
+   "programmes": 3734,
+   "new_programmes": 3729
   },
   "remap:open-epg-fr": {
    "ok": true,
    "channels": 6,
-   "programmes": 366,
-   "new_programmes": 366
+   "programmes": 476,
+   "new_programmes": 476
   },
   "remap:epgshare-fr1": {
    "ok": true,
    "channels": 1,
-   "programmes": 65,
-   "new_programmes": 65
+   "programmes": 64,
+   "new_programmes": 64
   },
   "remap:epgshare-ae1": {
    "ok": true,
@@ -379,14 +379,14 @@
   "remap:epgshare-it1": {
    "ok": true,
    "channels": 20,
-   "programmes": 1515,
-   "new_programmes": 1462
+   "programmes": 1498,
+   "new_programmes": 1448
   },
   "remap:epgshare-es1": {
    "ok": true,
    "channels": 25,
-   "programmes": 1342,
-   "new_programmes": 1342
+   "programmes": 1329,
+   "new_programmes": 1329
   },
   "remap:epgshare-nl1": {
    "ok": true,
@@ -397,38 +397,38 @@
   "remap:epgshare-uk1": {
    "ok": true,
    "channels": 19,
-   "programmes": 1616,
-   "new_programmes": 1616
+   "programmes": 1598,
+   "new_programmes": 1598
   },
   "remap:iptv-epg-sa": {
    "ok": true,
    "channels": 1,
-   "programmes": 133,
-   "new_programmes": 52
+   "programmes": 152,
+   "new_programmes": 71
   },
   "remap:iptv-epg-om": {
    "ok": true,
    "channels": 1,
-   "programmes": 58,
-   "new_programmes": 58
+   "programmes": 57,
+   "new_programmes": 57
   },
   "remap:iptv-epg-ma": {
    "ok": true,
    "channels": 1,
-   "programmes": 47,
-   "new_programmes": 47
+   "programmes": 60,
+   "new_programmes": 60
   },
   "remap:iptv-epg-hk": {
    "ok": true,
    "channels": 4,
-   "programmes": 542,
-   "new_programmes": 542
+   "programmes": 545,
+   "new_programmes": 545
   },
   "remap:iptv-epg-cl": {
    "ok": true,
    "channels": 1,
-   "programmes": 38,
-   "new_programmes": 38
+   "programmes": 53,
+   "new_programmes": 53
   },
   "remap:epgshare-gr1": {
    "ok": true,
@@ -437,10 +437,10 @@
    "new_programmes": 56
   }
  },
- "new_translated": 1380,
- "marked_live": 139,
- "marked_replay": 4141,
- "cache_size": 16062,
+ "new_translated": 116,
+ "marked_live": 143,
+ "marked_replay": 4177,
+ "cache_size": 16178,
  "missing_channels": [
   "30AGolfKingdom.us@SD",
   "5Gold.il@SD",
