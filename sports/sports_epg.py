@@ -1151,6 +1151,9 @@ def extract_event(orig_title, sub, cat, desc, zh_title):
 
 def fix_terms(src, dst):
     low = src.lower()
+    _it = {'Salto con gli Sci': '跳台滑雪', 'Ciclocross': '公路越野', 'Pattinaggio di Figura': '花样滑冰', 'Skeleton': '钢架雪车', 'Passaggi': '过场', 'Snowboard': '单板滑雪', 'Pallavolo: Serie A Femminile': '排球：意甲女排', 'Pallavolo: Serie A Maschile': '排球：意甲男排', 'Nuoto': '游泳', 'Freestyle': '自由式滑雪', 'Bob': '雪车', 'Sollevamento Pesi': '举重', 'Pallanuoto': '水球', 'Sci Alpino: Coppa del Mondo femminile': '高山滑雪：女子世界杯'}
+    if src.strip() in _it:
+        return _it[src.strip()]
     # 网球 Sinner 机翻成「罪人」（2026-12-26 用户截图）；缓存旧译也改回
     if 'sinner' in low:
         dst = dst.replace('罪人', '辛纳').replace('辛纳辛纳', '辛纳')
