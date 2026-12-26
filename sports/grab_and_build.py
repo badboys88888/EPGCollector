@@ -242,6 +242,63 @@ def grab_starhub(channels_file, out, days):
     return n
 
 
+def grab_tvguide_ie(channels_file, out, days):
+    """tvguide.ie 自抓（Premier Sports 爱尔兰版）：whattowatch 是英国版
+    节目单（西甲亮点），填进 .ie id 与画面（周六15:00英超）对不上，
+    2026-12-27 改爱尔兰站。页面给未来4天，爱尔兰时间（冬令时UTC+0，
+    夏令时UTC+1 用 zoneinfo）。只有开始时间，结束取下一条。"""
+    try:
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo("Europe/Dublin")
+    except Exception:
+        tz = timezone.utc
+    ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "Chrome/120 Safari/537.36")
+    wanted = {}
+    for c in ET.parse(channels_file).getroot():
+        wanted[c.get("site_id")] = c.get("xmltv_id")
+    progs = []
+    for slug, xid in wanted.items():
+        url = f"https://www.tvguide.ie/channel/{slug}/"
+        req = urllib.request.Request(url, headers={"User-Agent": ua})
+        html = urllib.request.urlopen(req, timeout=60).read().decode(
+            "utf-8", "ignore")
+        items = []
+        for day in re.finditer(
+                r'datetime="(\d{4}-\d{2}-\d{2})"(.*?)(?=<section class="channel-day"|</main>)',
+                html, re.S):
+            date, seg = day.group(1), day.group(2)
+            for it in re.finditer(
+                    r'program-time[^>]*>\s*(\d{2}:\d{2})\s*</span>.*?'
+                    r'program-title">([^<]+)</span>', seg, re.S):
+                start = datetime.strptime(
+                    f"{date} {it.group(1)}", "%Y-%m-%d %H:%M").replace(tzinfo=tz)
+                title = it.group(2).strip()
+                if title:
+                    items.append((start, title))
+        items = sorted(set(items))
+        for j, (start, title) in enumerate(items):
+            stop = (items[j + 1][0] if j + 1 < len(items)
+                    else start + timedelta(hours=2))
+            if stop <= start:
+                stop = start + timedelta(hours=1)
+            progs.append((xid, start, stop, title))
+    progs.sort(key=lambda x: (x[0], x[1]))
+    tv = ET.Element("tv")
+    for xid in sorted(set(wanted.values())):
+        ch = ET.SubElement(tv, "channel", {"id": xid})
+        ET.SubElement(ch, "display-name").text = xid
+    for xid, start, stop, title in progs:
+        pe = ET.SubElement(tv, "programme", {
+            "start": start.astimezone(timezone.utc).strftime(
+                "%Y%m%d%H%M%S +0000"),
+            "stop": stop.astimezone(timezone.utc).strftime(
+                "%Y%m%d%H%M%S +0000"),
+            "channel": xid})
+        ET.SubElement(pe, "title").text = title
+    ET.ElementTree(tv).write(out, encoding="utf-8", xml_declaration=True)
+    return len(progs)
+
 def run(cmd, cwd=None, timeout=600):
     print("+", " ".join(cmd), flush=True)
     r = subprocess.run(cmd, cwd=cwd, timeout=timeout)
@@ -277,6 +334,10 @@ def main():
             elif site == "beinsports.com.tr":
                 n_tr = grab_bein_turk(cf, out, DAYS)
                 print(f"beinsports.com.tr custom grab programmes={n_tr}")
+                rc = 0
+            elif site == "tvguide.ie":
+                n_ie = grab_tvguide_ie(cf, out, DAYS)
+                print(f"tvguide.ie custom grab programmes={n_ie}")
                 rc = 0
             elif site == "starhub":
                 n_sh = grab_starhub(cf, out, DAYS)
