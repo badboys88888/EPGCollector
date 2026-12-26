@@ -27,23 +27,47 @@ SEP = "\n@@@\n"
 
 
 def download(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = r.read()
-    if url.endswith(".gz"):
+    # epgshare 等源 urllib 直读会 IncompleteRead（curl 正常）：先 urllib
+    # 重试，失败再 curl 兜底（GitHub runner 与本地都有 curl）
+    last = None
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": UA, "Accept-Encoding": "identity"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                data = r.read()
+            break
+        except Exception as e:
+            last = e
+            time.sleep(2 * (attempt + 1))
+    else:
+        import subprocess
+        r = subprocess.run(["curl", "-sL", "--max-time", "120",
+                            "-A", UA, url], capture_output=True)
+        if r.returncode != 0 or not r.stdout:
+            raise last
+        data = r.stdout
+    if url.endswith(".gz") and data[:2] == b"\x1f\x8b":
         data = gzip.decompress(data)
     return data
 
 
 def parse_guide(data, wanted):
-    """返回 (channel_ids, programmes) 只留 wanted 频道。"""
-    root = ET.fromstring(data)
+    """返回 (channel_ids, programmes) 只留 wanted 频道。
+
+    流式解析：xmltvfr 等源解压后 150MB，整树解析吃 1GB+ 内存。
+    """
+    import io
     chans = set()
     progs = []
-    for ch in root.iter("channel"):
-        if ch.get("id") in wanted:
-            chans.add(ch.get("id"))
-    for p in root.iter("programme"):
+    for _event, p in ET.iterparse(io.BytesIO(data), events=("end",)):
+        if p.tag == "channel":
+            if p.get("id") in wanted:
+                chans.add(p.get("id"))
+            p.clear()
+            continue
+        if p.tag != "programme":
+            continue
         if p.get("channel") in wanted:
             title = p.findtext("title") or ""
             # tvpassport 等源标题是泛称（Baloncesto NBA），对阵在 sub-title
@@ -59,13 +83,18 @@ def parse_guide(data, wanted):
                 m = re.match(r"The (.+?) host the (.+?) in\b", desc.strip())
                 if m:
                     title = f"{title.strip()}: {m.group(2)} vs {m.group(1)}"
+            cats = " / ".join((c.text or "").strip()
+                               for c in p.findall("category") if c.text)
             progs.append({
                 "channel": p.get("channel"),
                 "start": p.get("start"),
                 "stop": p.get("stop"),
                 "title": title.strip(),
                 "desc": desc.strip(),
+                "sub": sub,
+                "cat": cats,
             })
+        p.clear()
     return chans, progs
 
 
@@ -397,6 +426,76 @@ TEAM_GLOSSARY = {
     "Uganda": "乌干达", "Tanzania": "坦桑尼亚",
     "Ivory Coast": "科特迪瓦", "Côte d'Ivoire": "科特迪瓦",
     "Guinea": "几内亚", "Burkina Faso": "布基纳法索",
+    # 网球球员（机翻会把 Sinner 译成「罪人」等，全名+常见姓氏都收）
+    "Jannik Sinner": "辛纳", "Sinner": "辛纳",
+    "Carlos Alcaraz": "阿尔卡拉斯", "Alcaraz": "阿尔卡拉斯",
+    "Novak Djokovic": "德约科维奇", "Djokovic": "德约科维奇",
+    "Rafael Nadal": "纳达尔", "Nadal": "纳达尔",
+    "Roger Federer": "费德勒", "Federer": "费德勒",
+    "Daniil Medvedev": "梅德韦杰夫", "Medvedev": "梅德韦杰夫",
+    "Alexander Zverev": "兹维列夫", "Zverev": "兹维列夫",
+    "Andrey Rublev": "卢布列夫", "Rublev": "卢布列夫",
+    "Taylor Fritz": "弗里茨", "Fritz": "弗里茨", "Casper Ruud": "鲁德", "Ruud": "鲁德",
+    "Stefanos Tsitsipas": "西西帕斯", "Tsitsipas": "西西帕斯",
+    "Matteo Berrettini": "贝雷蒂尼", "Berrettini": "贝雷蒂尼",
+    "Lorenzo Musetti": "穆塞蒂", "Musetti": "穆塞蒂",
+    "Holger Rune": "鲁内", "Alex de Minaur": "德米纳尔",
+    "De Minaur": "德米纳尔", "Grigor Dimitrov": "迪米特洛夫",
+    "Dimitrov": "迪米特洛夫", "Hubert Hurkacz": "胡尔卡奇",
+    "Hurkacz": "胡尔卡奇", "Tommy Paul": "汤米·保罗",
+    "Ben Shelton": "谢尔顿", "Shelton": "谢尔顿",
+    "Frances Tiafoe": "蒂亚福", "Tiafoe": "蒂亚福",
+    "Jack Draper": "德雷珀", "Draper": "德雷珀",
+    "Felix Auger-Aliassime": "阿利亚西姆", "Auger-Aliassime": "阿利亚西姆",
+    "Félix Auger-Aliassime": "阿利亚西姆",
+    "Ugo Humbert": "安贝尔", "Humbert": "安贝尔",
+    "Karen Khachanov": "卡恰诺夫", "Khachanov": "卡恰诺夫",
+    "Jiri Lehecka": "莱赫奇卡", "Lehecka": "莱赫奇卡",
+    "Alejandro Davidovich Fokina": "达维多维奇·福基纳",
+    "Davidovich Fokina": "达维多维奇·福基纳",
+    "Flavio Cobolli": "科博利", "Cobolli": "科博利",
+    "Luciano Darderi": "达尔代里", "Darderi": "达尔代里",
+    "Joao Fonseca": "丰塞卡", "Fonseca": "丰塞卡",
+    "Jakub Mensik": "门希克", "Mensik": "门希克",
+    "Learner Tien": "勒纳·田", "Jenson Brooksby": "布鲁克斯比",
+    "Cameron Norrie": "诺里", "Norrie": "诺里",
+    "Denis Shapovalov": "沙波瓦洛夫", "Shapovalov": "沙波瓦洛夫",
+    "Sebastian Korda": "科达", "Korda": "科达",
+    "Arthur Fils": "菲斯", "Giovanni Mpetshi Perricard": "佩里卡尔",
+    "Mpetshi Perricard": "佩里卡尔", "Alexei Popyrin": "波普林",
+    "Popyrin": "波普林", "Brandon Nakashima": "中岛布兰登",
+    "Nakashima": "中岛布兰登", "Tomas Machac": "马哈奇",
+    "Machac": "马哈奇", "Tallon Griekspoor": "格里克斯普尔",
+    "Griekspoor": "格里克斯普尔", "Alexander Bublik": "布勃利克",
+    "Bublik": "布勃利克", "Jan-Lennard Struff": "施特鲁夫",
+    "Struff": "施特鲁夫", "Miomir Kecmanovic": "凯茨马诺维奇",
+    "Kecmanovic": "凯茨马诺维奇", "Marcos Giron": "吉隆",
+    "Giron": "吉隆", "Nuno Borges": "博尔热斯", "Borges": "博尔热斯",
+    "Zhang Zhizhen": "张之臻", "Shang Juncheng": "商竣程",
+    "Bu Yunchaokete": "布云朝克特",
+    "Aryna Sabalenka": "萨巴伦卡", "Sabalenka": "萨巴伦卡",
+    "Iga Swiatek": "斯瓦泰克", "Swiatek": "斯瓦泰克",
+    "Coco Gauff": "高芙", "Gauff": "高芙",
+    "Elena Rybakina": "莱巴金娜", "Rybakina": "莱巴金娜",
+    "Jessica Pegula": "佩古拉", "Pegula": "佩古拉",
+    "Jasmine Paolini": "保利尼", "Paolini": "保利尼",
+    "Mirra Andreeva": "安德烈耶娃", "Andreeva": "安德烈耶娃",
+    "Qinwen Zheng": "郑钦文", "Zheng Qinwen": "郑钦文",
+    "Naomi Osaka": "大坂直美", "Osaka": "大坂直美",
+    "Emma Raducanu": "拉杜卡努", "Raducanu": "拉杜卡努",
+    "Madison Keys": "凯斯", "Amanda Anisimova": "阿尼西莫娃",
+    "Anisimova": "阿尼西莫娃", "Elina Svitolina": "斯维托丽娜",
+    "Svitolina": "斯维托丽娜", "Ons Jabeur": "贾贝乌尔",
+    "Jabeur": "贾贝乌尔", "Barbora Krejcikova": "克雷吉茨科娃",
+    "Krejcikova": "克雷吉茨科娃", "Daria Kasatkina": "卡萨金娜",
+    "Kasatkina": "卡萨金娜", "Beatriz Haddad Maia": "玛雅",
+    "Haddad Maia": "玛雅", "Leylah Fernandez": "费尔南德斯",
+    "Paula Badosa": "巴多萨", "Badosa": "巴多萨",
+    "Donna Vekic": "维基奇", "Vekic": "维基奇",
+    "Marta Kostyuk": "科斯秋克", "Kostyuk": "科斯秋克",
+    "Xinyu Wang": "王欣瑜", "Wang Xinyu": "王欣瑜",
+    "Yuan Yue": "袁悦", "Wang Yafan": "王雅繁",
+    "Wang Xiyu": "王曦雨", "Zhu Lin": "朱琳",
 }
 # 球队简称：电视转播记分牌左上角那种缩写，输出为「中文名(简称)」，
 # 方便对着画面对号。只收能确定的，拿不准的不加；联赛/赛事名不加。
@@ -888,8 +987,175 @@ def apply_glossary(text):
 
 
 
+# 中文后保留英文原文（2026-12-26 用户定：辛纳(Sinner)—贝雷蒂尼
+# (Berrettini)，防机翻笑话）。联赛/赛事名不带原文（太长且无歧义），
+# 队名已有简称括号的（曼城(MCI)）不重复带，标题总长封顶防 APTV 截断。
+_NO_ORIG = {
+    "AFC Champions League Elite", "AFC Champions League Two",
+    "AFC Champions League", "English Premier League", "Premier League",
+    "UEFA Champions League", "Champions League", "UEFA Europa League",
+    "Europa League", "UEFA Conference League", "Conference League",
+    "French Cup", "Coupe de France", "LaLiga", "La Liga", "Ligue 1",
+    "Serie A", "Bundesliga", "Saudi Pro League", "Turkish Super League",
+    "Super Lig", "Süper Lig", "TFF 1.Lig", "Tff 1.lig",
+    "Maç Özetleri", "Haftanın Golleri", "Maç Önü", "Maç Sonu",
+    "İlk Yarının Ardından", "Coupe De France", "PSG", "USA",
+}
+# 网球全名只带姓氏原文，标题不至于过长
+_ORIG_SHORT = {
+    "Jannik Sinner": "Sinner", "Carlos Alcaraz": "Alcaraz",
+    "Novak Djokovic": "Djokovic", "Rafael Nadal": "Nadal",
+    "Roger Federer": "Federer", "Daniil Medvedev": "Medvedev",
+    "Alexander Zverev": "Zverev", "Andrey Rublev": "Rublev",
+    "Taylor Fritz": "Fritz", "Casper Ruud": "Ruud",
+    "Stefanos Tsitsipas": "Tsitsipas", "Matteo Berrettini": "Berrettini",
+    "Lorenzo Musetti": "Musetti", "Holger Rune": "Rune",
+    "Alex de Minaur": "De Minaur", "Grigor Dimitrov": "Dimitrov",
+    "Hubert Hurkacz": "Hurkacz", "Ben Shelton": "Shelton",
+    "Frances Tiafoe": "Tiafoe", "Jack Draper": "Draper",
+    "Felix Auger-Aliassime": "Auger-Aliassime",
+    "Félix Auger-Aliassime": "Auger-Aliassime",
+    "Ugo Humbert": "Humbert", "Karen Khachanov": "Khachanov",
+    "Jiri Lehecka": "Lehecka", "Flavio Cobolli": "Cobolli",
+    "Luciano Darderi": "Darderi", "Joao Fonseca": "Fonseca",
+    "Jakub Mensik": "Mensik", "Cameron Norrie": "Norrie",
+    "Denis Shapovalov": "Shapovalov", "Sebastian Korda": "Korda",
+    "Alexei Popyrin": "Popyrin", "Brandon Nakashima": "Nakashima",
+    "Tomas Machac": "Machac", "Alexander Bublik": "Bublik",
+    "Jan-Lennard Struff": "Struff", "Miomir Kecmanovic": "Kecmanovic",
+    "Marcos Giron": "Giron", "Nuno Borges": "Borges",
+    "Aryna Sabalenka": "Sabalenka", "Iga Swiatek": "Swiatek",
+    "Coco Gauff": "Gauff", "Elena Rybakina": "Rybakina",
+    "Jessica Pegula": "Pegula", "Jasmine Paolini": "Paolini",
+    "Mirra Andreeva": "Andreeva", "Naomi Osaka": "Osaka",
+    "Emma Raducanu": "Raducanu", "Madison Keys": "Keys",
+    "Amanda Anisimova": "Anisimova", "Elina Svitolina": "Svitolina",
+    "Ons Jabeur": "Jabeur", "Barbora Krejcikova": "Krejcikova",
+    "Daria Kasatkina": "Kasatkina", "Paula Badosa": "Badosa",
+    "Donna Vekic": "Vekic", "Marta Kostyuk": "Kostyuk",
+}
+_GLOSSARY_KEYS_BY_LEN = sorted(TEAM_GLOSSARY, key=len, reverse=True)
+
+
+def annotate_original(src, dst):
+    """dst 中文译名后补 (英文原文)：原文里有的术语表人名/队名，
+    译文里出现对应中文且后面没括号时补。最多 4 个、总长封顶。"""
+    if not src or not dst or len(dst) > 80:
+        return dst
+    picks, used_zh, spans = [], set(), []
+    for key in _GLOSSARY_KEYS_BY_LEN:
+        if len(picks) >= 4:
+            break
+        if key in _NO_ORIG or len(key) < 3:
+            continue
+        zh = TEAM_GLOSSARY[key]
+        if zh in used_zh or zh not in dst:
+            continue
+        if not re.search(r"(?<![A-Za-zÀ-ÿ])" + re.escape(key) +
+                         r"(?![A-Za-zÀ-ÿ])", src):
+            continue
+        pos = dst.find(zh)
+        end = pos + len(zh)
+        if end < len(dst) and dst[end] in "(（":
+            used_zh.add(zh)
+            continue  # 已有简称/原文括号，不重复带
+        if any(pos < e and end > s for s, e in spans):
+            continue
+        orig = _ORIG_SHORT.get(key, key)
+        if len(dst) + sum(len(o) + 2 for _, o in picks) + len(orig) + 2 > 72:
+            continue
+        picks.append((end, orig))
+        spans.append((pos, end))
+        used_zh.add(zh)
+    for end, orig in sorted(picks, reverse=True):
+        dst = dst[:end] + "(" + orig + ")" + dst[end:]
+    return dst
+
+
+# 赛事名提取（2026-12-26 用户定：标题带赛事名，如【重播】温网
+# 辛纳(Sinner)—贝雷蒂尼）。只从源标题/副标题/分类/简介里真有的
+# 赛事名提取，没有的不编。顺序：具体赛事在前，泛称在后。
+_EVENT_PATTERNS = [
+    (r"roland[\s-]*garros|french open|internationaux de france", "法网"),
+    (r"wimbledon", "温网"),
+    (r"australian open", "澳网"),
+    (r"us open|u\.s\. open", "美网"),
+    (r"davis cup", "戴维斯杯"),
+    (r"billie jean king cup|fed cup", "比利·简·金杯"),
+    (r"atp finals|nitto atp", "ATP年终总决赛"),
+    (r"wta finals", "WTA年终总决赛"),
+    (r"masters 1000|atp masters|atp 1000", "ATP大师赛"),
+    (r"indian wells", "印第安维尔斯大师赛"),
+    (r"miami open", "迈阿密公开赛"),
+    (r"monte[\s-]*carlo", "蒙特卡洛大师赛"),
+    (r"madrid open|mutua madrid", "马德里公开赛"),
+    (r"italian open|internazionali bnl|atp roma|atp 1000 roma", "罗马大师赛"),
+    (r"cincinnati open", "辛辛那提公开赛"),
+    (r"shanghai masters", "上海大师赛"),
+    (r"paris masters|rolex paris", "巴黎大师赛"),
+    (r"atp 500", "ATP500"), (r"atp 250", "ATP250"),
+    (r"wta 1000", "WTA1000"), (r"wta 500", "WTA500"),
+    (r"formula 1|\bf1\b|grand prix", "F1大奖赛"),
+    (r"motogp", "MotoGP"), (r"moto2", "Moto2"), (r"moto3", "Moto3"),
+    (r"world superbike|wsbk", "世界超级摩托车锦标赛"),
+    (r"\bwrc\b|world rally", "WRC拉力赛"),
+    (r"nascar", "NASCAR"), (r"indycar", "IndyCar"),
+    (r"champions league|ligue des champions|champions-league", "欧冠"),
+    (r"europa league|ligue europa", "欧联杯"),
+    (r"conference league", "欧协联"),
+    (r"premier league", "英超"),
+    (r"la ?liga", "西甲"), (r"serie a", "意甲"),
+    (r"bundesliga", "德甲"), (r"ligue 1", "法甲"),
+    (r"coupe de france|french cup", "法国杯"),
+    (r"fa cup", "足总杯"), (r"copa del rey", "国王杯"),
+    (r"coppa italia", "意大利杯"), (r"dfb[\s-]*pokal", "德国杯"),
+    (r"world cup|coupe du monde", "世界杯"),
+    (r"european championship|euro 20\d\d|championnat d'europe", "欧洲杯"),
+    (r"copa am[eé]rica", "美洲杯"),
+    (r"africa cup of nations|can 20\d\d", "非洲杯"),
+    (r"afc champions|asian champions", "亚冠"),
+    (r"libertadores", "解放者杯"), (r"sudamericana", "南美杯"),
+    (r"\bnba\b", "NBA"), (r"\bnfl\b", "NFL"), (r"\bnhl\b", "NHL"),
+    (r"\bmlb\b", "MLB"), (r"\bufc\b", "UFC"),
+    (r"super bowl", "超级碗"),
+    (r"six nations", "六国橄榄球锦标赛"),
+    (r"rugby world cup", "橄榄球世界杯"),
+    (r"the masters|masters tournament", "美国大师赛高尔夫"),
+    (r"pga tour", "PGA巡回赛"), (r"dp world tour|european tour", "DP世界巡回赛"),
+    (r"ryder cup", "莱德杯"),
+    (r"tour de france", "环法自行车赛"),
+    (r"giro d'italia", "环意自行车赛"),
+    (r"vuelta", "环西自行车赛"),
+    (r"olympic|jeux olympiques", "奥运会"),
+    (r"atp\b", "ATP网球"), (r"wta\b", "WTA网球"),
+]
+_EVENT_RES = [(re.compile(rx, re.I), zh) for rx, zh in _EVENT_PATTERNS]
+
+
+def extract_event(orig_title, sub, cat, desc, zh_title):
+    """源文本里真有赛事名且译文标题还没带时返回中文赛事名，否则 ''。"""
+    for text in (cat or "", orig_title or "", sub or "", desc or ""):
+        if not text:
+            continue
+        for rx, zh in _EVENT_RES:
+            if rx.search(text):
+                if zh in (zh_title or ""):
+                    return ""
+                # 泛称 ATP/WTA 只在对阵标题时才加，避免新闻节目乱加
+                if zh in ("ATP网球", "WTA网球") and not re.search(
+                        r"对阵|—|–|\bvs\b", (zh_title or "") + (orig_title or ""), re.I):
+                    continue
+                return zh
+    return ""
+
+
 def fix_terms(src, dst):
     low = src.lower()
+    # 网球 Sinner 机翻成「罪人」（2026-12-26 用户截图）；缓存旧译也改回
+    if 'sinner' in low:
+        dst = dst.replace('罪人', '辛纳').replace('辛纳辛纳', '辛纳')
+    if 'ruud' in low:
+        dst = dst.replace('路德', '鲁德')
     if 'court' in low:
         dst = dst.replace('中央法院', '中央球场').replace('法院', '球场')
     # 西语 baloncesto / 英语 basketball 机翻常成「气球」或音译「巴隆塞斯托」
@@ -900,7 +1166,7 @@ def fix_terms(src, dst):
     # 西语 balón 是球不是气球：节目名 Balón Dividido 机翻「分裂气球」
     if 'balón' in low or 'balon' in low:
         dst = dst.replace('分裂气球', '争球').replace('气球', '球')
-    return apply_glossary(dst)
+    return annotate_original(src, apply_glossary(dst))
 
 
 def translate_batch(texts, cache):
@@ -1007,14 +1273,14 @@ def _parse_xmltv_time(s):
 
 def _matchup_key(title):
     """对阵双方（无序）作键；不是对阵标题返回 None。"""
-    t = re.sub(r"\([A-Z0-9]{2,4}\)", "", title or "")
+    t = re.sub(r"\([^)]*\)", "", title or "")  # 简称/原文括号不进对阵键
     if "对阵" in t:
         a, b = t.split("对阵", 1)
         a = re.split(r"[：:|-]", a)[-1].strip()
         b = re.split(r"\s+-\s+|[（(]", b)[0].strip()
         pair = (a, b)
     else:
-        m = re.match(r"^([^-–]{2,30})\s+[-–]\s+([^-–]{2,30})$", t.strip())
+        m = re.match(r"^([^-–—]{2,30})\s*[-–—]{1,2}\s*([^-–—]{2,30})$", t.strip())
         if not m:
             m = re.match(r"^(.{2,30}?)\s+v\s+(.{2,30})$", t.strip())
         if not m:
@@ -1036,7 +1302,8 @@ def mark_live_replay(items):
         p["_dur"] = ((p["_stop"] - p["_start"]) / 60
                      if p["_start"] is not None and p["_stop"] is not None
                      else None)
-        p["_mu"] = _matchup_key(p["title"])
+        p["_mu"] = (None if p["title"].startswith("下一场：")
+                    else _matchup_key(p["title"]))
         p["_mark"] = None
 
     # 同一对阵按开始时间分桶：与桶首相差 ≤75 分钟算同一时段
@@ -1073,6 +1340,8 @@ def mark_live_replay(items):
     live_n = replay_n = 0
     for p in items:
         title, desc = p["title"], (p.get("desc") or "").strip()
+        if title.startswith("下一场："):
+            continue  # 球队 feed 占位块，不标直播/重播
         explicit_live = (
             "直播" in title and not _LIVE_EXCLUDE_RE.search(title)
             and not _REPLAY_WORD_RE.search(title)
@@ -1086,6 +1355,13 @@ def mark_live_replay(items):
         if p["_mark"] == "live" or explicit_live or desc_live:
             p["_mark"] = "live"
         elif _REPLAY_WORD_RE.search(title):
+            p["_mark"] = "replay"
+        elif (p.get("_event") and (p["_mu"] or "对阵" in title
+                                   or "—" in title or "–" in title)
+              and p["_start"] is not None
+              and p["_start"] < time.time() - 3 * 3600):
+            # 赛事对阵已过时段且没明写直播的默认重播（网球旧赛漏标教训）；
+            # 未来/正在播的不标，避免把待播直播误标重播
             p["_mark"] = "replay"
         elif p["_mu"] and p["_dur"] is not None and p["_dur"] < 60:
             p["_mark"] = "replay"
@@ -1110,8 +1386,29 @@ def mark_live_replay(items):
     return live_n, replay_n
 
 
+def _load_panel_map():
+    """panel 订阅扩充映射（panel_epg_map.json，可缺省）。
+
+    channels: 额外想要的频道 [{id,name}]（并入 channels.json 的 wanted）
+    remap_sources: [{name,url,map:{源id:目标id},days}] 现成 XMLTV 源
+      按映射表过滤+改 id 后并入；days 为保留窗口（今起 N 天，默认 4），
+      防球队占位/9 天节目撑爆翻译与成品。panel_bindings 只给
+      panel 订阅 update.py 用，管线不读。
+    """
+    path = os.path.join(BASE, "panel_epg_map.json")
+    if not os.path.exists(path):
+        return {"channels": [], "remap_sources": []}
+    return json.load(open(path, encoding="utf-8"))
+
+
 def main():
     channels = json.load(open(os.path.join(BASE, "channels.json"), encoding="utf-8"))
+    panel_map = _load_panel_map()
+    known = {c["id"] for c in channels}
+    for c in panel_map.get("channels", []):
+        if c["id"] not in known:
+            channels.append(c)
+            known.add(c["id"])
     wanted = {c["id"] for c in channels}
     name_of = {c["id"]: c["name"] for c in channels}
 
@@ -1147,6 +1444,43 @@ def main():
                             "programmes": len(progs), "new_programmes": new}
         print(name, per_source[name])
 
+    # panel 扩充源：现成 XMLTV 按映射表改 id 并入（优先级低于 extra 抓取，
+    # 高于 kanya/broadcastatlas，见 _prio）。窗口过滤防占位节目灌爆。
+    now_epoch = time.time()
+    for spec in panel_map.get("remap_sources", []):
+        name = "remap:" + spec["name"]
+        id_map = {k: v for k, v in spec["map"].items() if v in wanted}
+        days = spec.get("days", 4)
+        try:
+            data = download(spec["url"])
+            chans, progs = parse_guide(data, set(id_map))
+        except Exception as e:
+            per_source[name] = {"ok": False, "error": str(e)[:200]}
+            print(name, "FAILED", e)
+            continue
+        new = kept = 0
+        for p in progs:
+            start = _parse_xmltv_time(p.get("start"))
+            if start is not None and not (
+                    now_epoch - 36 * 3600 <= start <= now_epoch + days * 86400):
+                continue
+            p["channel"] = id_map[p["channel"]]
+            # 球队 feed 占位块模板中文化，不送机翻、不标直播
+            m = re.match(r"^Next game:\s*(.+?)\s+at\s+(.+?)\s+at\s+.*$",
+                         p["title"])
+            if m:
+                p["title"] = f"下一场：{m.group(1)} 对阵 {m.group(2)}"
+                p["desc"] = ""
+            kept += 1
+            key = (p["channel"], p["start"], p["stop"], p["title"])
+            if key not in all_progs:
+                p["source"] = name
+                all_progs[key] = p
+                new += 1
+        per_source[name] = {"ok": True, "channels": len({id_map[c] for c in chans}),
+                            "programmes": kept, "new_programmes": new}
+        print(name, per_source[name])
+
     # 同台重叠去重：按来源优先级（bein.com 官方优先）再按开始时间，
     # 与已保留节目时间重叠的丢弃，避免 APTV 显示错位/重复节目。
     def _prio(p):
@@ -1155,7 +1489,9 @@ def main():
             return 0
         if src.startswith("extra:"):
             return 1
-        return 2
+        if src.startswith("remap:"):
+            return 2
+        return 3
 
     ordered = sorted(all_progs.values(),
                      key=lambda p: (p["channel"], _prio(p), p["start"] or ""))
@@ -1183,11 +1519,23 @@ def main():
     print(f"translated new={new_translated} cache={len(cache)}")
 
     # 翻译后统一判定直播/重播并加标题前缀
+    event_n = 0
     for p in progs:
         # 缓存命中也过 fix_terms，旧缓存里的机翻笑话（如气球对决）自动修正
+        orig_title, orig_desc = p["title"], p["desc"]
         p["title"] = fix_terms(p["title"], cache.get(p["title"], p["title"]))
         p["desc"] = fix_terms(p["desc"], cache.get(p["desc"], p["desc"])) if p["desc"] else ""
+        # 赛事名提到标题前（源里真有才加，没有不编）
+        ev = extract_event(orig_title, p.get("sub", ""), p.get("cat", ""),
+                           orig_desc, p["title"])
+        p["_event"] = ev
+        if ev:
+            p["title"] = ev + " " + p["title"]
+            event_n += 1
+    print(f"event prefix added={event_n}")
     live_n, replay_n = mark_live_replay(progs)
+    for p in progs:
+        p.pop("_event", None); p.pop("sub", None); p.pop("cat", None)
     print(f"marked live={live_n} replay={replay_n}")
 
     tv = ET.Element("tv", {"generator-info-name": "sports-epg-zh"})
