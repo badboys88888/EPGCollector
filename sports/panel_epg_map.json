@@ -258,12 +258,20 @@
    "name": "Dubai Sports 2 AR"
   },
   {
+   "id": "ESPN.us@HD",
+   "name": "ESPN 1 US"
+  },
+  {
    "id": "ESPN1.nl",
    "name": "ESPN 1 NL"
   },
   {
    "id": "ESPN2.nl",
    "name": "ESPN 2 NL"
+  },
+  {
+   "id": "ESPN2.us@HD",
+   "name": "ESPN 2 US"
   },
   {
    "id": "ESPN3.nl",
@@ -1286,6 +1294,10 @@
    "name": "Esports1 DE"
   },
   {
+   "id": "nowSports1.hk",
+   "name": "Now Sports 631 HK"
+  },
+  {
    "id": "nowSports3.hk@SD",
    "name": "Now Sports TV 3 HK"
   },
@@ -1327,7 +1339,9 @@
    "map": {
     "682e43b21295f98347710917": "AllWomensSportsNetwork.us@SD",
     "6373bfe48e2036e4410ddb82": "DiscoveryTurboTV.us@SD",
-    "6792c30abc03978b9b8bb832": "TheNBAChannel.us@SD"
+    "6792c30abc03978b9b8bb832": "TheNBAChannel.us@SD",
+    "ESPN.us@SD": "ESPN.us@HD",
+    "ESPN2.us@SD": "ESPN2.us@HD"
    },
    "days": 4
   },
@@ -1688,7 +1702,8 @@
    "map": {
     "NowSports3.hk": "nowSports3.hk@SD",
     "NowSports5.hk": "nowSports5.hk@SD",
-    "NowSports6.hk": "nowSports6.hk@SD"
+    "NowSports6.hk": "nowSports6.hk@SD",
+    "NowSports1.hk": "nowSports1.hk"
    },
    "days": 4
   },
@@ -2132,6 +2147,9 @@
   "M. Liga DE Campeones 9 ES": "MLigaCampeones9.es@SD",
   "M. Liga DE Campeones 10 ES": "MLigaCampeones10.es@SD",
   "M. Liga DE Campeones 11 ES": "MLigaCampeones11.es@SD",
-  "M. Liga DE Campeones 12 ES": "MLigaCampeones12.es@SD"
+  "M. Liga DE Campeones 12 ES": "MLigaCampeones12.es@SD",
+  "Sky Sport 251 DE": "",
+  "Sky Sport 256 DE": "",
+  "Now Sports 631 HK": "nowSports1.hk"
  }
 }
