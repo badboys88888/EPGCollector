@@ -1050,8 +1050,8 @@
    "name": "Sky Sport MotoGP IT"
   },
   {
-   "id": "SkySportNBA.it",
-   "name": "Sky Sport NBA IT"
+   "id": "SkySportBasket.it@SD",
+   "name": "Sky Sport Basket"
   },
   {
    "id": "SkySportNews.de@HD",
@@ -1595,7 +1595,7 @@
     "Sky.Sport.Uno.it": "SkySportUno.it@SD",
     "Sky.Sport.Tennis.it": "SkySportTennis.it@SD",
     "Sky.Sport.MotoGP.it": "SkySportMotoGP.it@SD",
-    "Sky.Sport.NBA.it": "SkySportNBA.it",
+    "Sky.Sport.NBA.it": "SkySportBasket.it@SD",
     "SuperTennis.HD.it": "SuperTennis.it",
     "ACI.Sport.Tv.it": "ACISportTV.it",
     "Horse.TV.HD.it": "ClassHorseTV.it",
@@ -2022,7 +2022,7 @@
   "Sky Sport Golf IT": "SkySportGolf.it@SD",
   "Sky Sport Mix DE": "SkySportMix.de@HD",
   "Sky Sport MotoGP IT": "SkySportMotoGP.it@SD",
-  "Sky Sport NBA IT": "SkySportNBA.it",
+  "Sky Sport NBA IT": "SkySportBasket.it@SD",
   "Sky Sport News DE": "SkySportNews.de@HD",
   "Sky Sport Premier League DE": "SkySportPremierLeague.de@HD",
   "Sky Sport Tennis DE": "SkySportTennis.de@HD",
