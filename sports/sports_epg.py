@@ -83,6 +83,24 @@ def parse_guide(data, wanted):
                 m = re.match(r"The (.+?) host the (.+?) in\b", desc.strip())
                 if m:
                     title = f"{title.strip()}: {m.group(2)} vs {m.group(1)}"
+            # TNT 等源标题是泛称（Live Premier League / Live A-League），
+            # 对阵在简介开头「Aston Villa v Leeds United (kick-off ...)」，
+            # 不拼进标题用户看不出打谁。只对泛称赛事标题拼，杂志/新闻不拼
+            if not re.search(r"\bvs?\.?\b|对阵", title) and re.search(
+                    r"^(Live\b|Live:|Coverage\b)|League|Premiership|"
+                    r"Championship|Gallagher PREM|Test Cricket|"
+                    r"\b(NBA|NFL|NHL|MLB|UFC|SPFL)\b|Serie A|Bundesliga|"
+                    r"Ligue 1|LaLiga|Premier League|A-League",
+                    title.strip()):
+                m = re.match(
+                    r"(?:Coverage of )?(?:The )?(.{2,40}?) (?:v|vs\.?) "
+                    r"(.{2,40}?)(?: \(kick-off| \(| – | - |\.|,|$)",
+                    desc.strip())
+                if m and not re.search(
+                        r"\b(the|a|an|in|at|from|with|and)\b.*\b(the|in|at)\b",
+                        m.group(1), re.I):
+                    title = (f"{title.strip()}: {m.group(1).strip()} vs "
+                             f"{m.group(2).strip()}")
             cats = " / ".join((c.text or "").strip()
                                for c in p.findall("category") if c.text)
             progs.append({
