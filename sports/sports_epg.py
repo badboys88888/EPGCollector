@@ -1084,7 +1084,8 @@ _EVENT_PATTERNS = [
     (r"billie jean king cup|fed cup", "比利·简·金杯"),
     (r"atp finals|nitto atp", "ATP年终总决赛"),
     (r"wta finals", "WTA年终总决赛"),
-    (r"masters 1000|atp masters|atp 1000", "ATP大师赛"),
+    # 具体大师赛站名必须排在泛称 masters 1000 前，否则简介
+    # 「ATP 1000 Roma」先命中泛称、罗马大师赛永远提取不到
     (r"indian wells", "印第安维尔斯大师赛"),
     (r"miami open", "迈阿密公开赛"),
     (r"monte[\s-]*carlo", "蒙特卡洛大师赛"),
@@ -1092,7 +1093,8 @@ _EVENT_PATTERNS = [
     (r"italian open|internazionali bnl|atp roma|atp 1000 roma", "罗马大师赛"),
     (r"cincinnati open", "辛辛那提公开赛"),
     (r"shanghai masters", "上海大师赛"),
-    (r"paris masters|rolex paris", "巴黎大师赛"),
+    (r"paris masters|rolex paris|atp 1000 parigi|parigi-bercy", "巴黎大师赛"),
+    (r"masters 1000|atp masters|atp 1000", "ATP大师赛"),
     (r"atp 500", "ATP500"), (r"atp 250", "ATP250"),
     (r"wta 1000", "WTA1000"), (r"wta 500", "WTA500"),
     (r"formula 1|\bf1\b|grand prix", "F1大奖赛"),
