@@ -1368,6 +1368,382 @@
   {
    "id": "SkySportsNFL.gb@SD",
    "name": "Sky Sports NFL"
+  },
+  {
+   "id": "Eurosport2.cz@SD",
+   "name": "Eurosport 2"
+  },
+  {
+   "id": "Eurosport1.dk@SD",
+   "name": "Eurosport 1"
+  },
+  {
+   "id": "Eurosport2.dk@SD",
+   "name": "Eurosport 2"
+  },
+  {
+   "id": "Eurosport1.tr@SD",
+   "name": "Eurosport 1"
+  },
+  {
+   "id": "FoxSports503.au@SD",
+   "name": "Fox Sports 503"
+  },
+  {
+   "id": "FoxSports505.au@SD",
+   "name": "Fox Sports 505"
+  },
+  {
+   "id": "HubSports1.sg@SD",
+   "name": "Hub Sports 1"
+  },
+  {
+   "id": "HubSports2.sg@SD",
+   "name": "Hub Sports 2"
+  },
+  {
+   "id": "HubSports3.sg@SD",
+   "name": "Hub Sports 3"
+  },
+  {
+   "id": "HubSports4.sg@SD",
+   "name": "Hub Sports 4"
+  },
+  {
+   "id": "SportTV1.pt@SD",
+   "name": "Sport TV 1"
+  },
+  {
+   "id": "SportTV2.pt@SD",
+   "name": "Sport TV 2"
+  },
+  {
+   "id": "SportTV3.pt@SD",
+   "name": "Sport TV 3"
+  },
+  {
+   "id": "SportTV4.pt@SD",
+   "name": "Sport TV 4"
+  },
+  {
+   "id": "SportTV5.pt@SD",
+   "name": "Sport TV 5"
+  },
+  {
+   "id": "SportTV6.pt@SD",
+   "name": "Sport TV 6"
+  },
+  {
+   "id": "SportTV7.pt@SD",
+   "name": "Sport TV 7"
+  },
+  {
+   "id": "SportTV.pt@SD",
+   "name": "Sport Tv+"
+  },
+  {
+   "id": "SportingTV.pt@SD",
+   "name": "Sporting TV"
+  },
+  {
+   "id": "TSN1.ca@SD",
+   "name": "TSN 1"
+  },
+  {
+   "id": "TSN2.ca@SD",
+   "name": "TSN 2"
+  },
+  {
+   "id": "TSN3.ca@SD",
+   "name": "TSN 3"
+  },
+  {
+   "id": "TSN5.ca@SD",
+   "name": "TSN 5"
+  },
+  {
+   "id": "Sportsnet360.ca@SD",
+   "name": "Sportsnet 360"
+  },
+  {
+   "id": "SportsnetEast.ca@SD",
+   "name": "Sportsnet East"
+  },
+  {
+   "id": "SportsnetOne.ca@SD",
+   "name": "Sportsnet One"
+  },
+  {
+   "id": "SportsnetOntario.ca@SD",
+   "name": "Sportsnet Ontario"
+  },
+  {
+   "id": "SportsnetPacific.ca@SD",
+   "name": "Sportsnet Pacific"
+  },
+  {
+   "id": "SportsnetWest.ca@SD",
+   "name": "Sportsnet West"
+  },
+  {
+   "id": "SportsnetWorld.ca@SD",
+   "name": "Sportsnet World"
+  },
+  {
+   "id": "NovaSport2.cz@SD",
+   "name": "Nova Sport 2"
+  },
+  {
+   "id": "NovaSport3.cz@SD",
+   "name": "Nova Sport 3"
+  },
+  {
+   "id": "NovaSport4.cz@SD",
+   "name": "Nova Sport 4"
+  },
+  {
+   "id": "NovaSport5.cz@SD",
+   "name": "Nova Sport 5"
+  },
+  {
+   "id": "NovaSport6.cz@SD",
+   "name": "Nova Sport 6"
+  },
+  {
+   "id": "NovaSports1.gr@SD",
+   "name": "Nova Sports 1"
+  },
+  {
+   "id": "NovaSports3.gr@SD",
+   "name": "Nova Sports 3"
+  },
+  {
+   "id": "NovaSports4.gr@SD",
+   "name": "Nova Sports 4"
+  },
+  {
+   "id": "ArenaSport1.hr@SD",
+   "name": "Arena Sport 1"
+  },
+  {
+   "id": "ArenaSport1.rs@SD",
+   "name": "Arena Sport 1"
+  },
+  {
+   "id": "ArenaSport2.rs@SD",
+   "name": "Arena Sport 2"
+  },
+  {
+   "id": "ArenaSport3.rs@SD",
+   "name": "Arena Sport 3"
+  },
+  {
+   "id": "ArenaSport4.rs@SD",
+   "name": "Arena Sport 4"
+  },
+  {
+   "id": "CosmoteSport1.gr@SD",
+   "name": "Cosmote Sport 1"
+  },
+  {
+   "id": "CosmoteSport4.gr@SD",
+   "name": "Cosmote Sport 4"
+  },
+  {
+   "id": "CosmoteSport5.gr@SD",
+   "name": "Cosmote Sport 5"
+  },
+  {
+   "id": "CosmoteSport6.gr@SD",
+   "name": "Cosmote Sport 6"
+  },
+  {
+   "id": "DiemaSport2.bg@SD",
+   "name": "Diema Sport 2"
+  },
+  {
+   "id": "DiemaSport3.bg@SD",
+   "name": "Diema Sport 3"
+  },
+  {
+   "id": "DigiSport1.ro@SD",
+   "name": "Digi Sport 1"
+  },
+  {
+   "id": "DigiSport4.ro@SD",
+   "name": "Digi Sport 4"
+  },
+  {
+   "id": "ElevenSports2.be@SD",
+   "name": "Eleven Sports 2"
+  },
+  {
+   "id": "ElevenSports3.be@SD",
+   "name": "Eleven Sports 3"
+  },
+  {
+   "id": "ElevenSports2.pl@SD",
+   "name": "Eleven Sports 2"
+  },
+  {
+   "id": "ElevenSports3.pl@SD",
+   "name": "Eleven Sports 3"
+  },
+  {
+   "id": "ElevenSports4.pl@SD",
+   "name": "Eleven Sports 4"
+  },
+  {
+   "id": "OneplaySport1.cz@SD",
+   "name": "Oneplay Sport 1"
+  },
+  {
+   "id": "OneplaySport2.cz@SD",
+   "name": "Oneplay Sport 2"
+  },
+  {
+   "id": "OneplaySport3.cz@SD",
+   "name": "Oneplay Sport 3"
+  },
+  {
+   "id": "OneplaySport4.cz@SD",
+   "name": "Oneplay Sport 4"
+  },
+  {
+   "id": "PolsatSportNews.pl@SD",
+   "name": "Polsat Sport News"
+  },
+  {
+   "id": "PolsatSportPremium1.pl@SD",
+   "name": "Polsat Sport Premium 1"
+  },
+  {
+   "id": "PolsatSportPremium2.pl@SD",
+   "name": "Polsat Sport Premium 2"
+  },
+  {
+   "id": "TVASports2.ca@SD",
+   "name": "Tva Sports 2"
+  },
+  {
+   "id": "SSport2.tr@SD",
+   "name": "S Sport 2"
+  },
+  {
+   "id": "Sport1.hu@SD",
+   "name": "Sport 1"
+  },
+  {
+   "id": "Sport2.hu@SD",
+   "name": "Sport 2"
+  },
+  {
+   "id": "SportLive.dk@SD",
+   "name": "Sport Live"
+  },
+  {
+   "id": "SuperSport1.al@SD",
+   "name": "Super Sport 1"
+  },
+  {
+   "id": "SuperSport2.al@SD",
+   "name": "Super Sport 2"
+  },
+  {
+   "id": "SuperSport3.al@SD",
+   "name": "Super Sport 3"
+  },
+  {
+   "id": "SuperSport4.al@SD",
+   "name": "Super Sport 4"
+  },
+  {
+   "id": "SuperSport5.al@SD",
+   "name": "Super Sport 5"
+  },
+  {
+   "id": "SuperSport6.al@SD",
+   "name": "Super Sport 6"
+  },
+  {
+   "id": "SuperSport7.al@SD",
+   "name": "Super Sport 7"
+  },
+  {
+   "id": "TRTSpor.tr@SD",
+   "name": "Trt Spor"
+  },
+  {
+   "id": "TV2Sport.dk@SD",
+   "name": "Tv2 Sport"
+  },
+  {
+   "id": "TV3Sport.dk@SD",
+   "name": "Tv3 Sport"
+  },
+  {
+   "id": "TVPSport.pl@SD",
+   "name": "Tvp Sport"
+  },
+  {
+   "id": "Eurosport1.bg@SD",
+   "name": "Eurosport 1"
+  },
+  {
+   "id": "CanalPlusSport1.pl@SD",
+   "name": "Canal+ Sport 1"
+  },
+  {
+   "id": "DiemaSport1.bg@SD",
+   "name": "Diema Sport 1"
+  },
+  {
+   "id": "MPlusVamos.es@SD",
+   "name": "M+ Vamos"
+  },
+  {
+   "id": "RDS.ca@SD",
+   "name": "Rds"
+  },
+  {
+   "id": "SonySportsTen1.in@SD",
+   "name": "Sony Sports Ten 1"
+  },
+  {
+   "id": "SonySportsTen2.in@SD",
+   "name": "Sony Sports Ten 2"
+  },
+  {
+   "id": "SonySportsTen3.in@SD",
+   "name": "Sony Sports Ten 3"
+  },
+  {
+   "id": "SporTV1.br@SD",
+   "name": "SporTV 1"
+  },
+  {
+   "id": "SporTV2.br@SD",
+   "name": "SporTV 2"
+  },
+  {
+   "id": "SporTV3.br@SD",
+   "name": "SporTV 3"
+  },
+  {
+   "id": "SSport1.tr@SD",
+   "name": "S Sport 1"
+  },
+  {
+   "id": "VSport1.se@SD",
+   "name": "V Sport 1"
+  },
+  {
+   "id": "VSportFootball.se@SD",
+   "name": "V Sport Football"
+  },
+  {
+   "id": "VSportPremium.se@SD",
+   "name": "V Sport Premium"
   }
  ],
  "remap_sources": [
@@ -1415,7 +1791,10 @@
     "São.Paulo/SP..Premiere.4.br": "Premiere4.br@SD",
     "São.Paulo/SP..Premiere.5.br": "Premiere5.br@SD",
     "São.Paulo/SP..Premiere.6.br": "Premiere6.br@SD",
-    "São.Paulo/SP..Premiere.7.br": "Premiere7.br@SD"
+    "São.Paulo/SP..Premiere.7.br": "Premiere7.br@SD",
+    "São.Paulo/SP..SporTV.br": "SporTV1.br@SD",
+    "São.Paulo/SP..SporTV.2.br": "SporTV2.br@SD",
+    "São.Paulo/SP..SporTV.3..br": "SporTV3.br@SD"
    },
    "days": 4
   },
@@ -1696,7 +2075,8 @@
     "LaLiga.TV.Hypermotion.es": "LaLigaHypermotion.es@SD",
     "LaLiga.TV.Hypermotion.2.es": "LaLigaHypermotion2.es@SD",
     "M+.Vamos.3.es": "MEllas.es@SD",
-    "Movistar.Liga.de.Campeones.3.es": "MLigaCampeones3.es@SD"
+    "Movistar.Liga.de.Campeones.3.es": "MLigaCampeones3.es@SD",
+    "#Vamos.es": "MPlusVamos.es@SD"
    },
    "days": 4
   },
@@ -1793,7 +2173,14 @@
    "name": "epgshare-gr1",
    "url": "https://epgshare01.online/epgshare01/epg_ripper_GR1.xml.gz",
    "map": {
-    "Novasports.Premier.League.HD.gr": "NovasportsPremierLeague.gr@HD"
+    "Novasports.Premier.League.HD.gr": "NovasportsPremierLeague.gr@HD",
+    "Novasports1.gr": "NovaSports1.gr@SD",
+    "Novasports3.gr": "NovaSports3.gr@SD",
+    "Novasports4.gr": "NovaSports4.gr@SD",
+    "COSMOTE.Sport.1.HD.gr": "CosmoteSport1.gr@SD",
+    "COSMOTE.Sport.4.HD.gr": "CosmoteSport4.gr@SD",
+    "COSMOTE.Sport.5.HD.gr": "CosmoteSport5.gr@SD",
+    "COSMOTE.Sport.6.HD.gr": "CosmoteSport6.gr@SD"
    },
    "days": 4
   },
@@ -1804,6 +2191,208 @@
    "map": {
     "SkySportAustria1.at": "SkySportAustria1.at@SD"
    }
+  },
+  {
+   "name": "epgshare-cz1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
+   "map": {
+    "Eurosport.2.cz": "Eurosport2.cz@SD",
+    "Nova.Sport.2.cz": "NovaSport2.cz@SD",
+    "Nova.Sport.3.cz": "NovaSport3.cz@SD",
+    "Nova.Sport.4.cz": "NovaSport4.cz@SD",
+    "Nova.Sport.5.cz": "NovaSport5.cz@SD",
+    "Nova.Sport.6.cz": "NovaSport6.cz@SD",
+    "Oneplay.Sport.1.cz": "OneplaySport1.cz@SD",
+    "Oneplay.Sport.2.cz": "OneplaySport2.cz@SD",
+    "Oneplay.Sport.3.cz": "OneplaySport3.cz@SD",
+    "Oneplay.Sport.4.cz": "OneplaySport4.cz@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-dk1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_DK1.xml.gz",
+   "map": {
+    "Eurosport.1.dk": "Eurosport1.dk@SD",
+    "Eurosport.2.dk": "Eurosport2.dk@SD",
+    "SPORT.LIVE.dk": "SportLive.dk@SD",
+    "TV.2.Sport.dk": "TV2Sport.dk@SD",
+    "TV3.SPORT.dk": "TV3Sport.dk@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-tr1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
+   "map": {
+    "EUROSPORT.1.HD.tr": "Eurosport1.tr@SD",
+    "SSport.2.tr": "SSport2.tr@SD",
+    "TRT.SPOR.HD.tr": "TRTSpor.tr@SD",
+    "SSport.tr": "SSport1.tr@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-au1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz",
+   "map": {
+    "FoxSports503.au": "FoxSports503.au@SD",
+    "FoxSports505.au": "FoxSports505.au@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-sg1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_SG1.xml.gz",
+   "map": {
+    "Hub.Sports.1.HD.sg": "HubSports1.sg@SD",
+    "Hub.Sports.2.HD.sg": "HubSports2.sg@SD",
+    "Hub.Sports.3.HD.sg": "HubSports3.sg@SD",
+    "Hub.Sports.4.HD.sg": "HubSports4.sg@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-pt1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz",
+   "map": {
+    "SPORT.TV1.HD.pt": "SportTV1.pt@SD",
+    "SPORT.TV2.HD.pt": "SportTV2.pt@SD",
+    "SPORT.TV3.HD.pt": "SportTV3.pt@SD",
+    "SPORT.TV4.HD.pt": "SportTV4.pt@SD",
+    "SPORT.TV5.HD.pt": "SportTV5.pt@SD",
+    "Sport.TV.6.HD.pt": "SportTV6.pt@SD",
+    "Sport.TV.7.HD.pt": "SportTV7.pt@SD",
+    "SPORT.TV+.HD.pt": "SportTV.pt@SD",
+    "Sporting.TV.HD.pt": "SportingTV.pt@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-ca2",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz",
+   "map": {
+    "TSN.1.ca2": "TSN1.ca@SD",
+    "TSN.2.ca2": "TSN2.ca@SD",
+    "TSN.3.HD.ca2": "TSN3.ca@SD",
+    "TSN.5.ca2": "TSN5.ca@SD",
+    "Sportsnet.360.HD.ca2": "Sportsnet360.ca@SD",
+    "Sportsnet.East.HD.ca2": "SportsnetEast.ca@SD",
+    "Sportsnet.One.HD.ca2": "SportsnetOne.ca@SD",
+    "Sportsnet.Ontario.HD.ca2": "SportsnetOntario.ca@SD",
+    "Sportsnet.(Pacific).HD.ca2": "SportsnetPacific.ca@SD",
+    "Sportsnet.West.HD.ca2": "SportsnetWest.ca@SD",
+    "Sportsnet.World.HD.ca2": "SportsnetWorld.ca@SD",
+    "TVA.Sports.2.HD.ca2": "TVASports2.ca@SD",
+    "Réseau.des.Sports.(RDS).HD.ca2": "RDS.ca@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-hr1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_HR1.xml.gz",
+   "map": {
+    "Arena.Sport.1.HD.hr": "ArenaSport1.hr@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-rs1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz",
+   "map": {
+    "Arena.Sport.1.rs": "ArenaSport1.rs@SD",
+    "Arena.Sport.2.rs": "ArenaSport2.rs@SD",
+    "Arena.Sport.3.rs": "ArenaSport3.rs@SD",
+    "Arena.Sport.4.rs": "ArenaSport4.rs@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-bg1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_BG1.xml.gz",
+   "map": {
+    "Diema.Sport.2.HD.bg": "DiemaSport2.bg@SD",
+    "Diema.Sport.3.bg": "DiemaSport3.bg@SD",
+    "Eurosport.bg": "Eurosport1.bg@SD",
+    "Diema.Sport.HD.bg": "DiemaSport1.bg@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-ro1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_RO1.xml.gz",
+   "map": {
+    "Digi.Sport.1.ro": "DigiSport1.ro@SD",
+    "Digi.Sport.4.ro": "DigiSport4.ro@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-be2",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_BE2.xml.gz",
+   "map": {
+    "Eleven.Sports.2.be": "ElevenSports2.be@SD",
+    "Eleven.Sports.3.be": "ElevenSports3.be@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-pl1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_PL1.xml.gz",
+   "map": {
+    "Eleven.Sports.2.HD.pl": "ElevenSports2.pl@SD",
+    "Eleven.Sports.3.pl": "ElevenSports3.pl@SD",
+    "Eleven.Sports.4.HD.pl": "ElevenSports4.pl@SD",
+    "Polsat.Sport.News.HD.pl": "PolsatSportNews.pl@SD",
+    "Polsat.Sport.Premium.1.pl": "PolsatSportPremium1.pl@SD",
+    "Polsat.Sport.Premium.2.pl": "PolsatSportPremium2.pl@SD",
+    "TVP.Sport.pl": "TVPSport.pl@SD",
+    "CANAL+.Sport.pl": "CanalPlusSport1.pl@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-hu1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_HU1.xml.gz",
+   "map": {
+    "Sport1.hu": "Sport1.hu@SD",
+    "Sport2.hu": "Sport2.hu@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-al1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_AL1.xml.gz",
+   "map": {
+    "SuperSport.1.al": "SuperSport1.al@SD",
+    "SuperSport.2.al": "SuperSport2.al@SD",
+    "SuperSport.3.al": "SuperSport3.al@SD",
+    "SuperSport.4.al": "SuperSport4.al@SD",
+    "SuperSport.5.al": "SuperSport5.al@SD",
+    "SuperSport.6.al": "SuperSport6.al@SD",
+    "SuperSport.7.al": "SuperSport7.al@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-in1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
+   "map": {
+    "Sony.Ten.1.HD.in": "SonySportsTen1.in@SD",
+    "Sony.Ten.2.HD.in": "SonySportsTen2.in@SD",
+    "Sony.Ten.3.Hindi.in": "SonySportsTen3.in@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-se1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_SE1.xml.gz",
+   "map": {
+    "[VIASPHD].V.Sport.1.HD.se": "VSport1.se@SD",
+    "[VIAFOHD].V.Sport.Fotboll.HD.se": "VSportFootball.se@SD",
+    "[VIASPOH].V.Sport.Premium.HD.se": "VSportPremium.se@SD"
+   },
+   "days": 4
   }
  ],
  "panel_bindings": {
