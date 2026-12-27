@@ -528,6 +528,15 @@ TEAM_GLOSSARY = {
     "Xinyu Wang": "王欣瑜", "Wang Xinyu": "王欣瑜",
     "Yuan Yue": "袁悦", "Wang Yafan": "王雅繁",
     "Wang Xiyu": "王曦雨", "Zhu Lin": "朱琳",
+    # TGL 高尔夫球队（各台译名不一会让直播同播传播对不上队名）
+    "Jupiter Links Golf Club": "木星林克斯高尔夫俱乐部",
+    "Jupiter Links": "木星林克斯",
+    "Los Angeles Golf Club": "洛杉矶高尔夫俱乐部",
+    "Boston Common Golf": "波士顿公园高尔夫",
+    "Motor City Golf Club": "汽车城高尔夫俱乐部",
+    "New York Golf Club": "纽约高尔夫俱乐部",
+    "Atlanta Drive GC": "亚特兰大高尔夫俱乐部",
+    "The Bay Golf Club": "海湾高尔夫俱乐部",
 }
 # 球队简称：电视转播记分牌左上角那种缩写，输出为「中文名(简称)」，
 # 方便对着画面对号。只收能确定的，拿不准的不加；联赛/赛事名不加。
@@ -1629,6 +1638,40 @@ def mark_live_replay(items):
         elif (p["_mu"] and p["_dur"] and p["_dur"] >= 75 and not p.get("_simul")
               and day_count.get((p["channel"], (p.get("start") or "")[:8]), 0) >= 8):
             p["_mark"] = "replay"
+
+    # 直播同播传播（2026-12-27 Ziggo TGL 漏判）：同一场真直播各台
+    # 写法不一（「现场 TGL：波士顿对阵汽车城」/「TGL 高尔夫联赛」+
+    # 简介对阵），对阵键凑不齐 ≥3 台同播、标题又不写直播的台漏标。
+    # 已判直播的对阵双方队名都出现在另一台同时段（±75 分钟）完整
+    # 时段的标题/简介里，就跟标直播；重播词/同步重播桶不传播。
+    live_items = [p for p in items if p["_mark"] == "live" and p["_mu"]
+                  and p["_start"] is not None]
+    for p in items:
+        if p["_mark"] or p.get("_repeat") or p["_start"] is None:
+            continue
+        if not p["_dur"] or p["_dur"] < 75:
+            continue
+        if _REPLAY_WORD_RE.search(p["title"]):
+            continue
+        hay = p["title"] + " " + (p.get("desc") or "")
+        for q in live_items:
+            if q["channel"] == p["channel"]:
+                continue
+            if abs(q["_start"] - p["_start"]) > 75 * 60:
+                continue
+            toks = []
+            for side in q["_mu"]:
+                side = re.split(r"[：:]", side)[-1].strip()
+                side = re.split(r"[，,、]", side)[0].strip()
+                side = re.sub(r"^(?:现场|直播)\s*", "", side)
+                if len(side) >= 2:
+                    toks.append(side)
+            if len(toks) == 2 and all(t in hay for t in toks):
+                p["_mark"] = "live"
+                break
+
+    for p in items:
+        title = p["title"]
         if p["_mark"] == "live":
             live_n += 1
             if not title.startswith("🔴"):
