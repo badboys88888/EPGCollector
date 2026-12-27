@@ -1308,6 +1308,10 @@
   {
    "id": "nowSports6.hk@SD",
    "name": "Now Sports TV 6 HK"
+  },
+  {
+   "id": "SkySportAustria1.at@SD",
+   "name": "Sky Sport Austria 1 AT"
   }
  ],
  "remap_sources": [
@@ -1723,6 +1727,14 @@
     "Novasports.Premier.League.HD.gr": "NovasportsPremierLeague.gr@HD"
    },
    "days": 4
+  },
+  {
+   "name": "open-epg-at",
+   "url": "https://www.open-epg.com/files/austria.xml.gz",
+   "days": 4,
+   "map": {
+    "SkySportAustria1.at": "SkySportAustria1.at@SD"
+   }
   }
  ],
  "panel_bindings": {
