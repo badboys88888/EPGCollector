@@ -1551,7 +1551,9 @@ def mark_live_replay(items):
         if title.startswith("下一场："):
             continue  # 球队 feed 占位块，不标直播/重播
         explicit_live = (
-            "直播" in title and not _LIVE_EXCLUDE_RE.search(title)
+            "直播" in title and not re.search(r"不直播|非直播|没有直播", title)
+            and not re.match(r"^(?:🔴)?(?:蓝色运动|Blue Sport).*直播$", title)
+            and not _LIVE_EXCLUDE_RE.search(title)
             and not _REPLAY_WORD_RE.search(title)
             and not re.search(r"news|cnn", p["channel"], re.I)
             and (p["_mu"] or "对阵" in title or title.rstrip().endswith("直播")
@@ -1566,6 +1568,7 @@ def mark_live_replay(items):
                  or "决赛" in title or "锦标赛" in title
                  or "决赛" in desc[:60])
             and not _REPLAY_WORD_RE.search(title)
+            and not re.search(r"不直播|非直播", title)
             and not re.search(r"新闻|杂志|演播室|工作室|抽签", desc[:40])
             and not re.search(r"news|cnn", p["channel"], re.I))
         # 简介明写重播（重播：/广播重播：/完整比赛重播）且标题是对阵
