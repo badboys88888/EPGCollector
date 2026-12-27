@@ -1478,6 +1478,81 @@ def _extract_desc_matchup(desc):
     return None
 
 
+# 散文简介对阵（2026-12-27 用户指出 DAZN 1 西班牙版标题就一个
+# 「英超联赛」）：简介是散文「考文垂(Coventry)在面对哈维·阿隆索的
+# 切尔西(Chelsea)时遇到了困难」，没有 vs/对阵字样，旧提取够不着。
+# 用队名术语表扫简介里的队名（含括号英文原文），两队之间有面对/
+# 迎战/迎来了/交锋等对阵线索才拼；只提一队（如泛称简介只提阿森纳
+# 是卫冕冠军）、纪录片/职业生涯类散文不拼，宁缺毋滥。
+_LEAGUE_ZH = {v for v in TEAM_GLOSSARY.values()
+              if re.search(r"联赛|杯$|欧冠|欧联|欧协联", v)}
+_ZH_TEAMS = sorted({v for v in TEAM_GLOSSARY.values()
+                    if len(v) >= 2 and v not in _LEAGUE_ZH},
+                   key=len, reverse=True)
+# 简介里常见的队名省写 -> 术语表全名
+_ZH_TEAM_ALIAS = {"纽卡斯尔": "纽卡斯尔联", "西汉姆": "西汉姆联",
+                  "莱斯特": "莱斯特城", "利兹": "利兹联"}
+_PROSE_CUE_RE = re.compile(
+    r"面对|迎战|迎来了|迎来|对阵|交锋|相遇|碰面|造访|挑战|主场迎|客场")
+_PROSE_NO_RE = re.compile(r"纪录片|职业生涯|回顾|的故事|传记|访谈")
+_GENERIC_TITLE_RE = re.compile(
+    r"^(?:🔴现场直播\s*|【重播】)?(?:英超联赛|英超|西甲|意甲|德甲|法甲"
+    r"|欧冠联赛|欧冠|欧联杯|欧协联|亚冠[^：:]{0,6}|沙特联赛|法乙|西乙"
+    r"|意乙|德乙|英冠|荷甲|葡超|土超|苏超|美职联|墨西哥联赛"
+    r"|NFL[^：:]{0,12}|NBA[^：:]{0,12}|NHL[^：:]{0,12}|MLB[^：:]{0,12})$")
+
+
+def _team_mentions(desc):
+    """简介里队名出现位置 [(pos, 展示名, 规范名)]，长名优先不重叠。"""
+    found = []
+    # 括号英文原文：考文垂(Coventry) / 切尔西(Chelsea)，英文在术语表
+    for m in re.finditer(r"([\u4e00-\u9fff]{2,10})\(([A-Za-z][^)]{1,40})\)", desc):
+        en = m.group(2).strip()
+        if en in TEAM_GLOSSARY and TEAM_GLOSSARY[en] not in _LEAGUE_ZH:
+            # 中文部分可能粘上前文（哈维·阿隆索的切尔西(Chelsea)），
+            # 展示名只用术语表规范名+括号英文
+            canon = TEAM_GLOSSARY[en]
+            found.append((m.start(), f"{canon}({en})", canon, m.end()))
+    taken = [(s, e) for s, _, _, e in found]
+    names = _ZH_TEAMS + sorted(_ZH_TEAM_ALIAS, key=len, reverse=True)
+    for name in names:
+        for m in re.finditer(re.escape(name), desc):
+            if any(m.start() < e and m.end() > s for s, e in taken):
+                continue
+            canon = _ZH_TEAM_ALIAS.get(name, name)
+            found.append((m.start(), canon, canon, m.end()))
+            taken.append((m.start(), m.end()))
+    found.sort()
+    # 同一队重复提及只留第一次
+    seen, out = set(), []
+    for pos, disp, canon, end in found:
+        if canon in seen:
+            continue
+        seen.add(canon)
+        out.append((pos, disp, canon, end))
+    return out
+
+
+def _extract_prose_team_pair(desc):
+    d = (desc or "").strip()
+    if not d or _PROSE_NO_RE.search(d):
+        return None
+    ms = _team_mentions(d)
+    if len(ms) < 2:
+        return None
+    (p1, disp1, _, e1), (p2, disp2, _, _e2) = ms[0], ms[1]
+    between = d[e1:p2]
+    if not _PROSE_CUE_RE.search(between):
+        return None
+    if len(ms) > 2:
+        # 第三队须在后面的分句里（如「迎来了曼城队，落后阿森纳六分」
+        # 阿森纳只是积分榜参照），否则三队混在一起分不清谁打谁
+        tail = d[ms[1][3]:ms[2][0]]
+        if not re.search(r"[，。；]", tail):
+            return None
+    return disp1, disp2
+
+
 def enrich_title_from_desc(title, desc):
     """泛称/短标题 + 简介里有对阵 -> 标题带对阵；否则原样返回。
 
@@ -1498,6 +1573,9 @@ def enrich_title_from_desc(title, desc):
     if _TITLE_NO_ENRICH_RE.search(core) or len(core) > 42:
         return title
     pair = _extract_desc_matchup(desc)
+    if not pair and _GENERIC_TITLE_RE.match(core):
+        # 泛称联赛标题 + 散文简介：术语表扫两队+对阵线索才拼
+        pair = _extract_prose_team_pair(desc)
     if not pair:
         return title
     a, b = pair
