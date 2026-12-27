@@ -94,7 +94,8 @@ def parse_guide(data, wanted):
                         r"\b([A-Z][\w.'-]+(?: [A-Z][\w.'-]+){0,3}) vs\.? "
                         r"([A-Z][\w.'-]+(?: [A-Z][\w.'-]+){0,3})\b",
                         desc.strip()[:200])
-                    if m:
+                    if m and m.group(1).split()[0].lower() not in title.lower() \
+                            and m.group(2).split()[0].lower() not in title.lower():
                         title = f"{title.strip()}: {m.group(1)} vs {m.group(2)}"
             cats = " / ".join((c.text or "").strip()
                                for c in p.findall("category") if c.text)
@@ -1108,7 +1109,7 @@ _EVENT_PATTERNS = [
     (r"paris masters|rolex paris", "巴黎大师赛"),
     (r"atp 500", "ATP500"), (r"atp 250", "ATP250"),
     (r"wta 1000", "WTA1000"), (r"wta 500", "WTA500"),
-    (r"formula 1|\bf1\b|grand prix", "F1大奖赛"),
+    (r"formula 1|\bf1\b", "F1大奖赛"),
     (r"motogp", "MotoGP"), (r"moto2", "Moto2"), (r"moto3", "Moto3"),
     (r"world superbike|wsbk", "世界超级摩托车锦标赛"),
     (r"\bwrc\b|world rally", "WRC拉力赛"),
@@ -1409,6 +1410,8 @@ def _valid_side(t):
     if not (2 <= len(t) <= 40):
         return False
     if _NOT_TEAM_RE.search(t) or _PROSE_SIDE_RE.search(t):
+        return False
+    if re.match(r"^在[^，。]{0,20}?(?:体育馆|体育场|球场|球馆|中心|竞技场)$", t):
         return False
     if re.search(r"[。；！？]", t) or t.count(" ") > 6:
         return False
