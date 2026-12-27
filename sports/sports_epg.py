@@ -1528,15 +1528,20 @@ def mark_live_replay(items):
                 buckets[-1].append(p)
             else:
                 buckets.append([p])
+        live_bucket = None
         for i, bucket in enumerate(buckets):
             chans = {p["channel"] for p in bucket}
+            if len(chans) >= 3 and live_bucket is None:
+                live_bucket = i  # 首个多台同播时段才是直播
             for p in bucket:
                 if len(chans) >= 2:
                     p["_simul"] = True  # 多台同播大概率直播，不按密度标重播
-                if (len(chans) >= 3 and p["_dur"] and p["_dur"] >= 75
+                if (i == live_bucket and p["_dur"] and p["_dur"] >= 75
                         and not _REPLAY_WORD_RE.search(p["title"])):
                     p["_mark"] = "live"
                 elif i > 0:
+                    # 非首播时段多台同播只是同步重播（如 beIN AR/EN/4K
+                    # 次日同播全场重播，2026-12-27 赫尔城-利物浦误标直播）
                     p["_repeat"] = True
 
     # 频道单日完整对阵密度（全天重播循环）
