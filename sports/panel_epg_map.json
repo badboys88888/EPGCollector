@@ -2656,7 +2656,9 @@
    "map": {
     "[VIASPHD].V.Sport.1.HD.se": "VSport1.se@SD",
     "[VIAFOHD].V.Sport.Fotboll.HD.se": "VSportFootball.se@SD",
-    "[VIASPOH].V.Sport.Premium.HD.se": "VSportPremium.se@SD"
+    "[VIASPOH].V.Sport.Premium.HD.se": "VSportPremium.se@SD",
+    "[SPORTK].TV4.Sportkanalen.se": "TV4Sportkanalen.se@SD",
+    "[TV4TESV].TV4.Tennis.se": "TV4Tennis.se@SD"
    },
    "days": 4
   },
