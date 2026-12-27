@@ -83,7 +83,9 @@ def parse_guide(data, wanted):
             # 用户指出 DAZN 节目单看不出谁打谁）。sub-title 是具体
             # 一集/一场时拼进标题，简介原样保留供 Emby 显示；
             # 没简介时用 sub-title 兜底简介，不让信息丢。
-            if sub and len(sub) <= 80 and sub.lower() not in title.lower():
+            if (sub and len(sub) <= 80 and sub.lower() not in title.lower()
+                    and not re.match(r"(?i)(ep\.?|episode|part|folge|"
+                                     r"第?\s*\d+\s*[集期回]?)$", sub)):
                 _sub_matchup = re.search(
                     r"\bvs\.?\b|@|对阵|\s[xX]\s|\s[-–—]\s", sub)
                 _title_matchup = re.search(
