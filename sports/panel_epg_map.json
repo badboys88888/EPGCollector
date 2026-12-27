@@ -1582,6 +1582,10 @@
    "name": "Eleven Sports 3"
   },
   {
+   "id": "ElevenSports1.pl@SD",
+   "name": "Eleven Sports 1"
+  },
+  {
    "id": "ElevenSports2.pl@SD",
    "name": "Eleven Sports 2"
   },
@@ -2490,6 +2494,7 @@
    "name": "epgshare-pl1",
    "url": "https://epgshare01.online/epgshare01/epg_ripper_PL1.xml.gz",
    "map": {
+    "Eleven.Sports.1.4K.pl": "ElevenSports1.pl@SD",
     "Eleven.Sports.2.HD.pl": "ElevenSports2.pl@SD",
     "Eleven.Sports.3.pl": "ElevenSports3.pl@SD",
     "Eleven.Sports.4.HD.pl": "ElevenSports4.pl@SD",
