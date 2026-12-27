@@ -1744,6 +1744,142 @@
   {
    "id": "VSportPremium.se@SD",
    "name": "V Sport Premium"
+  },
+  {
+   "id": "SharjahSports.ae@SD",
+   "name": "Sharjah Sports"
+  },
+  {
+   "id": "StarzplaySports3.ae@SD",
+   "name": "Starzplay Sports 3"
+  },
+  {
+   "id": "ONTimeSports1.eg@SD",
+   "name": "ON Time Sports 1"
+  },
+  {
+   "id": "ADSportsPremium1.ae@SD",
+   "name": "AD Sports Premium 1"
+  },
+  {
+   "id": "DAZN1.be@SD",
+   "name": "DAZN 1"
+  },
+  {
+   "id": "PlaySports2.be@SD",
+   "name": "Play Sports 2"
+  },
+  {
+   "id": "NovaSport.bg@SD",
+   "name": "Nova Sport"
+  },
+  {
+   "id": "BlueSport1.ch@SD",
+   "name": "Blue Sport 1"
+  },
+  {
+   "id": "BlueSport2.ch@SD",
+   "name": "Blue Sport 2"
+  },
+  {
+   "id": "Eurosport1.hu@SD",
+   "name": "Eurosport 1"
+  },
+  {
+   "id": "Eurosport2.hu@SD",
+   "name": "Eurosport 2"
+  },
+  {
+   "id": "TV2Sport1.no@SD",
+   "name": "Tv2 Sport 1"
+  },
+  {
+   "id": "TV2Sport2.no@SD",
+   "name": "Tv2 Sport 2"
+  },
+  {
+   "id": "PTVSports.pk@SD",
+   "name": "Ptv Sports"
+  },
+  {
+   "id": "SportKlub1.rs@SD",
+   "name": "Sport Klub 1"
+  },
+  {
+   "id": "SportKlub2.rs@SD",
+   "name": "Sport Klub 2"
+  },
+  {
+   "id": "SportKlub3.rs@SD",
+   "name": "Sport Klub 3"
+  },
+  {
+   "id": "SSportPlus.tr@SD",
+   "name": "S Sport Plus"
+  },
+  {
+   "id": "TivibuSpor1.tr@SD",
+   "name": "Tivibu Spor 1"
+  },
+  {
+   "id": "TivibuSpor2.tr@SD",
+   "name": "Tivibu Spor 2"
+  },
+  {
+   "id": "TivibuSpor3.tr@SD",
+   "name": "Tivibu Spor 3"
+  },
+  {
+   "id": "TivibuSpor4.tr@SD",
+   "name": "Tivibu Spor 4"
+  },
+  {
+   "id": "KHLTV.ru@SD",
+   "name": "Khl TV"
+  },
+  {
+   "id": "HubPremier2.sg@SD",
+   "name": "Hub Premier 2"
+  },
+  {
+   "id": "FenerbahceTV.tr@SD",
+   "name": "Fenerbahce TV"
+  },
+  {
+   "id": "AltitudeSports.us@SD",
+   "name": "Altitude Sports"
+  },
+  {
+   "id": "FoxSoccerPlus.us@SD",
+   "name": "Fox Soccer Plus"
+  },
+  {
+   "id": "MarqueeSportsNetwork.us@SD",
+   "name": "Marquee Sports Network"
+  },
+  {
+   "id": "MonumentalSportsNetwork.us@SD",
+   "name": "Monumental Sports Network"
+  },
+  {
+   "id": "SpectrumSportsNetLADodgers.us@SD",
+   "name": "Spectrum SportsNet LA Dodgers"
+  },
+  {
+   "id": "YESNetwork.us@SD",
+   "name": "Yes Network"
+  },
+  {
+   "id": "RootSports.us@SD",
+   "name": "Root Sports"
+  },
+  {
+   "id": "SetantaSports.ua@SD",
+   "name": "Setanta Sports"
+  },
+  {
+   "id": "RMCSport4.fr@France",
+   "name": "RMC Sport 4"
   }
  ],
  "remap_sources": [
@@ -1765,7 +1901,14 @@
     "Ryz.Sports.Network.us2": "RyzSportsNetwork.us@SD",
     "TyC.Sports.Internacional.USA.us2": "TyCSportsUSA.ar@SD",
     "beIN.Sports.USA.HD.us2": "beINSportsUSA.us@SD",
-    "beIN.Sports.En.Español.HD.us2": "beINSportsEnEspanol.us@SD"
+    "beIN.Sports.En.Español.HD.us2": "beINSportsEnEspanol.us@SD",
+    "Altitude.Sports.us2": "AltitudeSports.us@SD",
+    "Fox.Soccer.Plus.HD.us2": "FoxSoccerPlus.us@SD",
+    "Marquee.Sports.Network.HD.us2": "MarqueeSportsNetwork.us@SD",
+    "Monumental.Sports.Network.HD.us2": "MonumentalSportsNetwork.us@SD",
+    "Spectrum.SportsNet.LA.Dodgers.HD.us2": "SpectrumSportsNetLADodgers.us@SD",
+    "Yes.Network.us2": "YESNetwork.us@SD",
+    "ROOT.Sports.Northwest.HD.us2": "RootSports.us@SD"
    },
    "days": 4
   },
@@ -1951,7 +2094,8 @@
    "name": "epgshare-fr1",
    "url": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
    "map": {
-    "RMC.Mecanic.fr": "RMCMecanique.fr"
+    "RMC.Mecanic.fr": "RMCMecanique.fr",
+    "RMC.Sport.Live.4.fr": "RMCSport4.fr@France"
    },
    "days": 4
   },
@@ -1970,7 +2114,10 @@
     "On.Time.Sport.2.HD.ae": "ONTimeSport2.eg@SD",
     "en:.STARZPLAY.Sports.1.ae": "StarzplaySports1.ae@SD",
     "en:.STARZPLAY.Sports.2.ae": "StarzplaySports2.ae@SD",
-    "Libya.Sport.ae": "LibyaSport1.ly@SD"
+    "Libya.Sport.ae": "LibyaSport1.ly@SD",
+    "Sharjah.Sports.HD.ae": "SharjahSports.ae@SD",
+    "en:.STARZPLAY.Sports.3.ae": "StarzplaySports3.ae@SD",
+    "On.Time.Sports.HD.ae": "ONTimeSports1.eg@SD"
    },
    "days": 4
   },
@@ -2228,7 +2375,8 @@
     "EUROSPORT.1.HD.tr": "Eurosport1.tr@SD",
     "SSport.2.tr": "SSport2.tr@SD",
     "TRT.SPOR.HD.tr": "TRTSpor.tr@SD",
-    "SSport.tr": "SSport1.tr@SD"
+    "SSport.tr": "SSport1.tr@SD",
+    "FENERBAHÇE.TV.tr": "FenerbahceTV.tr@SD"
    },
    "days": 4
   },
@@ -2248,7 +2396,8 @@
     "Hub.Sports.1.HD.sg": "HubSports1.sg@SD",
     "Hub.Sports.2.HD.sg": "HubSports2.sg@SD",
     "Hub.Sports.3.HD.sg": "HubSports3.sg@SD",
-    "Hub.Sports.4.HD.sg": "HubSports4.sg@SD"
+    "Hub.Sports.4.HD.sg": "HubSports4.sg@SD",
+    "Hub.Premier.2.sg": "HubPremier2.sg@SD"
    },
    "days": 4
   },
@@ -2332,7 +2481,8 @@
    "url": "https://epgshare01.online/epgshare01/epg_ripper_BE2.xml.gz",
    "map": {
     "Eleven.Sports.2.be": "ElevenSports2.be@SD",
-    "Eleven.Sports.3.be": "ElevenSports3.be@SD"
+    "Eleven.Sports.3.be": "ElevenSports3.be@SD",
+    "DAZN.1.be": "DAZN1.be@SD"
    },
    "days": 4
   },
@@ -2391,6 +2541,103 @@
     "[VIASPHD].V.Sport.1.HD.se": "VSport1.se@SD",
     "[VIAFOHD].V.Sport.Fotboll.HD.se": "VSportFootball.se@SD",
     "[VIASPOH].V.Sport.Premium.HD.se": "VSportPremium.se@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-ae",
+   "url": "https://iptv-epg.org/files/epg-ae.xml.gz",
+   "map": {
+    "adsportspremium.ae": "ADSportsPremium1.ae@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-be",
+   "url": "https://iptv-epg.org/files/epg-be.xml.gz",
+   "map": {
+    "PlaySports2.be": "PlaySports2.be@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-bg",
+   "url": "https://iptv-epg.org/files/epg-bg.xml.gz",
+   "map": {
+    "NOVASport.bg": "NovaSport.bg@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-ch",
+   "url": "https://iptv-epg.org/files/epg-ch.xml.gz",
+   "map": {
+    "bluesport1.ch": "BlueSport1.ch@SD",
+    "bluesport2.ch": "BlueSport2.ch@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-hu",
+   "url": "https://iptv-epg.org/files/epg-hu.xml.gz",
+   "map": {
+    "Eurosport1.hu": "Eurosport1.hu@SD",
+    "Eurosport2.hu": "Eurosport2.hu@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-no",
+   "url": "https://iptv-epg.org/files/epg-no.xml.gz",
+   "map": {
+    "TV2Sport1.no": "TV2Sport1.no@SD",
+    "TV2Sport2.no": "TV2Sport2.no@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-pk",
+   "url": "https://iptv-epg.org/files/epg-pk.xml.gz",
+   "map": {
+    "ptvsports.pk": "PTVSports.pk@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-rs",
+   "url": "https://iptv-epg.org/files/epg-rs.xml.gz",
+   "map": {
+    "SportKlub1.rs": "SportKlub1.rs@SD",
+    "SportKlub2.rs": "SportKlub2.rs@SD",
+    "SportKlub3.rs": "SportKlub3.rs@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-tr",
+   "url": "https://iptv-epg.org/files/epg-tr.xml.gz",
+   "map": {
+    "ssportplus.tr": "SSportPlus.tr@SD",
+    "tivibuspor1.tr": "TivibuSpor1.tr@SD",
+    "tivibuspor2.tr": "TivibuSpor2.tr@SD",
+    "tivibuspor3.tr": "TivibuSpor3.tr@SD",
+    "tivibuspor4.tr": "TivibuSpor4.tr@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "iptv-epg-ru",
+   "url": "https://iptv-epg.org/files/epg-ru.xml.gz",
+   "map": {
+    "KHL.ru": "KHLTV.ru@SD"
+   },
+   "days": 4
+  },
+  {
+   "name": "epgshare-ua1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_UA1.xml.gz",
+   "map": {
+    "Setanta.Sports.Ukraine.[EU].ua": "SetantaSports.ua@SD"
    },
    "days": 4
   }
