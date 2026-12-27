@@ -75,10 +75,26 @@ def parse_guide(data, wanted):
             # 同时把简介/副标题里的对阵补进标题给 APTV 看。
             # tvpassport 等源标题是泛称（Baloncesto NBA），对阵在 sub-title
             sub = (p.findtext("sub-title") or "").strip()
-            if sub and re.search(r"\bvs\.?\b|@|对阵", sub) and not re.search(
-                    r"\bvs\.?\b|@|对阵", title):
-                title = sub
             desc = p.findtext("desc") or ""
+            # DAZN 官方等源标题是泛称赛事名（Liga Europa / Italian
+            # Serie A Soccer），对阵在 sub-title（EpisodeTitle）里，
+            # 写法是「Real Sociedad x Torreense」「Milan - Como」，
+            # 简介只有球场。只认 vs/@ 会把对阵丢掉（2026-12-27
+            # 用户指出 DAZN 节目单看不出谁打谁）。sub-title 是具体
+            # 一集/一场时拼进标题，简介原样保留供 Emby 显示；
+            # 没简介时用 sub-title 兜底简介，不让信息丢。
+            if sub and len(sub) <= 80 and sub.lower() not in title.lower():
+                _sub_matchup = re.search(
+                    r"\bvs\.?\b|@|对阵|\s[xX]\s|\s[-–—]\s", sub)
+                _title_matchup = re.search(
+                    r"\bvs\.?\b|@|对阵|\s[xX]\s|\s[-–—]\s", title)
+                if _sub_matchup and not _title_matchup:
+                    title = f"{title.strip()}: {sub}" if title.strip() else sub
+                elif (len(title.strip()) <= 45
+                        and title.strip().lower() not in sub.lower()):
+                    title = f"{title.strip()}: {sub}" if title.strip() else sub
+                if not desc.strip():
+                    desc = sub
             # TSN 等源标题是泛称（Live: NBA Basketball），对阵在简介
             # 「The Knicks host the Spurs in ...」/「X vs. Y」里，
             # 拼进标题才看得出打谁（不只 Live: 泛称，短标题都适用）
