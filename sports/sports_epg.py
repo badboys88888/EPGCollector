@@ -1348,7 +1348,17 @@ def _matchup_key(title):
         pair = (m.group(1).strip(), m.group(2).strip())
     if not all(pair) or _NOT_TEAM_RE.search(pair[0]) or _NOT_TEAM_RE.search(pair[1]):
         return None
-    return tuple(sorted(pair))
+    # 队名后缀写法不一归一（2026-12-27 Calcio「考文垂市」vs 别台
+    # 「考文垂城/考文垂」对阵键对不上、没进同播桶被密度规则误标重播）：
+    # ≥3 字剥城/市后缀，2 字曼市->曼城
+    def _norm(side):
+        side = side.strip()
+        if len(side) >= 3 and side[-1] in "城市":
+            return side[:-1]
+        if len(side) == 2 and side.endswith("市"):
+            return side[:-1] + "城"
+        return side
+    return tuple(sorted(_norm(x) for x in pair))
 
 
 # 泛称联赛标题（NFL Football / NFL 国家橄榄球联盟）对阵只在简介里：
@@ -1716,6 +1726,7 @@ def mark_live_replay(items):
         elif (p["_mu"] and p["_dur"] and p["_dur"] >= 75 and not p.get("_simul")
               and day_count.get((p["channel"], (p.get("start") or "")[:8]), 0) >= 8):
             p["_mark"] = "replay"
+            p["_density"] = True  # 仅密度推断，下面的同播传播可推翻
 
     # 直播同播传播（2026-12-27 Ziggo TGL 漏判）：同一场真直播各台
     # 写法不一（「现场 TGL：波士顿对阵汽车城」/「TGL 高尔夫联赛」+
@@ -1725,7 +1736,9 @@ def mark_live_replay(items):
     live_items = [p for p in items if p["_mark"] == "live" and p["_mu"]
                   and p["_start"] is not None]
     for p in items:
-        if p["_mark"] or p.get("_repeat") or p["_start"] is None:
+        if p.get("_repeat") or p["_start"] is None:
+            continue
+        if p["_mark"] and not (p["_mark"] == "replay" and p.get("_density")):
             continue
         if not p["_dur"] or p["_dur"] < 75:
             continue
@@ -1742,6 +1755,8 @@ def mark_live_replay(items):
                 side = re.split(r"[：:]", side)[-1].strip()
                 side = re.split(r"[，,、]", side)[0].strip()
                 side = re.sub(r"^(?:现场|直播)\s*", "", side)
+                if len(side) >= 3 and side[-1] in "城市":
+                    side = side[:-1]
                 if len(side) >= 2:
                     toks.append(side)
             if len(toks) == 2 and all(t in hay for t in toks):
@@ -1764,7 +1779,7 @@ def mark_live_replay(items):
             replay_n += 1
             if not title.startswith(REPLAY_PREFIX):
                 p["title"] = REPLAY_PREFIX + title
-        for k in ("_start", "_stop", "_dur", "_mu", "_mark", "_repeat", "_simul"):
+        for k in ("_start", "_stop", "_dur", "_mu", "_mark", "_repeat", "_simul", "_density"):
             p.pop(k, None)
     return live_n, replay_n
 
