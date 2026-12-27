@@ -1209,6 +1209,14 @@ def fix_terms(src, dst):
     # 西语 balón 是球不是气球：节目名 Balón Dividido 机翻「分裂气球」
     if 'balón' in low or 'balon' in low:
         dst = dst.replace('分裂气球', '争球').replace('气球', '球')
+    # 英式 Hlts=Highlights 集锦，机翻成「冠军」（GB Sky F1 冬休变
+    # 飞镖台，World Darts Championship Hlts 译成「世界飞镖锦标赛冠军」，
+    # 2026-12-27 用户指出节目单看着还是 F1/对不上画面）
+    if re.search(r"\bhlts\b|h'lts", low):
+        dst = dst.replace('世界飞镖锦标赛冠军', '世界飞镖锦标赛集锦')
+        dst = re.sub(r'锦标赛冠军$', '锦标赛集锦', dst)
+        if '集锦' not in dst and '亮点' not in dst:
+            dst = dst.rstrip('。') + '集锦'
     return annotate_original(src, apply_glossary(dst))
 
 
@@ -1556,7 +1564,8 @@ def mark_live_replay(items):
         if title.startswith("下一场："):
             continue  # 球队 feed 占位块，不标直播/重播
         explicit_live = (
-            "直播" in title and not re.search(r"不直播|非直播|没有直播", title)
+            ("直播" in title or title.startswith("现场"))
+            and not re.search(r"不直播|非直播|没有直播", title)
             and not re.match(r"^(?:🔴)?(?:蓝色运动|Blue Sport).*直播$", title)
             and not _LIVE_EXCLUDE_RE.search(title)
             and not _REPLAY_WORD_RE.search(title)
@@ -1624,9 +1633,12 @@ def mark_live_replay(items):
             live_n += 1
             if not title.startswith("🔴"):
                 clean = re.sub(r"^直播[：:]\s*", "", title)
-                p["title"] = (LIVE_PREFIX + clean
-                              if not clean.startswith("现场直播")
-                              else "🔴" + clean)
+                if clean.startswith("现场直播"):
+                    p["title"] = "🔴" + clean
+                else:
+                    # 「现场世界飞镖锦标赛」式机翻去掉现场再加标准前缀
+                    clean = re.sub(r"^现场\s*", "", clean)
+                    p["title"] = LIVE_PREFIX + clean
         elif p["_mark"] == "replay":
             replay_n += 1
             if not title.startswith(REPLAY_PREFIX):
