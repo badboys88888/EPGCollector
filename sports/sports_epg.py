@@ -70,19 +70,32 @@ def parse_guide(data, wanted):
             continue
         if p.get("channel") in wanted:
             title = p.findtext("title") or ""
+            # 光抓标题不够，简介/副标题一起抓（2026-12-27 用户定）：
+            # APTV 看不到简介，Emby 能看简介，所以简介完整保留输出，
+            # 同时把简介/副标题里的对阵补进标题给 APTV 看。
             # tvpassport 等源标题是泛称（Baloncesto NBA），对阵在 sub-title
             sub = (p.findtext("sub-title") or "").strip()
-            if sub and re.search(r"\bvs\.?\b", sub) and not re.search(
-                    r"\bvs\.?\b|对阵", title):
+            if sub and re.search(r"\bvs\.?\b|@|对阵", sub) and not re.search(
+                    r"\bvs\.?\b|@|对阵", title):
                 title = sub
             desc = p.findtext("desc") or ""
             # TSN 等源标题是泛称（Live: NBA Basketball），对阵在简介
-            # 「The Knicks host the Spurs in ...」里，拼进标题才看得出打谁
-            if re.match(r"^Live: .*\b(Basketball|Football|Hockey|Baseball)$",
-                        title.strip()):
+            # 「The Knicks host the Spurs in ...」/「X vs. Y」里，
+            # 拼进标题才看得出打谁（不只 Live: 泛称，短标题都适用）
+            if (len(title.strip()) <= 50 and not re.search(
+                    r"\bvs\.?\b|@|对阵", title)
+                    and not re.search(r"news|studio|magazine|show",
+                                      title, re.I)):
                 m = re.match(r"The (.+?) host the (.+?) in\b", desc.strip())
-                if m:
+                if m and len(m.group(1)) <= 40 and len(m.group(2)) <= 40:
                     title = f"{title.strip()}: {m.group(2)} vs {m.group(1)}"
+                else:
+                    m = re.search(
+                        r"\b([A-Z][\w.'-]+(?: [A-Z][\w.'-]+){0,3}) vs\.? "
+                        r"([A-Z][\w.'-]+(?: [A-Z][\w.'-]+){0,3})\b",
+                        desc.strip()[:200])
+                    if m:
+                        title = f"{title.strip()}: {m.group(1)} vs {m.group(2)}"
             cats = " / ".join((c.text or "").strip()
                                for c in p.findall("category") if c.text)
             progs.append({
@@ -1127,6 +1140,14 @@ _EVENT_PATTERNS = [
     (r"giro d'italia", "环意自行车赛"),
     (r"vuelta", "环西自行车赛"),
     (r"olympic|jeux olympiques", "奥运会"),
+    (r"gallagher prem|premiership rugby", "英超橄榄球"),
+    (r"top 14|top14", "法甲橄榄球Top14"),
+    (r"world darts|pdc world", "世界飞镖锦标赛"),
+    (r"world snooker|snooker world", "世界斯诺克锦标赛"),
+    (r"\bwnba\b", "WNBA"), (r"\bmls\b|major league soccer", "美职联"),
+    (r"euroleague", "欧洲篮球联赛"),
+    (r"college football", "大学橄榄球"),
+    (r"college basketball", "大学篮球"),
     (r"atp\b", "ATP网球"), (r"wta\b", "WTA网球"),
 ]
 _EVENT_RES = [(re.compile(rx, re.I), zh) for rx, zh in _EVENT_PATTERNS]
@@ -1245,7 +1266,7 @@ def translate_one(text):
 LIVE_PREFIX = "🔴现场直播 "
 REPLAY_PREFIX = "【重播】"
 _REPLAY_WORD_RE = re.compile(
-    r"重播|回放|集锦|回顾|精选|硬木经典|经典比赛|经典赛事|经典日"
+    r"重播|回放|集锦|亮点|回顾|精选|硬木经典|经典比赛|经典赛事|经典日"
     r"|replay|highlights|condensed", re.I)
 _LIVE_EXCLUDE_RE = re.compile(
     r"演播室|已验证直播|直播独家|独家报道|新闻|游戏中心|早间节目|直播间|赛前秀|赛前报道"
@@ -1306,42 +1327,155 @@ _GENERIC_LEAGUE2_RE = re.compile(
     r"^美式橄榄球[：:]\s*(NFL)$", re.I)
 
 
-def _clean_team(t):
-    t = (t or "").strip(" ，。：:")
-    # 简介开头常带场馆/报道前缀：卢卡斯石油体育场的辛辛那提猛虎队
-    t = re.sub(r"^.*?(?:体育场|球场|球馆)的", "", t)
-    t = re.sub(r"^(?:报道\s*)?NFL\s*中?", "", t, flags=re.I)
-    t = re.sub(r"^(?:报道|转播)\s*", "", t)
-    t = re.sub(r"在[^，。]{0,20}?(?:体育场|球场|球馆)$", "", t)
-    return t.strip()
+# 简介对阵提取（2026-12-27 用户定：光抓标题不够，简介一起抓）。
+# APTV 看不到简介、Emby 能看：简介完整保留在成品 desc 里供 Emby
+# 显示，同时把简介里的对阵补进标题供 APTV 看。所有泛称/短标题都
+# 适用，不只 NFL/NBA 联盟泛称；新闻/演播室/杂志类不补（简介里提
+# 到的对阵多半是新闻内容，不是本节目对阵），提取两侧做散文过滤，
+# 宁可不补不乱补。
+_TITLE_NO_ENRICH_RE = re.compile(
+    r"新闻|演播室|工作室|杂志|体育中心|故事|文档|纪录片|访谈|采访"
+    r"|前瞻|节目页面|电视指南|暂停|付费节目|下一场|收藏|电影", re.I)
+# 提取侧出现这些词说明是散文句子不是队名
+_PROSE_SIDE_RE = re.compile(
+    r"将在|已经|有机会|重温|经典的|上周|本周|作为|锁定|取得|连胜"
+    r"|最近|对决中|比赛中|举行|力争|带领|领衔|失利后|拉开|进行一场"
+    r"|期待|排名第|赛季|将于|20\d\d\s*年|频道信息|编辑|发现每一个"
+    r"|也更?精彩|的胜利|争夺|较量|伟大|参加角逐|在这里|拉开帷幕"
+    r"|闭幕海报|希望|渴望|击败|战胜|输给|赢得|全取|晋级|淘汰|获胜"
+    r"|我们看到|他在|戏剧|赞助人|权力交接|结束时|战绩|实力最弱|替补球员|竞争者|[（(]\d+\s*[-:]\s*\d+[）)]")
 
 
-def enrich_generic_league_title(title, desc):
-    """泛称标题 + 简介里有对阵 -> 标题带对阵；提取不到原样返回。"""
-    m = _GENERIC_LEAGUE_RE.match((title or "").strip()) or \
-        _GENERIC_LEAGUE2_RE.match((title or "").strip())
-    if not m or not desc:
-        return title
-    league = m.group(1).upper()
-    d = desc.strip()
-    pair = None
-    mm = re.search(r"(.{2,60}?)对阵\s*(.{2,60}?)(?=[，。；]|比赛|的比赛|$)", d)
-    if mm:
-        pair = (mm.group(1), mm.group(2))
+def _clean_side(t, left=True):
+    t = (t or "").strip(" ，。；：:、-–—")
+    if left:
+        # 只看最后一句/最后一个分句：前面多半是背景介绍
+        t = re.split(r"[。；]", t)[-1].strip()
+        if "，" in t:
+            tail = t.rsplit("，", 1)[-1].strip()
+            if len(tail) >= 2:
+                t = tail
+        t = re.sub(r"^(?:.*?)(?:决赛|半决赛|四分之一决赛|强赛|"
+                   r"第\s*\d+\s*场比赛|比赛|直播|现场直播|重播|广播重播)"
+                   r"[：:]\s*", "", t)
+        t = re.sub(r"^(?:决赛|半决赛|四分之一决赛)\s+", "", t)
+        t = re.sub(r"^(?:单打|双打|另外|收录有|今年的卫冕冠军|卫冕"
+                   r"(?:世界)?冠军)[：:]?\s*", "", t)
+        t = re.sub(r"^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日(?:起)?"
+                   r"[，,：:]?\s*", "", t)
+        t = re.sub(r"^.*?(?:海报是|举行的|拉开帷幕[，,]?)", "", t) \
+            if re.search(r"海报是|举行的", t) else t
+        t = re.sub(r"^(?:从|在|来自)[^，。]{0,30}?"
+                   r"(?:体育场|球场|球馆|中心|竞技场)(?:观看|举行)?\s*",
+                   "", t)
+        t = re.sub(r"^.*?(?:体育场|球场|球馆|竞技场|中心)的", "", t)
+        t = re.sub(r"^(?:报道|转播|直播|现场直播)[：:]?\s*", "", t)
+        t = re.sub(r"^(?:NHL|NBA|NFL|MLB)\s*(?:比赛|常规赛)(?:中)?"
+                   r"[，,]?\s*", "", t, flags=re.I)
+        t = re.sub(r"^(?:NHL|NBA|NFL|MLB)\s*中", "", t, flags=re.I)
+        t = re.sub(r"^这是.+?的(?=.+队)", "", t)
+        # 左侧尾巴的场馆/时间/赛事从句：X在Y体育场 / X将在Y中 / X于…日
+        for _ in range(3):
+            t2 = re.sub(
+                r"(?:将)?(?:在|于)[^，。]{1,30}?"
+                r"(?:体育场|球场|球馆|竞技场|中心|Arena|Stadium|Park|"
+                r"中|上|举行|以一场|第\s*\d+\s*(?:轮|周|日)|"
+                r"20\d\d\s*年[^，。]{0,15}?(?:日|周|轮))$",
+                "", t, flags=re.I)
+            t2 = re.sub(r"(?:将|在这里|主场|客场)$", "", t2)
+            if t2 == t:
+                break
+            t = t2.strip()
     else:
-        mm = re.search(r"(.{2,60}?)队(?:\([^)]*\))?与(.{2,40}?)队"
-                       r"(?:\([^)]*\))?(?:的比赛|比赛)", d)
-        if mm:
-            pair = (mm.group(1) + "队", mm.group(2) + "队")
+        t = re.split(r"[，。；]", t)[0].strip()
+        t = re.sub(r"^排名第\s*\d+\s*的", "", t)
+        t = re.sub(r"^(?:被看好的|积分榜榜首的|来自[^，。]{0,12}?的)", "", t)
+        if re.search(r"(?:巷|体育场|球场|球馆|竞技场|中心)的", t):
+            t = re.sub(r"^.*?(?:巷|体育场|球场|球馆|竞技场|中心)的", "", t)
+        t = re.sub(r"^(?:来自|在)[^，。]{0,25}?"
+                   r"(?:体育场|球场|球馆)的?", "", t)
+        t = re.sub(r"\s*(?:的比赛|比赛|参加.*|"
+                   r"在[^，。]{0,30}?(?:体育场|球场|球馆|竞技场|中心)"
+                   r"(?:举行|比赛)?|"
+                   r"[（(](?:上午|下午|晚上)?\s*[\d.:：]+\s*点?\s*开球[）)]|"
+                   r"[（(][^）)]*(?:体育场|Stadium|Arena|Park|Center|"
+                   r"Centre)[^）)]*[）)]|"
+                   r"\([^)]*(?:Stadium|Arena|Park|Center|Centre)[^)]*\))"
+                   r"\s*$", "", t, flags=re.I)
+    return t.strip(" ，。；：:、")
+
+
+def _valid_side(t):
+    if not (2 <= len(t) <= 40):
+        return False
+    if _NOT_TEAM_RE.search(t) or _PROSE_SIDE_RE.search(t):
+        return False
+    if re.search(r"[。；！？]", t) or t.count(" ") > 6:
+        return False
+    return True
+
+
+def _extract_desc_matchup(desc):
+    """中文简介里提取对阵双方，提取不到/像散文返回 None。"""
+    d = (desc or "").strip()
+    if not d:
+        return None
+    pats = [
+        # 牛仔队与美洲虎队在 NFL 常规赛中对阵
+        (r"(.{2,50}?)与(.{2,50}?)(?:在[^，。]{0,25}?)?对阵", False),
+        (r"(.{2,80}?)对阵\s*(.{2,80})", False),
+        (r"(.{2,80}?)(?:主场|客场)?迎战\s*(.{2,80})", False),
+        (r"(.{2,60}?)队(?:\([^)]*\))?与(.{2,40}?)队"
+         r"(?:\([^)]*\))?(?:的比赛|比赛)", True),
+    ]
+    for pat, add_team in pats:
+        m = re.search(pat, d)
+        if not m:
+            continue
+        a, b = _clean_side(m.group(1), True), _clean_side(m.group(2), False)
+        if add_team:
+            a, b = a + "队", b + "队"
+        if _valid_side(a) and _valid_side(b) and a != b:
+            return a, b
+    return None
+
+
+def enrich_title_from_desc(title, desc):
+    """泛称/短标题 + 简介里有对阵 -> 标题带对阵；否则原样返回。
+
+    简介本身不动（完整保留供 Emby 显示），这里只补标题给 APTV。
+    """
+    core = (title or "").strip()
+    if not core or not desc:
+        return title
+    # 标题已有对阵（对阵/迎战/vs/v/@/x/斜杠/破折号对阵键）不重复补
+    if re.search(r"对阵|迎战|VS|\bvs\.?\b|\bv\b|@|\bx\b|/|诉|与", core, re.I):
+        return title
+    _dash_tail = re.split(r"[-–—]", core)[-1].strip()
+    if re.search(r"[-–—]", core) and not re.search(
+            r"经典|集锦|亮点|回顾", _dash_tail):
+        return title
+    if _matchup_key(re.sub(r"^(🔴现场直播\s*|【重播】)", "", core)):
+        return title
+    if _TITLE_NO_ENRICH_RE.search(core) or len(core) > 42:
+        return title
+    pair = _extract_desc_matchup(desc)
     if not pair:
         return title
-    a, b = _clean_team(pair[0]), _clean_team(pair[1])
-    # 左队在场馆前被截断等情况：太短或带节目词就不硬凑
-    if len(a) < 2 or len(b) < 2 or _NOT_TEAM_RE.search(a) or \
-            _NOT_TEAM_RE.search(b):
+    a, b = pair
+    # 标题里已经写了其中一方，多半是已具体化的标题，不硬凑
+    bare = re.sub(r"\([^)]*\)|（[^）]*）", "", core)
+    if (len(a) >= 3 and a[:3] in bare) or (len(b) >= 3 and b[:3] in bare):
         return title
-    # 简介里对阵后常跟英文原名括号，保留在队名后（与其它标题口径一致）
-    return f"{league} {a}对阵{b}"
+    m = _GENERIC_LEAGUE_RE.match(core) or _GENERIC_LEAGUE2_RE.match(core)
+    if m:
+        return f"{m.group(1).upper()} {a}对阵{b}"
+    new = f"{core}：{a}对阵{b}"
+    return new if len(new) <= 84 else title
+
+
+# 旧名保留（管线内外可能引用）
+enrich_generic_league_title = enrich_title_from_desc
 
 
 def mark_live_replay(items):
@@ -1401,10 +1535,24 @@ def mark_live_replay(items):
             and not re.search(r"news|cnn", p["channel"], re.I)
             and (p["_mu"] or "对阵" in title or title.rstrip().endswith("直播")
                  or "锦标赛" in title))
+        # 简介一起参与直播判定（2026-12-27 用户定）：简介明写直播/
+        # 现场直播且是对阵/决赛/锦标赛赛事的标直播，新闻演播室除外
         desc_live = (
-            _DESC_LIVE_RE.match(desc)
-            and ("对阵" in title or "对阵" in desc or "迎战" in desc)
-            and not re.search(r"新闻|杂志|演播室", desc[:30]))
+            (_DESC_LIVE_RE.match(desc)
+             or "现场直播" in desc[:60]
+             or re.search(r"(?:决赛|锦标赛|比赛)现场直播", desc))
+            and ("对阵" in title or "对阵" in desc or "迎战" in desc
+                 or "决赛" in title or "锦标赛" in title
+                 or "决赛" in desc[:60])
+            and not _REPLAY_WORD_RE.search(title)
+            and not re.search(r"新闻|杂志|演播室|工作室|抽签", desc[:40])
+            and not re.search(r"news|cnn", p["channel"], re.I))
+        # 简介明写重播（重播：/广播重播：/完整比赛重播）且标题是对阵
+        # 赛事的标重播，不靠标题猜
+        desc_replay = (
+            re.match(r"^(?:广播)?重播[：:]", desc)
+            or "完整比赛重播" in desc
+            or re.search(r"比赛重播[。．.]?$", desc[:80]))
         # NFL Network / Sky Sports NFL 是联盟台：完整对阵时段落在美东
         # 比赛窗口（UTC 17:00–次日 03:00，即美东中午–晚间）且不是
         # 同对阵重播桶的，按直播标。源标题泛称、无 Live 字样，靠
@@ -1422,7 +1570,9 @@ def mark_live_replay(items):
         redzone_live = (
             "RedZone" in title and "直播" in title
             and "现场直播" in desc)
-        if (p["_mark"] == "live" or explicit_live or desc_live
+        if desc_replay and not explicit_live:
+            p["_mark"] = "replay"
+        elif (p["_mark"] == "live" or explicit_live or desc_live
                 or nfl_league_live or redzone_live):
             p["_mark"] = "live"
         elif _REPLAY_WORD_RE.search(title):
@@ -1590,21 +1740,26 @@ def main():
     print(f"translated new={new_translated} cache={len(cache)}")
 
     # 翻译后统一判定直播/重播并加标题前缀
-    event_n = 0
+    # 简介完整保留在 desc 输出（Emby 能显示简介），同时用简介补
+    # 标题对阵/赛事/直播判定（APTV 看不到简介，只看标题）
+    event_n = enrich_n = 0
     for p in progs:
         # 缓存命中也过 fix_terms，旧缓存里的机翻笑话（如气球对决）自动修正
         orig_title, orig_desc = p["title"], p["desc"]
         p["title"] = fix_terms(p["title"], cache.get(p["title"], p["title"]))
         p["desc"] = fix_terms(p["desc"], cache.get(p["desc"], p["desc"])) if p["desc"] else ""
-        # 赛事名提到标题前（源里真有才加，没有不编）
+        # 赛事名提到标题前（源标题/副标题/分类/简介里真有才加，没有不编）
         ev = extract_event(orig_title, p.get("sub", ""), p.get("cat", ""),
                            orig_desc, p["title"])
         p["_event"] = ev
         if ev:
             p["title"] = ev + " " + p["title"]
             event_n += 1
-        p["title"] = enrich_generic_league_title(p["title"], p["desc"])
-    print(f"event prefix added={event_n}")
+        enriched = enrich_title_from_desc(p["title"], p["desc"])
+        if enriched != p["title"]:
+            enrich_n += 1
+            p["title"] = enriched
+    print(f"event prefix added={event_n} desc-matchup enriched={enrich_n}")
     live_n, replay_n = mark_live_replay(progs)
     for p in progs:
         p.pop("_event", None); p.pop("sub", None); p.pop("cat", None)
@@ -1637,6 +1792,8 @@ def main():
         "programmes": len(progs),
         "per_source": per_source,
         "new_translated": new_translated,
+        "desc_matchup_enriched": enrich_n,
+        "programmes_with_desc": sum(1 for p in progs if p["desc"]),
         "marked_live": live_n,
         "marked_replay": replay_n,
         "cache_size": len(cache),
