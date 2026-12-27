@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-27T04:10:48Z",
- "channels_total": 797,
- "channels_covered": 641,
- "programmes": 31160,
+ "updated_utc": "2026-12-27T06:02:53Z",
+ "channels_total": 831,
+ "channels_covered": 678,
+ "programmes": 33417,
  "per_source": {
   "kanya-us": {
    "ok": true,
@@ -13,8 +13,8 @@
   "broadcastatlas": {
    "ok": true,
    "channels": 72,
-   "programmes": 1778,
-   "new_programmes": 1471
+   "programmes": 1705,
+   "new_programmes": 1458
   },
   "extra:airtelxstream.in.xml": {
    "ok": true,
@@ -37,14 +37,14 @@
   "extra:beinsports.com.tr.xml": {
    "ok": true,
    "channels": 4,
-   "programmes": 44,
-   "new_programmes": 44
+   "programmes": 41,
+   "new_programmes": 41
   },
   "extra:beinsports.com.xml": {
    "ok": true,
    "channels": 1,
-   "programmes": 41,
-   "new_programmes": 40
+   "programmes": 39,
+   "new_programmes": 38
   },
   "extra:cableplus.com.uy.fb.xml": {
    "ok": true,
@@ -55,14 +55,14 @@
   "extra:canalplus.com.xml": {
    "ok": true,
    "channels": 28,
-   "programmes": 486,
-   "new_programmes": 436
+   "programmes": 305,
+   "new_programmes": 260
   },
   "extra:dazn.com.xml": {
    "ok": true,
    "channels": 8,
-   "programmes": 334,
-   "new_programmes": 334
+   "programmes": 325,
+   "new_programmes": 325
   },
   "extra:distro.tv.fb.xml": {
    "ok": true,
@@ -97,14 +97,14 @@
   "extra:epgshare01.online.xml": {
    "ok": true,
    "channels": 15,
-   "programmes": 277,
-   "new_programmes": 277
+   "programmes": 391,
+   "new_programmes": 391
   },
   "extra:foxtel.com.au.fb.xml": {
    "ok": true,
    "channels": 1,
-   "programmes": 72,
-   "new_programmes": 70
+   "programmes": 68,
+   "new_programmes": 66
   },
   "extra:freeview.co.uk.xml": {
    "ok": true,
@@ -121,8 +121,8 @@
   "extra:gatotv.com.xml": {
    "ok": true,
    "channels": 11,
-   "programmes": 462,
-   "new_programmes": 422
+   "programmes": 464,
+   "new_programmes": 362
   },
   "extra:gigatv.3bbtv.co.th.xml": {
    "ok": true,
@@ -134,7 +134,7 @@
    "ok": true,
    "channels": 10,
    "programmes": 538,
-   "new_programmes": 512
+   "new_programmes": 513
   },
   "extra:horizon.tv.fb.xml": {
    "ok": true,
@@ -151,14 +151,14 @@
   "extra:i.mjh.nz.xml": {
    "ok": true,
    "channels": 23,
-   "programmes": 393,
-   "new_programmes": 359
+   "programmes": 378,
+   "new_programmes": 356
   },
   "extra:ipko.tv.xml": {
    "ok": true,
    "channels": 1,
-   "programmes": 36,
-   "new_programmes": 35
+   "programmes": 35,
+   "new_programmes": 34
   },
   "extra:m.tv.sms.cz.xml": {
    "ok": true,
@@ -188,7 +188,7 @@
    "ok": true,
    "channels": 15,
    "programmes": 177,
-   "new_programmes": 154
+   "new_programmes": 155
   },
   "extra:musor.tv.xml": {
    "ok": true,
@@ -200,7 +200,7 @@
    "ok": true,
    "channels": 5,
    "programmes": 108,
-   "new_programmes": 75
+   "new_programmes": 101
   },
   "extra:orangetv.orange.es.xml": {
    "ok": true,
@@ -212,13 +212,13 @@
    "ok": true,
    "channels": 6,
    "programmes": 212,
-   "new_programmes": 185
+   "new_programmes": 184
   },
   "extra:programacion.tcc.com.uy.xml": {
    "ok": true,
    "channels": 2,
-   "programmes": 35,
-   "new_programmes": 34
+   "programmes": 34,
+   "new_programmes": 33
   },
   "extra:programetv.ro.xml": {
    "ok": true,
@@ -259,8 +259,8 @@
   "extra:teliatv.ee.xml": {
    "ok": true,
    "channels": 2,
-   "programmes": 90,
-   "new_programmes": 88
+   "programmes": 91,
+   "new_programmes": 89
   },
   "extra:tivie.id.xml": {
    "ok": true,
@@ -271,8 +271,8 @@
   "extra:tv.blue.ch.xml": {
    "ok": true,
    "channels": 11,
-   "programmes": 291,
-   "new_programmes": 284
+   "programmes": 294,
+   "new_programmes": 287
   },
   "extra:tv.cctv.com.xml": {
    "ok": true,
@@ -283,8 +283,8 @@
   "extra:tv.nu.xml": {
    "ok": true,
    "channels": 9,
-   "programmes": 76,
-   "new_programmes": 76
+   "programmes": 25,
+   "new_programmes": 25
   },
   "extra:tvgids.nl.xml": {
    "ok": true,
@@ -295,8 +295,8 @@
   "extra:tvguide.ie.xml": {
    "ok": true,
    "channels": 2,
-   "programmes": 94,
-   "new_programmes": 94
+   "programmes": 92,
+   "new_programmes": 92
   },
   "extra:tvireland.ie.fb.xml": {
    "ok": true,
@@ -307,14 +307,14 @@
   "extra:tvpassport.com.xml": {
    "ok": true,
    "channels": 6,
-   "programmes": 274,
-   "new_programmes": 273
+   "programmes": 272,
+   "new_programmes": 272
   },
   "extra:tvplus.com.tr.fb.xml": {
    "ok": true,
    "channels": 2,
-   "programmes": 137,
-   "new_programmes": 135
+   "programmes": 133,
+   "new_programmes": 131
   },
   "extra:tvplus.com.tr.xml": {
    "ok": true,
@@ -343,20 +343,20 @@
   "extra:watchyour.tv.xml": {
    "ok": true,
    "channels": 3,
-   "programmes": 21,
-   "new_programmes": 21
+   "programmes": 96,
+   "new_programmes": 96
   },
   "remap:epgshare-us2": {
    "ok": true,
-   "channels": 15,
-   "programmes": 1330,
-   "new_programmes": 1330
+   "channels": 22,
+   "programmes": 1899,
+   "new_programmes": 1899
   },
   "remap:kanya-us-remap": {
    "ok": true,
    "channels": 5,
    "programmes": 267,
-   "new_programmes": 224
+   "new_programmes": 232
   },
   "remap:epgshare-br1": {
    "ok": true,
@@ -367,38 +367,38 @@
   "remap:epgshare-us-sports1": {
    "ok": true,
    "channels": 60,
-   "programmes": 1613,
-   "new_programmes": 1613
+   "programmes": 1662,
+   "new_programmes": 1662
   },
   "remap:xmltvfr": {
    "ok": true,
    "channels": 62,
-   "programmes": 3704,
-   "new_programmes": 3695
+   "programmes": 3586,
+   "new_programmes": 3578
   },
   "remap:open-epg-fr": {
    "ok": true,
    "channels": 6,
-   "programmes": 432,
-   "new_programmes": 432
+   "programmes": 420,
+   "new_programmes": 420
   },
   "remap:epgshare-fr1": {
    "ok": true,
-   "channels": 1,
-   "programmes": 57,
-   "new_programmes": 57
+   "channels": 2,
+   "programmes": 95,
+   "new_programmes": 95
   },
   "remap:epgshare-ae1": {
    "ok": true,
-   "channels": 12,
-   "programmes": 665,
-   "new_programmes": 665
+   "channels": 15,
+   "programmes": 885,
+   "new_programmes": 885
   },
   "remap:epgshare-de1": {
    "ok": true,
    "channels": 38,
-   "programmes": 1960,
-   "new_programmes": 1954
+   "programmes": 1709,
+   "new_programmes": 1674
   },
   "remap:epgshare-it1": {
    "ok": true,
@@ -410,13 +410,13 @@
    "ok": true,
    "channels": 26,
    "programmes": 1354,
-   "new_programmes": 1311
+   "new_programmes": 1319
   },
   "remap:epgshare-nl1": {
    "ok": true,
    "channels": 13,
    "programmes": 1292,
-   "new_programmes": 1257
+   "new_programmes": 1277
   },
   "remap:epgshare-uk1": {
    "ok": true,
@@ -428,7 +428,7 @@
    "ok": true,
    "channels": 1,
    "programmes": 133,
-   "new_programmes": 74
+   "new_programmes": 85
   },
   "remap:iptv-epg-om": {
    "ok": true,
@@ -445,8 +445,8 @@
   "remap:iptv-epg-hk": {
    "ok": true,
    "channels": 4,
-   "programmes": 547,
-   "new_programmes": 547
+   "programmes": 548,
+   "new_programmes": 548
   },
   "remap:iptv-epg-cl": {
    "ok": true,
@@ -475,26 +475,26 @@
   "remap:epgshare-dk1": {
    "ok": true,
    "channels": 5,
-   "programmes": 352,
-   "new_programmes": 352
+   "programmes": 348,
+   "new_programmes": 348
   },
   "remap:epgshare-tr1": {
    "ok": true,
-   "channels": 4,
-   "programmes": 191,
-   "new_programmes": 191
+   "channels": 5,
+   "programmes": 238,
+   "new_programmes": 238
   },
   "remap:epgshare-au1": {
    "ok": true,
    "channels": 2,
-   "programmes": 244,
-   "new_programmes": 244
+   "programmes": 204,
+   "new_programmes": 204
   },
   "remap:epgshare-sg1": {
    "ok": true,
-   "channels": 4,
-   "programmes": 137,
-   "new_programmes": 137
+   "channels": 5,
+   "programmes": 196,
+   "new_programmes": 196
   },
   "remap:epgshare-pt1": {
    "ok": true,
@@ -505,8 +505,8 @@
   "remap:epgshare-ca2": {
    "ok": true,
    "channels": 13,
-   "programmes": 1193,
-   "new_programmes": 1193
+   "programmes": 1221,
+   "new_programmes": 1221
   },
   "remap:epgshare-hr1": {
    "ok": true,
@@ -517,8 +517,8 @@
   "remap:epgshare-rs1": {
    "ok": true,
    "channels": 4,
-   "programmes": 272,
-   "new_programmes": 272
+   "programmes": 316,
+   "new_programmes": 316
   },
   "remap:epgshare-bg1": {
    "ok": true,
@@ -534,15 +534,15 @@
   },
   "remap:epgshare-be2": {
    "ok": true,
-   "channels": 2,
-   "programmes": 48,
-   "new_programmes": 48
+   "channels": 3,
+   "programmes": 129,
+   "new_programmes": 129
   },
   "remap:epgshare-pl1": {
    "ok": true,
    "channels": 8,
-   "programmes": 725,
-   "new_programmes": 725
+   "programmes": 736,
+   "new_programmes": 736
   },
   "remap:epgshare-hu1": {
    "ok": true,
@@ -553,26 +553,94 @@
   "remap:epgshare-al1": {
    "ok": true,
    "channels": 7,
-   "programmes": 134,
-   "new_programmes": 134
+   "programmes": 130,
+   "new_programmes": 130
   },
   "remap:epgshare-in1": {
    "ok": true,
    "channels": 3,
-   "programmes": 318,
-   "new_programmes": 318
+   "programmes": 314,
+   "new_programmes": 314
   },
   "remap:epgshare-se1": {
    "ok": true,
    "channels": 3,
-   "programmes": 170,
-   "new_programmes": 170
+   "programmes": 161,
+   "new_programmes": 161
+  },
+  "remap:iptv-epg-ae": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 91,
+   "new_programmes": 91
+  },
+  "remap:iptv-epg-be": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 26,
+   "new_programmes": 26
+  },
+  "remap:iptv-epg-bg": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 63,
+   "new_programmes": 63
+  },
+  "remap:iptv-epg-ch": {
+   "ok": true,
+   "channels": 2,
+   "programmes": 63,
+   "new_programmes": 63
+  },
+  "remap:iptv-epg-hu": {
+   "ok": true,
+   "channels": 2,
+   "programmes": 242,
+   "new_programmes": 242
+  },
+  "remap:iptv-epg-no": {
+   "ok": true,
+   "channels": 2,
+   "programmes": 177,
+   "new_programmes": 177
+  },
+  "remap:iptv-epg-pk": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 94,
+   "new_programmes": 94
+  },
+  "remap:iptv-epg-rs": {
+   "ok": true,
+   "channels": 3,
+   "programmes": 160,
+   "new_programmes": 160
+  },
+  "remap:iptv-epg-tr": {
+   "ok": true,
+   "channels": 5,
+   "programmes": 277,
+   "new_programmes": 186
+  },
+  "remap:iptv-epg-ru": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 112,
+   "new_programmes": 112
+  },
+  "remap:epgshare-ua1": {
+   "ok": true,
+   "channels": 1,
+   "programmes": 21,
+   "new_programmes": 21
   }
  },
- "new_translated": 3666,
- "marked_live": 239,
- "marked_replay": 5347,
- "cache_size": 23514,
+ "new_translated": 5781,
+ "desc_matchup_enriched": 171,
+ "programmes_with_desc": 24970,
+ "marked_live": 718,
+ "marked_replay": 7288,
+ "cache_size": 29295,
  "missing_channels": [
   "30AGolfKingdom.us@SD",
   "5Gold.il@SD",
@@ -667,10 +735,8 @@
   "PersianaFight.fr@HD",
   "PickleballNow.in@SD",
   "PickleballTV.us@HD",
-  "PlutoTVSport.de@IT",
   "PremierSports.ph@SD",
   "PremierSports2.ph@SD",
-  "PrimaSport5.ro@HD",
   "PrimaSportCzechia.cz@SD",
   "Prime.sy@HD",
   "QazSport.kz@SD",
@@ -708,7 +774,6 @@
   "TJKTV.tr@SD",
   "TRSport.it@SD",
   "TSports7.th@SD",
-  "TV4Tennis.se@SD",
   "TVRSport.ro@SD",
   "TVSBowlingNetwork.us@SD",
   "TVSSports.us@SD",
