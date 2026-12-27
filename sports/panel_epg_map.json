@@ -1916,6 +1916,66 @@
   {
    "id": "StarSports1Tamil.in@SD",
    "name": "Star Sports 1 Tamil"
+  },
+  {
+   "id": "CanalPlus.fr@SD",
+   "name": "Canal+ FR"
+  },
+  {
+   "id": "CanalPlusSport.cz@SD",
+   "name": "Canal+ Sport CZ"
+  },
+  {
+   "id": "CanalPlusSport2.cz@SD",
+   "name": "Canal+ Sport 2 CZ"
+  },
+  {
+   "id": "CanalPlusSport3.cz@SD",
+   "name": "Canal+ Sport 3 CZ"
+  },
+  {
+   "id": "CanalPlusSport4.cz@SD",
+   "name": "Canal+ Sport 4 CZ"
+  },
+  {
+   "id": "CanalPlusSport5.cz@SD",
+   "name": "Canal+ Sport 5 CZ"
+  },
+  {
+   "id": "CanalPlusSport6.cz@SD",
+   "name": "Canal+ Sport 6 CZ"
+  },
+  {
+   "id": "CanalPlusSport7.cz@SD",
+   "name": "Canal+ Sport 7 CZ"
+  },
+  {
+   "id": "CanalPlusSport8.cz@SD",
+   "name": "Canal+ Sport 8 CZ"
+  },
+  {
+   "id": "CanalPlusSport2.pl@SD",
+   "name": "Canal+ Sport 2 PL"
+  },
+  {
+   "id": "CanalPlusSport3.pl@SD",
+   "name": "Canal+ Sport 3 PL"
+  },
+  {
+   "id": "CanalPlusSport4.pl@SD",
+   "name": "Canal+ Sport 4 PL"
+  },
+  {
+   "id": "CanalPlusSport5.pl@SD",
+   "name": "Canal+ Sport 5 PL"
+  },
+  {
+   "id": "CanalPlusSport360.pl@SD",
+   "name": "Canal+ Sport 360 PL"
+  },
+  {
+   "id": "CanalPlusSport6.af",
+   "name": "Canal+ Sport 6 AF"
   }
  ],
  "remap_sources": [
@@ -2109,7 +2169,8 @@
     "EvenementsSports4KUHD.fr": "EvenementsSports4KUHD.fr",
     "DAZN.fr": "DAZN1.fr@SD",
     "DAZN2.fr": "DAZN2.fr@SD",
-    "CanalPlusFoot.fr": "CanalPlusFoot.fr@SD"
+    "CanalPlusFoot.fr": "CanalPlusFoot.fr@SD",
+    "CanalPlus.fr": "CanalPlus.fr@SD"
    },
    "days": 4
   },
@@ -2388,7 +2449,15 @@
     "Oneplay.Sport.1.cz": "OneplaySport1.cz@SD",
     "Oneplay.Sport.2.cz": "OneplaySport2.cz@SD",
     "Oneplay.Sport.3.cz": "OneplaySport3.cz@SD",
-    "Oneplay.Sport.4.cz": "OneplaySport4.cz@SD"
+    "Oneplay.Sport.4.cz": "OneplaySport4.cz@SD",
+    "Canal.plus.Sport.CZ.cz": "CanalPlusSport.cz@SD",
+    "Canal.plus.Sport.2.cz": "CanalPlusSport2.cz@SD",
+    "Canal.plus.Sport.3.cz": "CanalPlusSport3.cz@SD",
+    "Canal.plus.Sport.4.cz": "CanalPlusSport4.cz@SD",
+    "Canal.plus.Sport.5.cz": "CanalPlusSport5.cz@SD",
+    "Canal.plus.Sport.6.cz": "CanalPlusSport6.cz@SD",
+    "Canal+.Sport.7.cz": "CanalPlusSport7.cz@SD",
+    "Canal+.Sport.8.cz": "CanalPlusSport8.cz@SD"
    },
    "days": 4
   },
@@ -2534,7 +2603,17 @@
     "Polsat.Sport.Premium.1.pl": "PolsatSportPremium1.pl@SD",
     "Polsat.Sport.Premium.2.pl": "PolsatSportPremium2.pl@SD",
     "TVP.Sport.pl": "TVPSport.pl@SD",
-    "CANAL+.Sport.pl": "CanalPlusSport1.pl@SD"
+    "CANAL+.Sport.pl": "CanalPlusSport1.pl@SD",
+    "CANAL+.Sport.2.HD.pl": "CanalPlusSport2.pl@SD",
+    "CANAL+.Sport.2.pl": "CanalPlusSport2.pl@SD",
+    "CANAL+.Sport.3.HD.pl": "CanalPlusSport3.pl@SD",
+    "CANAL+.Sport.3.pl": "CanalPlusSport3.pl@SD",
+    "CANAL+.Sport.4.HD.pl": "CanalPlusSport4.pl@SD",
+    "CANAL+.Sport.4.pl": "CanalPlusSport4.pl@SD",
+    "CANAL+.Sport.5.HD.pl": "CanalPlusSport5.pl@SD",
+    "CANAL+.Sport.5.pl": "CanalPlusSport5.pl@SD",
+    "CANAL+.360.HD.pl": "CanalPlusSport360.pl@SD",
+    "CANAL+.360.pl": "CanalPlusSport360.pl@SD"
    },
    "days": 4
   },
@@ -2693,6 +2772,33 @@
     "StarSportsSelect2.in": "StarSportsSelect2.in@SD",
     "StarSports1Hindi.in": "StarSports1Hindi.in@SD",
     "StarSports1Tamil.in": "StarSports1Tamil.in@SD"
+   }
+  },
+  {
+   "name": "iptv-epg-cz",
+   "url": "https://iptv-epg.org/files/epg-cz.xml.gz",
+   "days": 4,
+   "map": {
+    "CanalplusSportCZ.cz": "CanalPlusSport.cz@SD",
+    "CanalplusSport2.cz": "CanalPlusSport2.cz@SD",
+    "CanalplusSport4.cz": "CanalPlusSport4.cz@SD",
+    "CanalplusSport5.cz": "CanalPlusSport5.cz@SD",
+    "CanalplusSport6.cz": "CanalPlusSport6.cz@SD",
+    "CanalplusSport7.cz": "CanalPlusSport7.cz@SD",
+    "CanalplusSport8.cz": "CanalPlusSport8.cz@SD"
+   }
+  },
+  {
+   "name": "iptv-epg-pl",
+   "url": "https://iptv-epg.org/files/epg-pl.xml.gz",
+   "days": 4,
+   "map": {
+    "canalplussporthd.pl": "CanalPlusSport1.pl@SD",
+    "canalplussport2hd.pl": "CanalPlusSport2.pl@SD",
+    "canalplussport3hd.pl": "CanalPlusSport3.pl@SD",
+    "canalplussport4hd.pl": "CanalPlusSport4.pl@SD",
+    "canalplussport5.pl": "CanalPlusSport5.pl@SD",
+    "canalplussport6.pl": "CanalPlusSport6.pl@SD"
    }
   }
  ],
