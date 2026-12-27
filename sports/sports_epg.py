@@ -1300,8 +1300,8 @@ def _matchup_key(title):
 # 「NFL 国家橄榄球联盟」没提直播，用户当场指出）。
 _GENERIC_LEAGUE_RE = re.compile(
     r"^(?:直播[：:]\s*)?(NFL|NBA|NHL|MLB|WNBA|NCAA)"
-    r"(?:\s*(?:国家橄榄球联盟|橄榄球|篮球|冰球|棒球|Football|Basketball|"
-    r"Hockey|Baseball))?(?:\s*\d{2}/\d{2})?$", re.I)
+    r"(?:\s*(?:直播)?(?:美国|国家)?(?:橄榄球联盟|橄榄球|篮球|冰球|棒球|"
+    r"Football|Basketball|Hockey|Baseball))?(?:\s*\d{2}/\d{2})?$", re.I)
 _GENERIC_LEAGUE2_RE = re.compile(
     r"^美式橄榄球[：:]\s*(NFL)$", re.I)
 
@@ -1599,11 +1599,11 @@ def main():
         # 赛事名提到标题前（源里真有才加，没有不编）
         ev = extract_event(orig_title, p.get("sub", ""), p.get("cat", ""),
                            orig_desc, p["title"])
-        p["title"] = enrich_generic_league_title(p["title"], p["desc"])
         p["_event"] = ev
         if ev:
             p["title"] = ev + " " + p["title"]
             event_n += 1
+        p["title"] = enrich_generic_league_title(p["title"], p["desc"])
     print(f"event prefix added={event_n}")
     live_n, replay_n = mark_live_replay(progs)
     for p in progs:
