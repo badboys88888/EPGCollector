@@ -1294,6 +1294,56 @@ def _matchup_key(title):
     return tuple(sorted(pair))
 
 
+# 泛称联赛标题（NFL Football / NFL 国家橄榄球联盟）对阵只在简介里：
+# 不提取进标题，用户看不出打谁，直播判定也够不着（2026-12-27
+# NFL Network 正直播华盛顿指挥官对阵明尼苏达维京人，标题只写
+# 「NFL 国家橄榄球联盟」没提直播，用户当场指出）。
+_GENERIC_LEAGUE_RE = re.compile(
+    r"^(?:直播[：:]\s*)?(NFL|NBA|NHL|MLB|WNBA|NCAA)"
+    r"(?:\s*(?:国家橄榄球联盟|橄榄球|篮球|冰球|棒球|Football|Basketball|"
+    r"Hockey|Baseball))?(?:\s*\d{2}/\d{2})?$", re.I)
+_GENERIC_LEAGUE2_RE = re.compile(
+    r"^美式橄榄球[：:]\s*(NFL)$", re.I)
+
+
+def _clean_team(t):
+    t = (t or "").strip(" ，。：:")
+    # 简介开头常带场馆/报道前缀：卢卡斯石油体育场的辛辛那提猛虎队
+    t = re.sub(r"^.*?(?:体育场|球场|球馆)的", "", t)
+    t = re.sub(r"^(?:报道\s*)?NFL\s*中?", "", t, flags=re.I)
+    t = re.sub(r"^(?:报道|转播)\s*", "", t)
+    t = re.sub(r"在[^，。]{0,20}?(?:体育场|球场|球馆)$", "", t)
+    return t.strip()
+
+
+def enrich_generic_league_title(title, desc):
+    """泛称标题 + 简介里有对阵 -> 标题带对阵；提取不到原样返回。"""
+    m = _GENERIC_LEAGUE_RE.match((title or "").strip()) or \
+        _GENERIC_LEAGUE2_RE.match((title or "").strip())
+    if not m or not desc:
+        return title
+    league = m.group(1).upper()
+    d = desc.strip()
+    pair = None
+    mm = re.search(r"(.{2,60}?)对阵\s*(.{2,60}?)(?=[，。；]|比赛|的比赛|$)", d)
+    if mm:
+        pair = (mm.group(1), mm.group(2))
+    else:
+        mm = re.search(r"(.{2,60}?)队(?:\([^)]*\))?与(.{2,40}?)队"
+                       r"(?:\([^)]*\))?(?:的比赛|比赛)", d)
+        if mm:
+            pair = (mm.group(1) + "队", mm.group(2) + "队")
+    if not pair:
+        return title
+    a, b = _clean_team(pair[0]), _clean_team(pair[1])
+    # 左队在场馆前被截断等情况：太短或带节目词就不硬凑
+    if len(a) < 2 or len(b) < 2 or _NOT_TEAM_RE.search(a) or \
+            _NOT_TEAM_RE.search(b):
+        return title
+    # 简介里对阵后常跟英文原名括号，保留在队名后（与其它标题口径一致）
+    return f"{league} {a}对阵{b}"
+
+
 def mark_live_replay(items):
     """items: [{channel,start,stop,title,desc}]（中文标题），原地加前缀。
 
@@ -1355,7 +1405,25 @@ def mark_live_replay(items):
             _DESC_LIVE_RE.match(desc)
             and ("对阵" in title or "对阵" in desc or "迎战" in desc)
             and not re.search(r"新闻|杂志|演播室", desc[:30]))
-        if p["_mark"] == "live" or explicit_live or desc_live:
+        # NFL Network / Sky Sports NFL 是联盟台：完整对阵时段落在美东
+        # 比赛窗口（UTC 17:00–次日 03:00，即美东中午–晚间）且不是
+        # 同对阵重播桶的，按直播标。源标题泛称、无 Live 字样，靠
+        # 多台同播（≥3）够不着（独家场次常只有 1–2 台同播）。
+        # 白天 UTC 时段（美东清晨）多为重播，不标。
+        nfl_league_live = (
+            p["channel"] in ("NFLNetwork.us@SD", "SkySportsNFL.gb@SD")
+            and p["_mu"] and p["_dur"] and p["_dur"] >= 120
+            and not p.get("_repeat")
+            and not _REPLAY_WORD_RE.search(title)
+            and p["_start"] is not None
+            and (time.gmtime(p["_start"]).tm_hour >= 17
+                 or time.gmtime(p["_start"]).tm_hour <= 2))
+        # NFL RedZone 标题「直播：NFL RedZone」无对阵、简介明写现场直播
+        redzone_live = (
+            "RedZone" in title and "直播" in title
+            and "现场直播" in desc)
+        if (p["_mark"] == "live" or explicit_live or desc_live
+                or nfl_league_live or redzone_live):
             p["_mark"] = "live"
         elif _REPLAY_WORD_RE.search(title):
             p["_mark"] = "replay"
@@ -1531,6 +1599,7 @@ def main():
         # 赛事名提到标题前（源里真有才加，没有不编）
         ev = extract_event(orig_title, p.get("sub", ""), p.get("cat", ""),
                            orig_desc, p["title"])
+        p["title"] = enrich_generic_league_title(p["title"], p["desc"])
         p["_event"] = ev
         if ev:
             p["title"] = ev + " " + p["title"]
