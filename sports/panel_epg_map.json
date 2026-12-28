@@ -1976,6 +1976,14 @@
   {
    "id": "CanalPlusSport6.af",
    "name": "Canal+ Sport 6 AF"
+  },
+  {
+   "id": "PremierSport1.cz@SD",
+   "name": "Premier Sport 1 CZ"
+  },
+  {
+   "id": "PremierSport2.cz@SD",
+   "name": "Premier Sport 2 CZ"
   }
  ],
  "remap_sources": [
@@ -2457,7 +2465,9 @@
     "Canal.plus.Sport.5.cz": "CanalPlusSport5.cz@SD",
     "Canal.plus.Sport.6.cz": "CanalPlusSport6.cz@SD",
     "Canal+.Sport.7.cz": "CanalPlusSport7.cz@SD",
-    "Canal+.Sport.8.cz": "CanalPlusSport8.cz@SD"
+    "Canal+.Sport.8.cz": "CanalPlusSport8.cz@SD",
+    "Premier.Sport.1.cz": "PremierSport1.cz@SD",
+    "PREMIER.SPORT.2.CZ.cz": "PremierSport2.cz@SD"
    },
    "days": 4
   },
@@ -3258,6 +3268,8 @@
   "Sky Sports+ GB": "SkySportsPlus.gb@SD",
   "Sky Sports+ UK": "SkySportsPlus.gb@SD",
   "Sky Sports NFL GB": "SkySportsNFL.gb@SD",
-  "Sky Sports NFL UK": "SkySportsNFL.gb@SD"
+  "Sky Sports NFL UK": "SkySportsNFL.gb@SD",
+  "Premier Sport 1 CZ": "PremierSport1.cz@SD",
+  "Premier Sport 2 CZ": "PremierSport2.cz@SD"
  }
 }
