@@ -1,0 +1,40 @@
+name: SMT EPG
+
+# Builds smt/smt-epg.xml.gz from smt/mapping.json alone.
+# No SMT list, no TID, no stream URLs are involved.
+on:
+  schedule:
+    - cron: "10 20 * * *"     # 每天 04:10 北京时间
+  workflow_dispatch:
+
+jobs:
+  smt-epg:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore translate cache
+        uses: actions/cache@v4
+        with:
+          path: smt/translate_cache.json
+          key: smt-translate-${{ github.run_id }}
+          restore-keys: |
+            smt-translate-
+
+      - name: Run refresh_smt_epg.py --epg-only
+        run: python3 smt/refresh_smt_epg.py --epg-only
+
+      - name: Commit output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add smt/smt-epg.xml.gz
+          git diff --cached --quiet || git commit -m "Update SMT EPG $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push
