@@ -24,9 +24,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: smt/translate_cache.json
-          key: smt-translate-${{ github.run_id }}
+          key: smt-translate-v2-${{ github.run_id }}
           restore-keys: |
-            smt-translate-
+            smt-translate-v2-
 
       - name: Run refresh_smt_epg.py --epg-only
         run: python3 smt/refresh_smt_epg.py --epg-only
