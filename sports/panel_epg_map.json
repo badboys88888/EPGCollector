@@ -1984,6 +1984,74 @@
   {
    "id": "PremierSport2.cz@SD",
    "name": "Premier Sport 2 CZ"
+  },
+  {
+   "id": "FoxSports501.au@SD",
+   "name": "Fox Cricket 501"
+  },
+  {
+   "id": "FoxSports502.au@SD",
+   "name": "Fox League 502"
+  },
+  {
+   "id": "FoxSports504.au@SD",
+   "name": "Fox Footy 504"
+  },
+  {
+   "id": "FoxSports506.au@SD",
+   "name": "Fox Sports 506"
+  },
+  {
+   "id": "FoxSports507.au@SD",
+   "name": "Fox Sports More 507"
+  },
+  {
+   "id": "FoxSportsNews.au@SD",
+   "name": "Fox Sports News AU"
+  },
+  {
+   "id": "FoxSports1.br@SD",
+   "name": "Fox Sports 1 BR"
+  },
+  {
+   "id": "FoxSports2.br@SD",
+   "name": "Fox Sports 2 BR"
+  },
+  {
+   "id": "FoxSports1.mx@SD",
+   "name": "Fox Sports 1 MX"
+  },
+  {
+   "id": "FoxSports2.mx@SD",
+   "name": "Fox Sports 2 MX"
+  },
+  {
+   "id": "FoxSports3.mx@SD",
+   "name": "Fox Sports 3 MX"
+  },
+  {
+   "id": "beINSportsCanada.ca@SD",
+   "name": "beIN Sports Canada"
+  },
+  {
+   "id": "SportsnetNews.ca@SD",
+   "name": "Sportsnet News"
+  },
+  {
+   "id": "RDS2.ca@SD",
+   "name": "RDS 2"
+  },
+  {
+   "id": "TVASports1.ca@SD",
+   "name": "TVA Sports 1"
+  },
+  {
+   "id": "OneSoccer.ca@SD",
+   "name": "OneSoccer"
+  },
+  {
+   "id": "FightNetwork.ca@SD",
+   "name": "Fight Network"
   }
  ],
  "remap_sources": [
@@ -2500,7 +2568,13 @@
    "url": "https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz",
    "map": {
     "FoxSports503.au": "FoxSports503.au@SD",
-    "FoxSports505.au": "FoxSports505.au@SD"
+    "FoxSports505.au": "FoxSports505.au@SD",
+    "FoxCricket.au": "FoxSports501.au@SD",
+    "FoxLeague.au": "FoxSports502.au@SD",
+    "FoxFooty.au": "FoxSports504.au@SD",
+    "FoxSports506.au": "FoxSports506.au@SD",
+    "FoxSportsMore.au": "FoxSports507.au@SD",
+    "FoxSportsNews.au": "FoxSportsNews.au@SD"
    },
    "days": 4
   },
@@ -2548,7 +2622,12 @@
     "Sportsnet.West.HD.ca2": "SportsnetWest.ca@SD",
     "Sportsnet.World.HD.ca2": "SportsnetWorld.ca@SD",
     "TVA.Sports.2.HD.ca2": "TVASports2.ca@SD",
-    "Réseau.des.Sports.(RDS).HD.ca2": "RDS.ca@SD"
+    "Réseau.des.Sports.(RDS).HD.ca2": "RDS.ca@SD",
+    "beIN.Sports.HD.(Canada).ca2": "beINSportsCanada.ca@SD",
+    "RDS2.HD.ca2": "RDS2.ca@SD",
+    "TVA.Sports.HD.ca2": "TVASports1.ca@SD",
+    "One.Soccer.ca2": "OneSoccer.ca@SD",
+    "The.Fight.Network.HD.ca2": "FightNetwork.ca@SD"
    },
    "days": 4
   },
@@ -2709,8 +2788,8 @@
    "name": "iptv-epg-hu",
    "url": "https://iptv-epg.org/files/epg-hu.xml.gz",
    "map": {
-    "Eurosport1.hu": "Eurosport1.hu@SD",
-    "Eurosport2.hu": "Eurosport2.hu@SD"
+    "eurosport1.hu": "Eurosport1.hu@SD",
+    "eurosport2.hu": "Eurosport2.hu@SD"
    },
    "days": 4
   },
@@ -2773,17 +2852,17 @@
    "name": "iptv-epg-in",
    "url": "https://iptv-epg.org/files/epg-in.xml.gz",
    "map": {
-    "SONYSPORTSTEN5.in": "SonySportsTen5.in@SD",
-    "SonySportsTEN1.in": "SonySportsTen1.in@SD",
-    "SonySportsTEN2.in": "SonySportsTen2.in@SD",
-    "SonySportsTEN3.in": "SonySportsTen3.in@SD",
-    "StarSports1.in": "StarSports1.in@SD",
-    "StarSports2.in": "StarSports2.in@SD",
-    "StarSports3.in": "StarSports3.in@SD",
-    "StarSportsSelect1.in": "StarSportsSelect1.in@SD",
-    "StarSportsSelect2.in": "StarSportsSelect2.in@SD",
-    "StarSports1Hindi.in": "StarSports1Hindi.in@SD",
-    "StarSports1Tamil.in": "StarSports1Tamil.in@SD"
+    "sonysportsten5.in": "SonySportsTen5.in@SD",
+    "sonysportsten1.in": "SonySportsTen1.in@SD",
+    "sonysportsten2.in": "SonySportsTen2.in@SD",
+    "sonysportsten3hindi.in": "SonySportsTen3.in@SD",
+    "sportstarsports1eng.in": "StarSports1.in@SD",
+    "sportstarsports2eng.in": "StarSports2.in@SD",
+    "starsports3.in": "StarSports3.in@SD",
+    "sportstarsportsselect1eng.in": "StarSportsSelect1.in@SD",
+    "sportstarsportsselect2eng.in": "StarSportsSelect2.in@SD",
+    "starsportshindiindia.in": "StarSports1Hindi.in@SD",
+    "starsports1tamil.in": "StarSports1Tamil.in@SD"
    }
   },
   {
@@ -2811,6 +2890,23 @@
     "canalplussport4hd.pl": "CanalPlusSport4.pl@SD",
     "canalplussport5.pl": "CanalPlusSport5.pl@SD",
     "canalplussport6.pl": "CanalPlusSport6.pl@SD"
+   }
+  },
+  {
+   "name": "iptv-epg-br",
+   "url": "https://iptv-epg.org/files/epg-br.xml.gz",
+   "map": {
+    "foxsports.br": "FoxSports1.br@SD",
+    "foxsports2.br": "FoxSports2.br@SD"
+   }
+  },
+  {
+   "name": "iptv-epg-mx",
+   "url": "https://iptv-epg.org/files/epg-mx.xml.gz",
+   "map": {
+    "foxsports.mx": "FoxSports1.mx@SD",
+    "foxsports2.mx": "FoxSports2.mx@SD",
+    "foxsports3.mx": "FoxSports3.mx@SD"
    }
   }
  ],
