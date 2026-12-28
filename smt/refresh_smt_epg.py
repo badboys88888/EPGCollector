@@ -174,8 +174,8 @@ def build_epg(a, bound, out):
     todo = [t for t in titles if t not in cache and not CJK.search(t)]
     print("titles", len(titles), "todo", len(todo), flush=True)
     if todo and not a.skip_translate:
-        SEP = "\n@@@\n"; i = 0; done = 0
-        while i < len(todo):
+        SEP = "\n@@@\n"; i = 0; done = 0; rate_limited = False
+        while i < len(todo) and not rate_limited:
             chunk = []; size = 0
             while i < len(todo) and size + len(todo[i]) < 12000 and len(chunk) < 60:
                 chunk.append(todo[i].replace("\n", " ")[:1500]); size += len(chunk[-1]) + 5; i += 1
@@ -191,7 +191,15 @@ def build_epg(a, bound, out):
                         for s_, d in zip(chunk, parts): cache[s_] = d
                     break
                 except Exception as e:
-                    print("translate retry", e, flush=True); time.sleep(20 * (att + 1))
+                    print("translate retry", e, flush=True)
+                    if att == 2:
+                        # Google 429s every chunk once limited; stop instead of
+                        # burning ~2 min per chunk. Untranslated titles stay
+                        # in the original language and retry next run.
+                        print("translate rate-limited, stopping", flush=True)
+                        rate_limited = True
+                    else:
+                        time.sleep(20 * (att + 1))
             done += len(chunk)
             if done % 600 < 60:
                 print("translated", done, "/", len(todo), flush=True)
