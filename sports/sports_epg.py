@@ -1833,16 +1833,22 @@ def fetch_nowtv(wanted, days=4):
             qs = "&".join(f"channelIdList[]={c}" for c in batch)
             url = (f"https://nowplayer.now.com/tvguide/epglist?{qs}"
                    f"&day={day}&locale=zh_HK&lang=zh")
-            try:
-                # 不用 download(): 它 90s 超时+重试+curl 兜底, 官网在
-                # Actions 出口慢/拦时 20 批能拖爆 1800s 总超时
-                req = urllib.request.Request(url, headers={
-                    "User-Agent": UA,
-                    "Referer": "https://nowplayer.now.com/tv-guide"})
-                with urllib.request.urlopen(req, timeout=15) as r:
-                    data = json.loads(r.read())
-            except Exception as e:
-                print("nowtv fetch failed", batch, day, e)
+            # curl 拉: urllib 对官网常 IncompleteRead; 不用 download()
+            # (90s 超时+重试+curl 兜底, 20 批能拖爆 1800s 总超时)
+            data = None
+            for _att in range(2):
+                try:
+                    import subprocess as _sp
+                    out = _sp.run(
+                        ["curl", "-s", "--max-time", "20", "-A", UA,
+                         "-e", "https://nowplayer.now.com/tv-guide", url],
+                        capture_output=True, timeout=30).stdout
+                    data = json.loads(out)
+                    break
+                except Exception as e:
+                    print("nowtv fetch failed", batch, day, e)
+                    time.sleep(2)
+            if data is None:
                 continue
             if not isinstance(data, list):
                 continue
