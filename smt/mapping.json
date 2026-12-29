@@ -64,7 +64,7 @@
   "2297": "Thrill.id",
   "1023": "AXN.my",
   "1015": "HBO.hk",
-  "2299": "524115",
+  "2299": "HITSMOVIES.id",
   "2722": "HBOSignature.hk",
   "2782": "HBOHits.hk",
   "2300": "tvN.id",
@@ -464,7 +464,7 @@
   "Thrill": "Thrill.id",
   "Axn HD": "AXN.my",
   "HBO HD": "HBO.hk",
-  "Hits Movie": "524115",
+  "Hits Movie": "HITSMOVIES.id",
   "HBO Signature": "HBOSignature.hk",
   "HBO Hits": "HBOHits.hk",
   "tvN Movie": "tvN.id",
@@ -992,7 +992,6 @@
   "Thrill.id": "Thrill",
   "AXN.my": "Axn HD",
   "HBO.hk": "HBO HD",
-  "524115": "Hits Movie",
   "HBOSignature.hk": "HBO Signature",
   "HBOHits.hk": "HBO Hits",
   "tvN.id": "tvN",
@@ -1071,7 +1070,8 @@
   "Pick.gb@SD": "Pick TV",
   "EN.-.3HD.th": "458",
   "EN.-.7HD.th": "460",
-  "TH.-.T.SPORT.7.th": "2948"
+  "TH.-.T.SPORT.7.th": "2948",
+  "HITSMOVIES.id": "Hits Movie"
  },
  "rename": {
   "2295": "Galaxy Premium",
