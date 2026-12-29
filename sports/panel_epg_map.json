@@ -2120,6 +2120,10 @@
   {
    "id": "nowPremierSports8.hk",
    "name": "Now Premier Sports 8 HK"
+  },
+  {
+   "id": "HubPremier3.sg@SD",
+   "name": "Hub Premier 3"
   }
  ],
  "remap_sources": [
@@ -2654,7 +2658,8 @@
     "Hub.Sports.2.HD.sg": "HubSports2.sg@SD",
     "Hub.Sports.3.HD.sg": "HubSports3.sg@SD",
     "Hub.Sports.4.HD.sg": "HubSports4.sg@SD",
-    "Hub.Premier.2.sg": "HubPremier2.sg@SD"
+    "Hub.Premier.2.sg": "HubPremier2.sg@SD",
+    "Hub.Premier.3.sg": "HubPremier3.sg@SD"
    },
    "days": 4
   },
@@ -3451,6 +3456,7 @@
   "Now Premier Sports 5 HK": "nowPremierSports5.hk",
   "Now Premier Sports 6 HK": "nowPremierSports6.hk",
   "Now Premier Sports 7 HK": "nowPremierSports7.hk",
-  "Now Premier Sports 8 HK": "nowPremierSports8.hk"
+  "Now Premier Sports 8 HK": "nowPremierSports8.hk",
+  "Hub Premier 3": "HubPremier3.sg@SD"
  }
 }
