@@ -1834,7 +1834,13 @@ def fetch_nowtv(wanted, days=4):
             url = (f"https://nowplayer.now.com/tvguide/epglist?{qs}"
                    f"&day={day}&locale=zh_HK&lang=zh")
             try:
-                data = json.loads(download(url))
+                # 不用 download(): 它 90s 超时+重试+curl 兜底, 官网在
+                # Actions 出口慢/拦时 20 批能拖爆 1800s 总超时
+                req = urllib.request.Request(url, headers={
+                    "User-Agent": UA,
+                    "Referer": "https://nowplayer.now.com/tv-guide"})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    data = json.loads(r.read())
             except Exception as e:
                 print("nowtv fetch failed", batch, day, e)
                 continue
