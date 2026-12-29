@@ -1799,6 +1799,66 @@ def _load_panel_map():
     return json.load(open(path, encoding="utf-8"))
 
 
+# Now TV 官网 EPG（用户 GitHub EPGCollector/nowtv 同源接口
+# nowplayer.now.com/tvguide/epglist，zh_HK 中文标题）。
+# 台号 -> panel tvg-id；635-637/616/617 事件槽平时无节目，
+# 有赛程时官网自动出，绑定保留。批量 8 个会随机空返回，用 4 个一批。
+NOWTV_MAP = {
+    "630": ["nowSportsPrime.hk"],
+    "631": ["nowSports1.hk"],
+    "632": ["nowSports2.hk"],
+    "633": ["nowSports3.hk", "nowSports3.hk@SD"],
+    "634": ["nowSports4.hk"],
+    "635": ["nowSports5.hk", "nowSports5.hk@SD"],
+    "636": ["nowSports6.hk", "nowSports6.hk@SD"],
+    "637": ["nowSports7.hk"],
+    "616": ["nowSports616.hk"],
+    "617": ["nowSports617.hk"],
+    "621": ["nowPremierSports1.hk"], "622": ["nowPremierSports2.hk"],
+    "623": ["nowPremierSports3.hk"], "624": ["nowPremierSports4.hk"],
+    "625": ["nowPremierSports5.hk"], "626": ["nowPremierSports6.hk"],
+    "627": ["nowPremierSports7.hk"], "628": ["nowPremierSports8.hk"],
+}
+
+
+def fetch_nowtv(wanted, days=4):
+    """返回 programmes 列表（与 parse_guide 同格式）。失败返回 []。"""
+    import datetime as _dt
+    ids = [i for i, tgts in NOWTV_MAP.items() if any(t in wanted for t in tgts)]
+    progs = []
+    tz8 = _dt.timezone(_dt.timedelta(hours=8))
+    for day in range(days):
+        for i in range(0, len(ids), 4):
+            batch = ids[i:i + 4]
+            qs = "&".join(f"channelIdList[]={c}" for c in batch)
+            url = (f"https://nowplayer.now.com/tvguide/epglist?{qs}"
+                   f"&day={day}&locale=zh_HK&lang=zh")
+            try:
+                data = json.loads(download(url))
+            except Exception as e:
+                print("nowtv fetch failed", batch, day, e)
+                continue
+            if not isinstance(data, list):
+                continue
+            for cid, plist in zip(batch, data):
+                if not isinstance(plist, list):
+                    continue
+                for p in plist:
+                    if not p.get("start") or not p.get("end") or not p.get("name"):
+                        continue
+                    fmt = lambda ts: _dt.datetime.fromtimestamp(
+                        ts / 1000, tz8).strftime("%Y%m%d%H%M%S +0800")
+                    for tgt in NOWTV_MAP[cid]:
+                        if tgt in wanted:
+                            progs.append({
+                                "channel": tgt, "start": fmt(p["start"]),
+                                "stop": fmt(p["end"]),
+                                "title": str(p["name"]).strip(),
+                                "desc": "", "sub": "", "cat": ""})
+            time.sleep(0.5)
+    return progs
+
+
 def main():
     channels = json.load(open(os.path.join(BASE, "channels.json"), encoding="utf-8"))
     panel_map = _load_panel_map()
@@ -1879,10 +1939,31 @@ def main():
                             "programmes": kept, "new_programmes": new}
         print(name, per_source[name])
 
+    # Now TV 官网源（官方中文节目单，优先级最高，见 _prio）
+    try:
+        nt_progs = fetch_nowtv(wanted)
+    except Exception as e:
+        nt_progs = []
+        print("nowtv FAILED", e)
+    nt_new = 0
+    for p in nt_progs:
+        key = (p["channel"], p["start"], p["stop"], p["title"])
+        if key not in all_progs:
+            p["source"] = "nowtv-official"
+            all_progs[key] = p
+            nt_new += 1
+    per_source["nowtv-official"] = {
+        "ok": bool(nt_progs),
+        "channels": len({p["channel"] for p in nt_progs}),
+        "programmes": len(nt_progs), "new_programmes": nt_new}
+    print("nowtv-official", per_source["nowtv-official"])
+
     # 同台重叠去重：按来源优先级（bein.com 官方优先）再按开始时间，
     # 与已保留节目时间重叠的丢弃，避免 APTV 显示错位/重复节目。
     def _prio(p):
         src = p.get("source", "")
+        if src == "nowtv-official":
+            return 0
         if src == "extra:bein.com.xml":
             return 0
         if src.startswith("extra:"):
