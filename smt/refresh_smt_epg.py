@@ -17,31 +17,48 @@ from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
 UA = "APTV/1.0"
+# (url, wall_tz_hours) -- wall_tz is set only for sources that write local
+# wall-clock times but label them +0000 (epg.pw country files, verified
+# 2026-12-29 against frames: TW +8, ID +7, IN +5.5). All other sources
+# label their offsets correctly (panel/Chinese/epgshare) or write true
+# UTC labelled +0000 (iptv-epg.org country files, verified against
+# Buletin Utama / AWANI 7:45 / six-thirty news wall times).
 SOURCES = [
-    "https://panel.embyonline.dpdns.org/epg.xml.gz",
-    "https://panel.embyonline.dpdns.org/movies/epg.xml.gz",
-    "https://raw.githubusercontent.com/kuke31/xmlgz/main/e.xml.gz",
-    "http://epg.51zmt.top:8000/e1.xml.gz",
-    "https://epg.zsdc.eu.org/t.xml.gz",
-    "https://raw.githubusercontent.com/plsy1/epg/main/e/seven-days.xml.gz",
-    "https://epg.112114.xyz/pp.xml.gz",
-    "https://iptv-epg.org/files/epg-my.xml.gz",
-    "https://iptv-epg.org/files/epg-tw.xml.gz",
-    "https://iptv-epg.org/files/epg-hk.xml.gz",
-    "https://iptv-epg.org/files/epg-sg.xml.gz",
-    "https://iptv-epg.org/files/epg-id.xml.gz",
-    "https://epgshare01.online/epgshare01/epg_ripper_TH1.xml.gz",
-    "https://epgshare01.online/epgshare01/epg_ripper_KR1.xml.gz",
-    "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
-    "https://epg.pw/xmltv/epg_TW.xml.gz",
-    "https://epg.pw/xmltv/epg_ID.xml.gz",
-    "https://epg.pw/xmltv/epg_IN.xml.gz",
-    "https://epg.pw/xmltv/epg_HK.xml.gz",
-    "https://epg.pw/xmltv/epg_VN.xml.gz",
-    "https://epg.pw/xmltv/epg_JP.xml.gz",
-    "https://epg.pw/xmltv/epg_MY.xml.gz",
-    "https://epg.pw/xmltv/epg_SG.xml.gz",
+    ("https://panel.embyonline.dpdns.org/epg.xml.gz", None),
+    ("https://panel.embyonline.dpdns.org/movies/epg.xml.gz", None),
+    ("https://raw.githubusercontent.com/kuke31/xmlgz/main/e.xml.gz", None),
+    ("http://epg.51zmt.top:8000/e1.xml.gz", None),
+    ("https://epg.zsdc.eu.org/t.xml.gz", None),
+    ("https://raw.githubusercontent.com/plsy1/epg/main/e/seven-days.xml.gz", None),
+    ("https://epg.112114.xyz/pp.xml.gz", None),
+    ("https://iptv-epg.org/files/epg-my.xml.gz", None),
+    ("https://iptv-epg.org/files/epg-tw.xml.gz", None),
+    ("https://iptv-epg.org/files/epg-hk.xml.gz", None),
+    ("https://iptv-epg.org/files/epg-sg.xml.gz", None),
+    ("https://iptv-epg.org/files/epg-id.xml.gz", None),
+    ("https://iptv-epg.org/files/epg-in.xml.gz", None),
+    ("https://iptv-epg.org/files/epg-kr.xml.gz", None),
+    ("https://iptv-epg.org/files/epg-th.xml.gz", None),
+    ("https://iptv-epg.org/files/epg-vn.xml.gz", None),
+    ("https://epgshare01.online/epgshare01/epg_ripper_TH1.xml.gz", None),
+    ("https://epgshare01.online/epgshare01/epg_ripper_KR1.xml.gz", None),
+    ("https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz", None),
+    ("https://epgshare01.online/epgshare01/epg_ripper_MY1.xml.gz", None),
+    ("https://epgshare01.online/epgshare01/epg_ripper_SG1.xml.gz", None),
+    ("https://epgshare01.online/epgshare01/epg_ripper_HK1.xml.gz", None),
+    ("https://epgshare01.online/epgshare01/epg_ripper_ID1.xml.gz", None),
+    ("https://epgshare01.online/epgshare01/epg_ripper_JP1.xml.gz", None),
+    ("https://epgshare01.online/epgshare01/epg_ripper_VN1.xml.gz", None),
+    ("https://epg.pw/xmltv/epg_TW.xml.gz", 8),
+    ("https://epg.pw/xmltv/epg_ID.xml.gz", 7),
+    ("https://epg.pw/xmltv/epg_IN.xml.gz", 5.5),
+    ("https://epg.pw/xmltv/epg_HK.xml.gz", 8),
+    ("https://epg.pw/xmltv/epg_VN.xml.gz", 7),
+    ("https://epg.pw/xmltv/epg_JP.xml.gz", 9),
+    ("https://epg.pw/xmltv/epg_MY.xml.gz", 8),
+    ("https://epg.pw/xmltv/epg_SG.xml.gz", 8),
 ]
+CST = timezone(timedelta(hours=8))
 CJK = re.compile(r"[\u4e00-\u9fff]")
 
 def fetch(url, host=None, timeout=90):
@@ -62,15 +79,22 @@ def fetch(url, host=None, timeout=90):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
-def parse_time(s):
-    # 20261229080000 +0800
+def parse_time(s, wall_tz=None):
+    # 20261229080000 +0800. For wall_tz sources the digits are local wall
+    # time mislabelled +0000; reinterpret them in that zone.
+    try:
+        wall = datetime.strptime(s.strip()[:14], "%Y%m%d%H%M%S")
+    except Exception:
+        return None
+    if wall_tz is not None:
+        return wall.replace(tzinfo=timezone(timedelta(hours=wall_tz)))
     try:
         return datetime.strptime(s.strip(), "%Y%m%d%H%M%S %z")
     except Exception:
-        try:
-            return datetime.strptime(s.strip()[:14], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
-        except Exception:
-            return None
+        return wall.replace(tzinfo=timezone.utc)
+
+def fmt_time(dt):
+    return dt.astimezone(CST).strftime("%Y%m%d%H%M%S +0800")
 
 def main():
     ap = argparse.ArgumentParser()
@@ -87,6 +111,7 @@ def main():
     os.makedirs(a.base, exist_ok=True)
     mapping = json.load(open(os.path.join(a.base, "mapping.json"), encoding="utf-8"))
     by_stream, by_name, display = mapping["by_stream"], mapping["by_name"], mapping.get("display", {})
+    rename = mapping.get("rename", {})
 
     if a.epg_only:
         bound = dict(display)
@@ -116,6 +141,13 @@ def main():
                 tid = by_name[name]
             elif re.sub(r"\s*\(.*\)\s*$", "", name) in by_name:
                 tid = by_name[re.sub(r"\s*\(.*\)\s*$", "", name)]
+            if sid and sid.group(1) in rename:
+                # Stream identity differs from the SMT table name (frame
+                # verified); show the real channel name.
+                new_name = rename[sid.group(1)]
+                l = re.sub(r'tvg-name="[^"]*"', f'tvg-name="{new_name}"', l, count=1)
+                l = re.sub(r",[^,]*$", f",{new_name}", l, count=1)
+                name = new_name
             if tid:
                 l = re.sub(r'tvg-id="[^"]*"', f'tvg-id="{tid}"', l, count=1)
                 bound.setdefault(tid, display.get(tid, name))
@@ -129,7 +161,8 @@ def build_epg(a, bound, out):
     now = datetime.now(timezone.utc)
     lo, hi = now - timedelta(hours=12), now + timedelta(days=5)
     progs = {}  # tid -> list of (start, stop, title, desc)
-    for url in SOURCES:
+    bound_lower = {t.lower(): t for t in bound}
+    for url, wall_tz in SOURCES:
         remaining = [t for t in bound if t not in progs]
         if not remaining:
             break
@@ -143,14 +176,19 @@ def build_epg(a, bound, out):
         try:
             for ev, el in ET.iterparse(io.BytesIO(data), events=("end",)):
                 if el.tag == "programme":
-                    ch = el.get("channel")
-                    if ch in bound and ch not in progs:
-                        st, sp = parse_time(el.get("start", "")), parse_time(el.get("stop", ""))
-                        if st and lo <= st <= hi:
+                    # Channel ids are matched case-insensitively: sources
+                    # changed id casing (astropremierleague.my ->
+                    # AstroPremierLeague.my) and exact matching silently
+                    # dropped whole countries.
+                    ch = bound_lower.get((el.get("channel") or "").lower())
+                    if ch and ch not in progs:
+                        st = parse_time(el.get("start", ""), wall_tz)
+                        sp = parse_time(el.get("stop", ""), wall_tz)
+                        if st and sp and lo <= st <= hi:
                             t = el.findtext("title") or ""
                             d = el.findtext("desc") or ""
                             if t.strip():
-                                got.setdefault(ch, []).append((el.get("start"), el.get("stop"), t.strip(), d.strip()))
+                                got.setdefault(ch, []).append((fmt_time(st), fmt_time(sp), t.strip(), d.strip()))
                     el.clear()
                 elif el.tag == "channel":
                     el.clear()
