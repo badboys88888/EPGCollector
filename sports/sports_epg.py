@@ -1226,6 +1226,12 @@ def fix_terms(src, dst):
         dst = re.sub(r'锦标赛冠军$', '锦标赛集锦', dst)
         if '集锦' not in dst and '亮点' not in dst:
             dst = dst.rstrip('。') + '集锦'
+    # 葡语 Direto=直播，机翻常音译「迪雷托」或保留原文（2026-12-30
+    # 用户截图 Sport TV 葡超标 (Direto) 没认出直播）；改成直播后
+    # 下面的直播判定自然命中
+    if re.search(r"\bdireto\b|ao vivo|em direto", low):
+        dst = re.sub(r"迪雷托|迪亚托", "直播", dst)
+        dst = re.sub(r"(?i)\bdireto\b", "直播", dst)
     return annotate_original(src, apply_glossary(dst))
 
 
@@ -1313,6 +1319,11 @@ _NOT_TEAM_RE = re.compile(
     r"演播室|新闻|简报|报道|节目|杂志|秀|故事|前瞻|访谈|采访|摘要|独家|已验证"
     r"|\d+月\d+日|周[一二三四五六日天]|\d{1,2}/\d{1,2}/\d{2,4}|news", re.I)
 _DESC_LIVE_RE = re.compile(r"^(现场直播|直播)[：:]")
+# 外语直播词：葡 Direto/Ao Vivo/Em Direto、西 En Directo/En Vivo、
+# 意 Diretta、法 En Direct；标题翻译后可能保留原文或音译迪雷托
+_FOREIGN_LIVE_RE = re.compile(
+    r"\bdireto\b|ao vivo|em direto|en directo|en vivo|\bdiretta\b"
+    r"|en direct\b|迪雷托|迪亚托", re.I)
 
 
 def _parse_xmltv_time(s):
@@ -1661,13 +1672,15 @@ def mark_live_replay(items):
         if title.startswith("下一场："):
             continue  # 球队 feed 占位块，不标直播/重播
         explicit_live = (
-            ("直播" in title or title.startswith("现场"))
+            ("直播" in title or title.startswith("现场")
+             or _FOREIGN_LIVE_RE.search(title))
             and not re.search(r"不直播|非直播|没有直播", title)
             and not re.match(r"^(?:🔴)?(?:蓝色运动|Blue Sport).*直播$", title)
             and not _LIVE_EXCLUDE_RE.search(title)
             and not _REPLAY_WORD_RE.search(title)
             and not re.search(r"news|cnn", p["channel"], re.I)
             and (p["_mu"] or "对阵" in title or title.rstrip().endswith("直播")
+                 or _FOREIGN_LIVE_RE.search(title)
                  or "锦标赛" in title))
         # 简介一起参与直播判定（2026-12-27 用户定）：简介明写直播/
         # 现场直播且是对阵/决赛/锦标赛赛事的标直播，新闻演播室除外
