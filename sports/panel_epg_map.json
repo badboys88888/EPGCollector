@@ -2052,6 +2052,74 @@
   {
    "id": "FightNetwork.ca@SD",
    "name": "Fight Network"
+  },
+  {
+   "id": "nowSports2.hk",
+   "name": "Now Sports 2 HK"
+  },
+  {
+   "id": "nowSports3.hk",
+   "name": "Now Sports 3 HK"
+  },
+  {
+   "id": "nowSports4.hk",
+   "name": "Now Sports 4 HK"
+  },
+  {
+   "id": "nowSports5.hk",
+   "name": "Now Sports 5 HK"
+  },
+  {
+   "id": "nowSports6.hk",
+   "name": "Now Sports 6 HK"
+  },
+  {
+   "id": "nowSports7.hk",
+   "name": "Now Sports 7 HK"
+  },
+  {
+   "id": "nowSportsPrime.hk",
+   "name": "Now Sports Prime HK"
+  },
+  {
+   "id": "nowSports616.hk",
+   "name": "Now Sports 616 HK"
+  },
+  {
+   "id": "nowSports617.hk",
+   "name": "Now Sports 617 HK"
+  },
+  {
+   "id": "nowPremierSports1.hk",
+   "name": "Now Premier Sports 1 HK"
+  },
+  {
+   "id": "nowPremierSports2.hk",
+   "name": "Now Premier Sports 2 HK"
+  },
+  {
+   "id": "nowPremierSports3.hk",
+   "name": "Now Premier Sports 3 HK"
+  },
+  {
+   "id": "nowPremierSports4.hk",
+   "name": "Now Premier Sports 4 HK"
+  },
+  {
+   "id": "nowPremierSports5.hk",
+   "name": "Now Premier Sports 5 HK"
+  },
+  {
+   "id": "nowPremierSports6.hk",
+   "name": "Now Premier Sports 6 HK"
+  },
+  {
+   "id": "nowPremierSports7.hk",
+   "name": "Now Premier Sports 7 HK"
+  },
+  {
+   "id": "nowPremierSports8.hk",
+   "name": "Now Premier Sports 8 HK"
   }
  ],
  "remap_sources": [
@@ -3366,6 +3434,23 @@
   "Sky Sports NFL GB": "SkySportsNFL.gb@SD",
   "Sky Sports NFL UK": "SkySportsNFL.gb@SD",
   "Premier Sport 1 CZ": "PremierSport1.cz@SD",
-  "Premier Sport 2 CZ": "PremierSport2.cz@SD"
+  "Premier Sport 2 CZ": "PremierSport2.cz@SD",
+  "Now Sports 2 HK": "nowSports2.hk",
+  "Now Sports 3 HK": "nowSports3.hk",
+  "Now Sports 4 HK": "nowSports4.hk",
+  "Now Sports 5 HK": "nowSports5.hk",
+  "Now Sports 6 HK": "nowSports6.hk",
+  "Now Sports 7 HK": "nowSports7.hk",
+  "Now Sports Prime HK": "nowSportsPrime.hk",
+  "Now Sports 616 HK": "nowSports616.hk",
+  "Now Sports 617 HK": "nowSports617.hk",
+  "Now Premier Sports 1 HK": "nowPremierSports1.hk",
+  "Now Premier Sports 2 HK": "nowPremierSports2.hk",
+  "Now Premier Sports 3 HK": "nowPremierSports3.hk",
+  "Now Premier Sports 4 HK": "nowPremierSports4.hk",
+  "Now Premier Sports 5 HK": "nowPremierSports5.hk",
+  "Now Premier Sports 6 HK": "nowPremierSports6.hk",
+  "Now Premier Sports 7 HK": "nowPremierSports7.hk",
+  "Now Premier Sports 8 HK": "nowPremierSports8.hk"
  }
 }
