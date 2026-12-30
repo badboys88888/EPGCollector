@@ -2124,6 +2124,10 @@
   {
    "id": "HubPremier3.sg@SD",
    "name": "Hub Premier 3"
+  },
+  {
+   "id": "SetantaSports2.ge@SD",
+   "name": "Setanta Sports 2 GE"
   }
  ],
  "remap_sources": [
@@ -2980,6 +2984,51 @@
     "foxsports.mx": "FoxSports1.mx@SD",
     "foxsports2.mx": "FoxSports2.mx@SD",
     "foxsports3.mx": "FoxSports3.mx@SD"
+   }
+  },
+  {
+   "name": "epgshare-il1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_IL1.xml.gz",
+   "days": 4,
+   "map": {
+    "5GOLD.il": "5Gold.il@SD",
+    "5LIVE.HD.il": "5Live.il@SD",
+    "5PLUS.HD.il": "5Plus.il@SD",
+    "5STARS.il": "5Stars.il@SD",
+    "5SPORT.HD.il": "5Sport.il@SD"
+   }
+  },
+  {
+   "name": "open-epg-il",
+   "url": "https://www.open-epg.com/files/israel.xml.gz",
+   "days": 4,
+   "map": {
+    "sport5max.il": "5Max.il@SD"
+   }
+  },
+  {
+   "name": "epgshare-co1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_CO1.xml.gz",
+   "days": 4,
+   "map": {
+    "Win.Sports+.co": "WinPlusFutbol.co@SD"
+   }
+  },
+  {
+   "name": "open-epg-ge",
+   "url": "https://www.open-epg.com/files/georgia.xml.gz",
+   "days": 4,
+   "map": {
+    "SetantaSports2.ge": "SetantaSports2.ge@SD",
+    "SetantaSports3.ge": "SetantaSports3.ge@SD"
+   }
+  },
+  {
+   "name": "open-epg-sa",
+   "url": "https://www.open-epg.com/files/saudiarabia.xml.gz",
+   "days": 4,
+   "map": {
+    "OmanSportAr.sa": "OmanSport.om@SD"
    }
   }
  ],
