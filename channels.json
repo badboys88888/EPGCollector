@@ -155,18 +155,6 @@
     "logo": "https://assets.mytvsuper.com/channel/1788942845507926_SEVK.jpeg",
     "source": "HK"
   },
-  "3385": {
-    "epgid": "3385",
-    "name": "Nickelodeon",
-    "logo": "https://assets.mytvsuper.com/channel/1780885297991536_CNIKO.webp",
-    "source": "HK,ID"
-  },
-  "412136": {
-    "epgid": "412136",
-    "name": "Nick Jr",
-    "logo": "https://assets.mytvsuper.com/channel/1780885308698582_CNIJR.webp",
-    "source": "HK"
-  },
   "CCLM": {
     "epgid": "CCLM",
     "name": "粵語片台,Classic Movies",
@@ -862,6 +850,12 @@
     "name": "Cartoon Network",
     "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch443_170_122",
     "source": "HK,SG"
+  },
+  "3385": {
+    "epgid": "3385",
+    "name": "Nickelodeon",
+    "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch444_170_122",
+    "source": "HK,ID"
   },
   "456823": {
     "epgid": "456823",
