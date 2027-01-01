@@ -364,7 +364,7 @@ def main():
         else:
             fail += 1
     print(f"grab done ok={ok} fail={fail} {time.time()-t0:.0f}s")
-    rc = run([sys.executable, os.path.join(BASE, "sports_epg.py")], timeout=1800)
+    rc = run([sys.executable, os.path.join(BASE, "sports_epg.py")], timeout=5400)
     if rc != 0:
         print("sports_epg.py failed")
         return rc
