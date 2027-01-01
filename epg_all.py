@@ -2695,7 +2695,7 @@ def run_sports_epg():
         return
     log("\n---- [sports] 体育中文 EPG ----")
     try:
-        r = subprocess.run([sys.executable, script], timeout=3600)
+        r = subprocess.run([sys.executable, script], timeout=7200)
         log(f"[sports] 完成 exit={r.returncode}")
     except Exception as e:
         log(f"[sports] FAIL：{type(e).__name__}: {e}（跳过，不中断）")
