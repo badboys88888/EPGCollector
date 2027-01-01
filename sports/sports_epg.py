@@ -1250,7 +1250,7 @@ def translate_batch(texts, cache):
         q = SEP.join(chunk)
         url = ("https://translate.googleapis.com/translate_a/single"
                "?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" + urllib.parse.quote(q))
-        for attempt in range(5):
+        for attempt in range(2):
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=30) as r:
@@ -1272,7 +1272,7 @@ def translate_batch(texts, cache):
                 break
             except Exception as e:
                 # 429 限流退避重试；失败不写缓存，下次运行再翻
-                wait = 10 * (attempt + 1)
+                wait = 5 * (attempt + 1)
                 print(f"translate batch failed ({e}), retry in {wait}s")
                 time.sleep(wait)
         else:
