@@ -925,7 +925,7 @@
   },
   "1": {
     "epgid": "1",
-    "name": "CCTV-1,CCTV1,沙特職業足球聯賽 - 艾伯哈 對 艾法德 (沒有評述) (晚上8:45)",
+    "name": "CCTV-1,CCTV1",
     "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch541_170_122",
     "source": "HK"
   },
@@ -1299,12 +1299,6 @@
     "epgid": "369812",
     "name": "Star Bharat",
     "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch797_170_122",
-    "source": "HK"
-  },
-  "410445": {
-    "epgid": "410445",
-    "name": "冰火頻道",
-    "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch901_170_122",
     "source": "HK"
   },
   "410450": {
